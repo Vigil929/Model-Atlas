@@ -1,0 +1,1317 @@
+[
+  {
+    "id": "computer-vision",
+    "name": "计算机视觉",
+    "en": "Computer vision",
+    "group": "应用任务",
+    "description": "从图像中提取信息，包含分类、检测、分割与视觉表征。进入更具体的任务分类，比较输入和输出。",
+    "icon": "image",
+    "modelIds": [
+      "cnn",
+      "alexnet",
+      "vgg",
+      "resnet",
+      "densenet",
+      "efficientnet",
+      "mobilenet",
+      "unet",
+      "vit",
+      "swin",
+      "clip",
+      "yolo",
+      "sam",
+      "dinov2",
+      "gan",
+      "ddpm",
+      "latent-diffusion",
+      "dit",
+      "dann",
+      "meta-transfer-hard",
+      "prototype-completion",
+      "trpn-d",
+      "dap-iap",
+      "ale",
+      "latentaugment",
+      "models-genesis",
+      "hrnet",
+      "mask-rcnn",
+      "deeplab",
+      "unet-plus-plus",
+      "nnunet",
+      "medsam",
+      "cellpose",
+      "cellpose2",
+      "cellpose3",
+      "microsam"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Deep High-Resolution Representation Learning for Visual Recognition",
+        "authors": "Jingdong Wang, Ke Sun, Tianheng Cheng, Borui Jiang, Chaorui Deng, Yang Zhao, Dong Liu, Yadong Mu, Mingkui Tan, Xinggang Wang, Wenyu Liu, Bin Xiao",
+        "year": 2021,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "url": "https://doi.org/10.1109/TPAMI.2020.2983686",
+        "doi": "10.1109/TPAMI.2020.2983686",
+        "pdfUrl": "https://wuhanrui.github.io/files/publications/Deep_High.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+        "version": "作者公开的 IEEE 已接受期刊稿；稿件首页标明正式 DOI",
+        "volume": "43",
+        "issue": "10",
+        "pages": "3349–3364",
+        "journalKey": "tpami"
+      },
+      {
+        "id": 2,
+        "title": "Gradient-Based Learning Applied to Document Recognition",
+        "authors": "Yann LeCun, Léon Bottou, Yoshua Bengio, Patrick Haffner",
+        "year": 1998,
+        "venue": "Proceedings of the IEEE",
+        "url": "https://bottou.org/papers/lecun-98h",
+        "pdfUrl": "https://leon.bottou.org/publications/pdf/ieee-1998.pdf",
+        "publicationType": "已发表",
+        "journalKey": "proceedings-ieee",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "ENGINEERING, ELECTRICAL & ELECTRONIC",
+          "sourceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2025.pdf",
+          "sourceLabel": "IEEE 官方期刊指标表，2025 年 12 月版",
+          "secondarySourceUrl": "https://scholar2.pusan.ac.kr/journals/019f8e7a-ba19-7344-8b53-55b1ed3c0195",
+          "verified": true
+        }
+      },
+      {
+        "id": 3,
+        "title": "Segment anything in medical images",
+        "authors": "Jun Ma, Yuting He, Feifei Li, Lin Han, Chenyu You, Bo Wang",
+        "year": 2024,
+        "venue": "Nature Communications",
+        "url": "https://doi.org/10.1038/s41467-024-44824-z",
+        "doi": "10.1038/s41467-024-44824-z",
+        "pdfUrl": "https://www.nature.com/articles/s41467-024-44824-z.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "version": "出版社正式期刊 PDF",
+        "volume": "15",
+        "articleNumber": "654",
+        "journalKey": "nature-communications"
+      }
+    ],
+    "evidenceSummary": "HRNet 期刊论文展示可复用的视觉骨干，CNN 综述整理特征提取结构，MedSAM 则给出医学分割中的领域适配实例。[1][2][3]"
+  },
+  {
+    "id": "image-classification",
+    "name": "图像分类",
+    "en": "Image classification",
+    "group": "应用任务",
+    "description": "判断图像属于什么类别；预训练特征、类别标签与下游训练设置需要一起考虑。",
+    "icon": "grid",
+    "modelIds": [
+      "cnn",
+      "alexnet",
+      "vgg",
+      "resnet",
+      "densenet",
+      "efficientnet",
+      "mobilenet",
+      "vit",
+      "swin",
+      "clip",
+      "dinov2",
+      "dann",
+      "meta-transfer-hard",
+      "prototype-completion",
+      "trpn-d",
+      "dap-iap",
+      "ale",
+      "models-genesis",
+      "hrnet"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Deep High-Resolution Representation Learning for Visual Recognition",
+        "authors": "Jingdong Wang, Ke Sun, Tianheng Cheng, Borui Jiang, Chaorui Deng, Yang Zhao, Dong Liu, Yadong Mu, Mingkui Tan, Xinggang Wang, Wenyu Liu, Bin Xiao",
+        "year": 2021,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "url": "https://doi.org/10.1109/TPAMI.2020.2983686",
+        "doi": "10.1109/TPAMI.2020.2983686",
+        "pdfUrl": "https://wuhanrui.github.io/files/publications/Deep_High.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+        "version": "作者公开的 IEEE 已接受期刊稿；稿件首页标明正式 DOI",
+        "volume": "43",
+        "issue": "10",
+        "pages": "3349–3364",
+        "journalKey": "tpami"
+      },
+      {
+        "id": 2,
+        "title": "Domain-Adversarial Training of Neural Networks",
+        "authors": "Yaroslav Ganin, Evgeniya Ustinova, Hana Ajakan, Pascal Germain, Hugo Larochelle, François Laviolette, Mario Marchand, Victor Lempitsky",
+        "year": 2016,
+        "venue": "Journal of Machine Learning Research 17(59):1–35",
+        "url": "https://jmlr.org/papers/v17/15-239.html",
+        "pdfUrl": "https://jmlr.org/papers/volume17/15-239/15-239.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "journalKey": "jmlr"
+      },
+      {
+        "id": 3,
+        "title": "Gradient-Based Learning Applied to Document Recognition",
+        "authors": "Yann LeCun, Léon Bottou, Yoshua Bengio, Patrick Haffner",
+        "year": 1998,
+        "venue": "Proceedings of the IEEE",
+        "url": "https://bottou.org/papers/lecun-98h",
+        "pdfUrl": "https://leon.bottou.org/publications/pdf/ieee-1998.pdf",
+        "publicationType": "已发表",
+        "journalKey": "proceedings-ieee",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "ENGINEERING, ELECTRICAL & ELECTRONIC",
+          "sourceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2025.pdf",
+          "sourceLabel": "IEEE 官方期刊指标表，2025 年 12 月版",
+          "secondarySourceUrl": "https://scholar2.pusan.ac.kr/journals/019f8e7a-ba19-7344-8b53-55b1ed3c0195",
+          "verified": true
+        }
+      }
+    ],
+    "evidenceSummary": "从高分辨率表示与卷积网络理解图像特征，再借助 DANN 阅读源域与目标域发生变化时的分类学习。[1][2][3]"
+  },
+  {
+    "id": "object-detection",
+    "name": "目标检测",
+    "en": "Object detection",
+    "group": "应用任务",
+    "description": "同时回答“是什么”和“在哪里”，输出目标类别与位置。",
+    "icon": "expand",
+    "modelIds": [
+      "yolo",
+      "hrnet",
+      "mask-rcnn"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Mask R-CNN",
+        "authors": "Kaiming He, Georgia Gkioxari, Piotr Dollár, Ross Girshick",
+        "year": 2020,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "url": "https://doi.org/10.1109/TPAMI.2018.2844175",
+        "doi": "10.1109/TPAMI.2018.2844175",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+        "version": "正式期刊版本；2018 年在线发表，2020 年编入卷期",
+        "volume": "42",
+        "issue": "2",
+        "pages": "386–397",
+        "journalKey": "tpami"
+      }
+    ],
+    "evidenceSummary": "Mask R-CNN 在目标检测框架上加入逐实例掩膜预测分支；本类同时收录检测骨干与直接输出目标位置的模型。[1]"
+  },
+  {
+    "id": "image-segmentation",
+    "name": "图像分割",
+    "en": "Image segmentation",
+    "group": "应用任务",
+    "description": "给图像像素或对象实例分配区域标签，区分语义分割、实例分割和提示式分割。",
+    "icon": "layers",
+    "modelIds": [
+      "unet",
+      "sam",
+      "models-genesis",
+      "hrnet",
+      "mask-rcnn",
+      "deeplab",
+      "unet-plus-plus",
+      "nnunet",
+      "medsam",
+      "cellpose",
+      "cellpose2",
+      "cellpose3",
+      "microsam"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation",
+        "authors": "Fabian Isensee, Paul F. Jaeger, Simon A. A. Kohl, Jens Petersen, Klaus H. Maier-Hein",
+        "year": 2021,
+        "venue": "Nature Methods",
+        "url": "https://doi.org/10.1038/s41592-020-01008-z",
+        "doi": "10.1038/s41592-020-01008-z",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "© Springer Nature / 原作者。出版社公开展示该图，文章页面未声明 CC BY 开放许可；未将公开可访问等同于自由再授权。",
+        "version": "出版社正式期刊版本；2020 在线发表，2021 卷期",
+        "volume": "18",
+        "pages": "203–211",
+        "journalKey": "nature-methods"
+      },
+      {
+        "id": 2,
+        "title": "Segment anything in medical images",
+        "authors": "Jun Ma, Yuting He, Feifei Li, Lin Han, Chenyu You, Bo Wang",
+        "year": 2024,
+        "venue": "Nature Communications",
+        "url": "https://doi.org/10.1038/s41467-024-44824-z",
+        "doi": "10.1038/s41467-024-44824-z",
+        "pdfUrl": "https://www.nature.com/articles/s41467-024-44824-z.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "version": "出版社正式期刊 PDF",
+        "volume": "15",
+        "articleNumber": "654",
+        "journalKey": "nature-communications"
+      },
+      {
+        "id": 3,
+        "title": "DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs",
+        "authors": "Liang-Chieh Chen, George Papandreou, Iasonas Kokkinos, Kevin Murphy, Alan L. Yuille",
+        "year": 2018,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "url": "https://doi.org/10.1109/TPAMI.2017.2699184",
+        "doi": "10.1109/TPAMI.2017.2699184",
+        "pdfUrl": "https://www.cs.jhu.edu/~alanlab/Pubs17/chen2017deeplab.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+        "version": "作者主页公开的 TPAMI 期刊稿（2017 在线发表，2018 卷期）",
+        "volume": "40",
+        "issue": "4",
+        "pages": "834–848",
+        "journalKey": "tpami"
+      }
+    ],
+    "evidenceSummary": "语义分割与实例分割具有不同输出要求。这里以 nnU-Net 的自动配置、MedSAM 的提示分割和 DeepLab 的密集预测作为期刊阅读入口。[1][2][3]"
+  },
+  {
+    "id": "data-augmentation",
+    "name": "数据增强",
+    "en": "Data augmentation",
+    "group": "数据与训练",
+    "description": "通过可控变换或合成数据扩充训练分布；是否保持标签语义，需要根据任务验证。",
+    "icon": "plus",
+    "modelIds": [
+      "vae",
+      "gan",
+      "ddpm",
+      "latent-diffusion",
+      "dit",
+      "latentaugment"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "LatentAugment: Data Augmentation via Guided Manipulation of GAN’s Latent Space",
+        "authors": "Lorenzo Tronchin, Minh H. Vu, Paolo Soda, Tommy Löfstedt",
+        "year": 2025,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 47(12):11519–11533",
+        "url": "https://doi.org/10.1109/TPAMI.2025.3598866",
+        "pdfUrl": "https://arxiv.org/pdf/2307.11375",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "pdfVersion": "早期作者预印本；正式出版信息以 DOI 为准",
+        "journalKey": "tpami"
+      },
+      {
+        "title": "Advances in diffusion models for image data augmentation: a review of methods, models, evaluation metrics and future research directions",
+        "authors": "Panagiotis Alimisis, Ioannis Mademlis, Panagiotis Radoglou-Grammatikis, Panagiotis Sarigiannidis, Georgios Th. Papadopoulos",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review 58:112",
+        "url": "https://doi.org/10.1007/s10462-025-11116-x",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11116-x.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "scope": "review",
+        "id": 2
+      }
+    ],
+    "evidenceSummary": "LatentAugment 研究如何在生成模型的潜空间中构造增强样本。生成样本能否用于训练，还要核对条件、标签一致性和下游任务。[1]"
+  },
+  {
+    "id": "few-shot",
+    "name": "小样本学习",
+    "en": "Few-shot learning",
+    "group": "学习范式",
+    "description": "用少量有标签样本适应新任务。任务式元学习、预训练迁移和上下文学习是不同路线。",
+    "icon": "spark",
+    "modelIds": [
+      "maml",
+      "reptile",
+      "tabpfn",
+      "tabpfn-3-5",
+      "gpt",
+      "meta-transfer-hard",
+      "prototype-completion",
+      "trpn-d",
+      "ale",
+      "cellpose2"
+    ],
+    "references": [
+      {
+        "title": "A survey of deep meta-learning",
+        "authors": "Mike Huisman, Jan N. van Rijn, Aske Plaat",
+        "year": 2021,
+        "venue": "Artificial Intelligence Review 54:4483–4541",
+        "url": "https://doi.org/10.1007/s10462-021-10004-4",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-021-10004-4.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "id": 1
+      },
+      {
+        "id": 2,
+        "title": "Prototype Completion for Few-Shot Learning",
+        "authors": "Baoquan Zhang, Xutao Li, Yunming Ye, Shanshan Feng",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(10):12250–12268",
+        "url": "https://doi.org/10.1109/TPAMI.2023.3277881",
+        "pdfUrl": "https://arxiv.org/pdf/2108.05010",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "pdfVersion": "早期作者预印本；正式出版信息以 DOI 为准",
+        "journalKey": "tpami"
+      },
+      {
+        "id": 3,
+        "title": "Cellpose 2.0: how to train your own model",
+        "authors": "Marius Pachitariu, Carsen Stringer",
+        "year": 2022,
+        "venue": "Nature Methods",
+        "url": "https://doi.org/10.1038/s41592-022-01663-4",
+        "doi": "10.1038/s41592-022-01663-4",
+        "pdfUrl": "https://www.nature.com/articles/s41592-022-01663-4.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "version": "出版社正式期刊 PDF",
+        "volume": "19",
+        "pages": "1634–1641",
+        "journalKey": "nature-methods"
+      }
+    ],
+    "evidenceSummary": "少量目标标签可以与跨任务元学习、类别原型先验或预训练模型微调结合；这些方法对基础训练数据和任务划分的要求并不相同。[1][2][3]"
+  },
+  {
+    "id": "zero-shot",
+    "name": "零样本学习",
+    "en": "Zero-shot learning",
+    "group": "学习范式",
+    "description": "目标类别没有训练样本时，借助属性、文本或预训练语义进行推断；不等于没有任何训练数据。",
+    "icon": "bolt",
+    "modelIds": [
+      "clip",
+      "gpt",
+      "dap-iap",
+      "ale"
+    ],
+    "references": [
+      {
+        "title": "Vision-Language Models for Vision Tasks: A Survey",
+        "authors": "Jingyi Zhang, Jiaxing Huang, Sheng Jin, Shijian Lu",
+        "year": 2024,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 46(8):5625–5644",
+        "url": "https://doi.org/10.1109/TPAMI.2024.3369699",
+        "pdfUrl": "https://arxiv.org/pdf/2304.00685",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "id": 1
+      },
+      {
+        "id": 2,
+        "title": "Attribute-Based Classification for Zero-Shot Visual Object Categorization",
+        "authors": "Christoph H. Lampert, Hannes Nickisch, Stefan Harmeling",
+        "year": 2014,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 36(3):453–465",
+        "url": "https://doi.org/10.1109/TPAMI.2013.140",
+        "pdfUrl": "https://hannes.nickisch.org/papers/articles/lampert13attributes.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "onlineYear": 2013,
+        "journalKey": "tpami"
+      },
+      {
+        "id": 3,
+        "title": "Label-Embedding for Image Classification",
+        "authors": "Zeynep Akata, Florent Perronnin, Zaid Harchaoui, Cordelia Schmid",
+        "year": 2016,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 38(7):1425–1438",
+        "url": "https://doi.org/10.1109/TPAMI.2015.2487986",
+        "pdfUrl": "https://www.mpi-inf.mpg.de/fileadmin/inf/d2/akata/TPAMI2487986.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "onlineYear": 2015,
+        "journalKey": "tpami"
+      }
+    ],
+    "evidenceSummary": "零样本识别需要明确未见类别如何提供语义信息。视觉语言综述、属性预测和标签嵌入论文给出三种阅读入口。[1][2][3]"
+  },
+  {
+    "id": "meta-learning",
+    "name": "元学习",
+    "en": "Meta-learning",
+    "group": "学习范式",
+    "description": "从一组任务中学习适应新任务的方法、表示或初始化，目标是更快、更稳地适应。",
+    "icon": "brain",
+    "modelIds": [
+      "maml",
+      "reptile",
+      "meta-transfer-hard",
+      "prototype-completion",
+      "trpn-d"
+    ],
+    "references": [
+      {
+        "title": "A survey of deep meta-learning",
+        "authors": "Mike Huisman, Jan N. van Rijn, Aske Plaat",
+        "year": 2021,
+        "venue": "Artificial Intelligence Review 54:4483–4541",
+        "url": "https://doi.org/10.1007/s10462-021-10004-4",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-021-10004-4.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "id": 1
+      },
+      {
+        "id": 2,
+        "title": "Meta-Transfer Learning Through Hard Tasks",
+        "authors": "Qianru Sun, Yaoyao Liu, Zhaozheng Chen, Tat-Seng Chua, Bernt Schiele",
+        "year": 2022,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 44(3):1443–1456",
+        "url": "https://doi.org/10.1109/TPAMI.2020.3018506",
+        "pdfUrl": "https://lyy.mpi-inf.mpg.de/preprints/Meta_Transfer_Learning_through_Hard_Tasks.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "onlineYear": 2020,
+        "journalKey": "tpami"
+      }
+    ],
+    "evidenceSummary": "元学习从多个训练任务中学习新任务的适应方式；优化型初始化、度量型原型和预训练迁移结合的设计可分别比较。[1][2]"
+  },
+  {
+    "id": "transfer-learning",
+    "name": "迁移学习",
+    "en": "Transfer learning",
+    "group": "学习范式",
+    "description": "把源任务的表示或知识用于目标任务，包含微调、特征迁移和领域适应。",
+    "icon": "route",
+    "modelIds": [
+      "alexnet",
+      "vgg",
+      "resnet",
+      "densenet",
+      "efficientnet",
+      "mobilenet",
+      "bert",
+      "gpt",
+      "vit",
+      "swin",
+      "clip",
+      "sam",
+      "dinov2",
+      "dann",
+      "meta-transfer-hard",
+      "prototype-completion",
+      "trpn-d",
+      "dap-iap",
+      "ale",
+      "models-genesis",
+      "hrnet",
+      "medsam",
+      "cellpose2",
+      "microsam",
+      "deepseek-r1"
+    ],
+    "references": [
+      {
+        "title": "Vision-Language Models for Vision Tasks: A Survey",
+        "authors": "Jingyi Zhang, Jiaxing Huang, Sheng Jin, Shijian Lu",
+        "year": 2024,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 46(8):5625–5644",
+        "url": "https://doi.org/10.1109/TPAMI.2024.3369699",
+        "pdfUrl": "https://arxiv.org/pdf/2304.00685",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "id": 1
+      },
+      {
+        "id": 2,
+        "title": "Domain-Adversarial Training of Neural Networks",
+        "authors": "Yaroslav Ganin, Evgeniya Ustinova, Hana Ajakan, Pascal Germain, Hugo Larochelle, François Laviolette, Mario Marchand, Victor Lempitsky",
+        "year": 2016,
+        "venue": "Journal of Machine Learning Research 17(59):1–35",
+        "url": "https://jmlr.org/papers/v17/15-239.html",
+        "pdfUrl": "https://jmlr.org/papers/volume17/15-239/15-239.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "journalKey": "jmlr"
+      },
+      {
+        "id": 3,
+        "title": "Models Genesis",
+        "authors": "Zongwei Zhou, Vatsal Sodha, Jiaxuan Pang, Michael B. Gotway, Jianming Liang",
+        "year": 2021,
+        "venue": "Medical Image Analysis 67:101840",
+        "url": "https://doi.org/10.1016/j.media.2020.101840",
+        "pdfUrl": "https://arxiv.org/pdf/2004.07882",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "onlineYear": 2020,
+        "pdfVersion": "作者公开的期刊论文稿；正式出版年份以 DOI 记录的 2021 年为准",
+        "journalKey": "medical-image-analysis"
+      }
+    ],
+    "evidenceSummary": "迁移既可通过预训练表示和任务适配，也可通过领域对齐或自监督预训练实现；目标域的数据与标注条件决定可选方法。[1][2][3]"
+  },
+  {
+    "id": "self-supervised",
+    "name": "自监督学习",
+    "en": "Self-supervised learning",
+    "group": "学习范式",
+    "description": "从数据本身构造训练目标，先学习表示，再用于分类、分割或其他下游任务。",
+    "icon": "loop",
+    "modelIds": [
+      "bert",
+      "gpt",
+      "autoencoder",
+      "vae",
+      "dinov2",
+      "models-genesis"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Models Genesis",
+        "authors": "Zongwei Zhou, Vatsal Sodha, Jiaxuan Pang, Michael B. Gotway, Jianming Liang",
+        "year": 2021,
+        "venue": "Medical Image Analysis 67:101840",
+        "url": "https://doi.org/10.1016/j.media.2020.101840",
+        "pdfUrl": "https://arxiv.org/pdf/2004.07882",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "onlineYear": 2020,
+        "pdfVersion": "作者公开的期刊论文稿；正式出版年份以 DOI 记录的 2021 年为准",
+        "journalKey": "medical-image-analysis"
+      }
+    ],
+    "evidenceSummary": "Models Genesis 用无标签三维医学图像的恢复任务学习表示，再迁移到有监督的分类与分割任务，展示自监督与迁移的连接。[1]"
+  },
+  {
+    "id": "generative-modeling",
+    "name": "生成建模",
+    "en": "Generative modeling",
+    "group": "应用任务",
+    "description": "学习数据分布以生成新样本，包括自回归、潜变量、对抗和扩散路线。",
+    "icon": "spark",
+    "modelIds": [
+      "vae",
+      "gan",
+      "ddpm",
+      "latent-diffusion",
+      "dit",
+      "gpt",
+      "latentaugment",
+      "deepseek-r1"
+    ],
+    "references": [
+      {
+        "title": "Diffusion Models in Vision: A Survey",
+        "authors": "Florinel-Alin Croitoru, Vlad Hondru, Radu Tudor Ionescu, Mubarak Shah",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(9):10850–10869",
+        "url": "https://doi.org/10.1109/TPAMI.2023.3261988",
+        "pdfUrl": "https://arxiv.org/pdf/2209.04747",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "id": 1
+      },
+      {
+        "title": "Advances in diffusion models for image data augmentation: a review of methods, models, evaluation metrics and future research directions",
+        "authors": "Panagiotis Alimisis, Ioannis Mademlis, Panagiotis Radoglou-Grammatikis, Panagiotis Sarigiannidis, Georgios Th. Papadopoulos",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review 58:112",
+        "url": "https://doi.org/10.1007/s10462-025-11116-x",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11116-x.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "scope": "review",
+        "id": 2
+      }
+    ],
+    "evidenceSummary": "扩散综述比较了去噪生成与 VAE、GAN 的建模关系，也讨论了视觉条件生成。类别归属不表示每种模型都支持所有模态。[1]"
+  },
+  {
+    "id": "time-series",
+    "name": "时序与序列",
+    "en": "Time series & sequences",
+    "group": "应用任务",
+    "description": "处理带顺序的观测或符号，任务可以是预测、编码、生成或序列到序列映射。",
+    "icon": "route",
+    "modelIds": [
+      "rnn",
+      "lstm",
+      "gru",
+      "tcn",
+      "transformer",
+      "mamba",
+      "mamba2"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "A comprehensive survey of deep learning for time series forecasting: architectural diversity and open challenges",
+        "authors": "Jongseon Kim, Hyungjoon Kim, HyunGi Kim, Dongjun Lee, Sungroh Yoon",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review",
+        "volume": "58",
+        "article": "216",
+        "doi": "10.1007/s10462-025-11223-9",
+        "url": "https://doi.org/10.1007/s10462-025-11223-9",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11223-9.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      {
+        "title": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+        "authors": "Shams Forruque Ahmed, Md. Sakib Bin Alam, Maruf Hassan, et al.",
+        "year": 2023,
+        "venue": "Artificial Intelligence Review 56:13521–13617",
+        "url": "https://doi.org/10.1007/s10462-023-10466-8",
+        "doi": "10.1007/s10462-023-10466-8",
+        "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "id": 2
+      }
+    ],
+    "evidenceSummary": "时间序列预测利用历史顺序估计未来值；这篇综述比较循环、卷积、图网络、Transformer、扩散和 Mamba 等架构，并讨论通道依赖与分布变化。[1]"
+  },
+  {
+    "id": "tabular-learning",
+    "name": "表格学习",
+    "en": "Tabular learning",
+    "group": "应用任务",
+    "description": "处理每行一个样本、每列一个属性的数据，比较线性模型、树模型与表格神经网络。",
+    "icon": "grid",
+    "modelIds": [
+      "linear-regression",
+      "logistic-regression",
+      "ridge",
+      "lasso",
+      "elastic-net",
+      "svm",
+      "knn",
+      "decision-tree",
+      "random-forest",
+      "extra-trees",
+      "adaboost",
+      "gbdt",
+      "xgboost",
+      "lightgbm",
+      "catboost",
+      "naive-bayes",
+      "gaussian-process",
+      "krr",
+      "tabpfn",
+      "tabm",
+      "tabpfn-3-5",
+      "mlp",
+      "kan"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Tabular data: Deep learning is not all you need",
+        "authors": "Ravid Shwartz-Ziv, Amitai Armon",
+        "year": 2022,
+        "venue": "Information Fusion",
+        "volume": "81",
+        "pages": "84–90",
+        "doi": "10.1016/j.inffus.2021.11.011",
+        "url": "https://doi.org/10.1016/j.inffus.2021.11.011",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      {
+        "id": 2,
+        "title": "Accurate Predictions on Small Data with a Tabular Foundation Model",
+        "authors": "Noah Hollmann et al.",
+        "year": 2025,
+        "venue": "Nature, 637, 319–326",
+        "url": "https://www.nature.com/articles/s41586-024-08328-6",
+        "pdfUrl": "https://www.nature.com/articles/s41586-024-08328-6.pdf",
+        "publicationType": "已发表",
+        "journalKey": "nature",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      }
+    ],
+    "evidenceSummary": "表格学习处理不同量纲、类型及缺失情况的列特征；该研究比较深度模型和梯度提升树，提醒模型选择应基于数据特点及一致的实验设置。[1]"
+  },
+  {
+    "id": "scientific-ml",
+    "name": "科学机器学习",
+    "en": "Scientific machine learning",
+    "group": "应用任务",
+    "description": "学习物理规律、函数映射和工程响应，重点考察物理约束、跨条件泛化与数据需求。",
+    "icon": "flask",
+    "modelIds": [
+      "fno",
+      "deeponet",
+      "pinn",
+      "gaussian-process",
+      "krr",
+      "kan"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Physics-informed machine learning",
+        "authors": "George Em Karniadakis, Ioannis G. Kevrekidis, Lu Lu, Paris Perdikaris, Sifan Wang, Liu Yang",
+        "year": 2021,
+        "venue": "Nature Reviews Physics",
+        "volume": "3",
+        "pages": "422–440",
+        "doi": "10.1038/s42254-021-00314-5",
+        "url": "https://doi.org/10.1038/s42254-021-00314-5",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "PHYSICS, APPLIED",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6250&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      {
+        "id": 2,
+        "title": "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators",
+        "authors": "Lu Lu, Pengzhan Jin, Guofei Pang, Zhongqiang Zhang, George Em Karniadakis",
+        "year": 2021,
+        "venue": "Nature Machine Intelligence",
+        "url": "https://www.nature.com/articles/s42256-021-00302-5",
+        "pdfUrl": "https://arxiv.org/pdf/1910.03193",
+        "publicationType": "已发表",
+        "journalKey": "nature-machine-intelligence",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      {
+        "id": 3,
+        "title": "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations",
+        "authors": "Maziar Raissi, Paris Perdikaris, George Em Karniadakis",
+        "year": 2019,
+        "venue": "Journal of Computational Physics",
+        "url": "https://doi.org/10.1016/j.jcp.2018.10.045",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "journalKey": "jcp",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "PHYSICS, MATHEMATICAL",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6254&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      {
+        "title": "Neural Operator: Learning Maps Between Function Spaces With Applications to PDEs",
+        "authors": "Nikola Kovachki, Zongyi Li, Burigede Liu, Kamyar Azizzadenesheli, Kaushik Bhattacharya, Andrew Stuart, Anima Anandkumar",
+        "year": 2023,
+        "venue": "Journal of Machine Learning Research 24(89):1–97",
+        "url": "https://jmlr.org/papers/v24/21-1524.html",
+        "pdfUrl": "https://jmlr.org/papers/volume24/21-1524/21-1524.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 期刊理论与方法扩展",
+        "scope": "variant",
+        "id": 4
+      }
+    ],
+    "evidenceSummary": "科学机器学习可以把观测数据与物理规律共同纳入模型，用于正问题、逆问题以及从数据中识别未知物理关系。[1]"
+  },
+  {
+    "id": "reinforcement-learning",
+    "name": "强化学习与决策",
+    "en": "Reinforcement learning",
+    "group": "学习范式",
+    "description": "通过状态、动作与奖励学习决策，包括价值方法、策略优化、世界模型及离线学习。",
+    "icon": "flag",
+    "modelIds": [
+      "q-learning",
+      "sarsa",
+      "reinforce",
+      "dqn",
+      "double-dqn",
+      "dueling-dqn",
+      "prioritized-replay",
+      "a3c",
+      "trpo",
+      "ppo",
+      "ddpg",
+      "td3",
+      "sac",
+      "rainbow",
+      "alphazero",
+      "muzero",
+      "dreamerv3",
+      "cql",
+      "iql",
+      "decision-transformer",
+      "dpo",
+      "grpo",
+      "deepseek-r1"
+    ],
+    "references": [
+      {
+        "title": "Deep Reinforcement Learning Versus Evolution Strategies: A Comparative Survey",
+        "authors": "Amjad Yousef Majid, Serge Saaybi, Vincent François-Lavet, R. Venkatesha Prasad, Chris Verhoeven",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems 35(9):11939–11957",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3264540",
+        "doi": "10.1109/TNNLS.2023.3264540",
+        "pdfUrl": "https://pure.tudelft.nl/ws/portalfiles/portal/225312599/Deep_Reinforcement_Learning_Versus_Evolution_Strategies_A_Comparative_Survey.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "id": 1
+      }
+    ],
+    "evidenceSummary": "强化学习通过环境交互和奖励构造学习问题；所引综述区分价值学习、策略学习与 actor–critic，并讨论并行训练和探索。[1]"
+  },
+  {
+    "id": "multimodal-learning",
+    "name": "多模态学习",
+    "en": "Multimodal learning",
+    "group": "应用任务",
+    "description": "联合图像、文本等不同模态；对齐表示和跨模态理解需要匹配的数据与目标。",
+    "icon": "compare",
+    "modelIds": [
+      "clip"
+    ],
+    "references": [
+      {
+        "title": "Vision-Language Models for Vision Tasks: A Survey",
+        "authors": "Jingyi Zhang, Jiaxing Huang, Sheng Jin, Shijian Lu",
+        "year": 2024,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 46(8):5625–5644",
+        "url": "https://doi.org/10.1109/TPAMI.2024.3369699",
+        "pdfUrl": "https://arxiv.org/pdf/2304.00685",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "id": 1
+      }
+    ],
+    "evidenceSummary": "视觉语言模型通过图文信息建立关联，可用于零样本视觉识别及多种任务适配；具体输入、训练目标与提示方式需要按模型检查。[1]"
+  },
+  {
+    "id": "graph-learning",
+    "name": "图学习",
+    "en": "Graph learning",
+    "group": "应用任务",
+    "description": "利用节点、边与邻域关系，学习节点、边或整个图的表示。",
+    "icon": "share",
+    "modelIds": [
+      "gcn",
+      "gat",
+      "graphsage"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "A Comprehensive Survey on Graph Neural Networks",
+        "authors": "Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, Philip S. Yu",
+        "year": 2021,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "32",
+        "issue": "1",
+        "pages": "4–24",
+        "doi": "10.1109/TNNLS.2020.2978386",
+        "url": "https://doi.org/10.1109/TNNLS.2020.2978386",
+        "pdfUrl": "https://research-repository.griffith.edu.au/server/api/core/bitstreams/7023780a-73fc-4eb2-9130-454761377669/content",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      }
+    ],
+    "evidenceSummary": "图学习围绕节点及其连接关系建模，图神经网络综述将相关方法归为循环图网络、图卷积、图自编码器和时空图网络等方向。[1]"
+  },
+  {
+    "id": "anomaly-detection",
+    "name": "异常检测",
+    "en": "Anomaly detection",
+    "group": "应用任务",
+    "description": "识别偏离正常模式的样本；无监督异常分数与监督故障分类需要分开评估。",
+    "icon": "shield",
+    "modelIds": [
+      "isolation-forest",
+      "dbscan",
+      "autoencoder"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Deep Learning for Anomaly Detection: A Review",
+        "authors": "Guansong Pang, Chunhua Shen, Longbing Cao, Anton van den Hengel",
+        "year": 2021,
+        "venue": "ACM Computing Surveys",
+        "volume": "54",
+        "issue": "2",
+        "article": "38",
+        "pages": "1–38",
+        "doi": "10.1145/3439950",
+        "url": "https://doi.org/10.1145/3439950",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      }
+    ],
+    "evidenceSummary": "异常检测关注偏离常见数据模式的样本；这篇综述按表示学习和异常评分方式整理深度异常检测方法，并讨论其假设与局限。[1]"
+  },
+  {
+    "id": "clustering-reduction",
+    "name": "聚类与降维",
+    "en": "Clustering & reduction",
+    "group": "数据与训练",
+    "description": "在无标签数据中发现分组，或把高维输入压缩成便于分析的表示。",
+    "icon": "layers",
+    "modelIds": [
+      "kmeans",
+      "dbscan",
+      "gmm",
+      "pca",
+      "autoencoder"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Data Clustering: A Review",
+        "authors": "Anil K. Jain, M. Narasimha Murty, Patrick J. Flynn",
+        "year": 1999,
+        "venue": "ACM Computing Surveys",
+        "volume": "31",
+        "issue": "3",
+        "pages": "264–323",
+        "doi": "10.1145/331499.331504",
+        "url": "https://doi.org/10.1145/331499.331504",
+        "pdfUrl": "https://www.ee.columbia.edu/~sfchang/course/svia/papers/jain99data-clustering-review.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      }
+    ],
+    "evidenceSummary": "聚类依据数据之间的相似性组织未标注样本；这篇综述讨论表示与特征提取、相似度、层次和划分式聚类以及结果评估。[1]"
+  }
+]

@@ -1,0 +1,886 @@
+[
+  {
+    "id": "dann",
+    "name": "DANN",
+    "fullName": "Domain-Adversarial Neural Network",
+    "category": "dl",
+    "family": "领域适应",
+    "year": 2016,
+    "tags": [
+      "迁移学习",
+      "无监督领域适应",
+      "对抗训练",
+      "计算机视觉"
+    ],
+    "level": "进阶",
+    "summary": "让特征保留分类信息，同时弱化源域与目标域之间的差异。",
+    "overview": "DANN 面向源域有标签、目标域没有标签的领域适应：例如训练图片与实际采集图片来自不同环境，但任务的类别体系相同。它把分类学习和领域对抗放入同一个网络，寻找既能区分类别、又不容易暴露数据来源的表示。这里收录的是 2016 年 JMLR 期刊论文。[1]",
+    "mechanism": "特征提取器同时连接标签预测器和领域判别器。标签预测器使用源域标签学习任务；领域判别器判断特征来自源域还是目标域。梯度反转层在前向传播时保持输入不变，反向传播时把领域梯度乘以负系数，使特征提取器与领域判别器形成对抗，联合优化分类能力与领域不变性。[1]",
+    "architecture": [
+      {
+        "name": "共享特征提取器",
+        "description": "把源域和目标域输入映射到同一特征空间。"
+      },
+      {
+        "name": "标签预测器",
+        "description": "依靠有标签的源域样本学习目标任务。"
+      },
+      {
+        "name": "领域判别器",
+        "description": "接收两个域的特征，预测样本来自哪个域。"
+      },
+      {
+        "name": "梯度反转层",
+        "description": "把领域判别梯度反向传给特征提取器，形成对抗训练。"
+      }
+    ],
+    "strengths": [
+      "只需要源域任务标签，能利用目标域无标签样本",
+      "领域适应模块可以接入常见神经网络",
+      "任务损失与领域损失在同一训练流程中优化"
+    ],
+    "limitations": [
+      "通常要求源域与目标域共享类别体系",
+      "只对齐整体分布时，可能把不同类别错误混合",
+      "需要目标域数据参与训练，不能直接等同于域泛化"
+    ],
+    "useCases": [
+      "不同成像环境之间的图像分类适应",
+      "源设备有标注、目标设备标注不足的识别任务",
+      "同类别跨数据集迁移的领域适应基线"
+    ],
+    "inputs": "带类别标签的源域样本，以及无类别标签的目标域样本",
+    "outputs": "适应目标域的特征表示与类别预测",
+    "complexity": "中",
+    "dataNeed": "源域有标签；目标域有无标签数据",
+    "related": [
+      "cnn",
+      "resnet",
+      "meta-transfer-hard"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Domain-Adversarial Training of Neural Networks",
+        "authors": "Yaroslav Ganin, Evgeniya Ustinova, Hana Ajakan, Pascal Germain, Hugo Larochelle, François Laviolette, Mario Marchand, Victor Lempitsky",
+        "year": 2016,
+        "venue": "Journal of Machine Learning Research 17(59):1–35",
+        "url": "https://jmlr.org/papers/v17/15-239.html",
+        "pdfUrl": "https://jmlr.org/papers/volume17/15-239/15-239.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        }
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-learning-dann.png",
+      "caption": "DANN 原论文图 1：共享特征、标签预测器、领域判别器与梯度反转层。",
+      "figureNumber": "Fig. 1",
+      "paperTitle": "Domain-Adversarial Training of Neural Networks",
+      "sourceUrl": "https://jmlr.org/papers/v17/15-239.html",
+      "pdfUrl": "https://jmlr.org/papers/volume17/15-239/15-239.pdf",
+      "page": 12,
+      "license": "原作者及出版方保留权利；图像复用许可请参照论文，网站代码许可证不适用于此图。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "original",
+      "note": "来自 JMLR 正式论文 PDF，第 12 页；裁切图区域，未重绘。"
+    },
+    "figureNote": ""
+  },
+  {
+    "id": "meta-transfer-hard",
+    "name": "MTL · Hard Tasks",
+    "fullName": "Meta-Transfer Learning Through Hard Tasks",
+    "category": "dl",
+    "family": "元学习与迁移",
+    "year": 2022,
+    "tags": [
+      "元学习",
+      "迁移学习",
+      "小样本",
+      "课程学习",
+      "计算机视觉"
+    ],
+    "level": "高级",
+    "summary": "在预训练网络上学习缩放和平移参数，再用困难任务训练快速适应能力。",
+    "overview": "Meta-Transfer Learning 将大规模预训练的深层视觉表示与小样本元学习结合起来。目标是在只有少量标注的新类别上完成分类，同时避免直接用少量样本更新整个深层网络。TPAMI 期刊版通过困难任务构建元训练批次，把更多学习机会分配给容易混淆的类别组合。[1]",
+    "mechanism": "网络先在基础类别上预训练，随后固定主体权重，学习作用于权重和偏置的 scaling / shifting 参数。元训练使用多个小样本任务，内部步骤适应任务分类器，外部步骤更新可迁移参数；hard-task 元批次根据任务中的困难类别组织后续训练，测试时再用新任务的支持集适应分类器。[1]",
+    "architecture": [
+      {
+        "name": "大规模预训练骨干",
+        "description": "从基础类别学习可迁移的深层视觉特征。"
+      },
+      {
+        "name": "缩放与平移模块",
+        "description": "在固定主体权重上学习轻量的任务适应参数。"
+      },
+      {
+        "name": "任务分类器",
+        "description": "根据每个任务的少量支持样本调整决策边界。"
+      },
+      {
+        "name": "困难任务元批次",
+        "description": "聚焦容易混淆的类别组合，驱动元训练。"
+      }
+    ],
+    "strengths": [
+      "利用已有深层特征，降低从零进行小样本训练的难度",
+      "减少需要适应的主体参数，有助于控制过拟合",
+      "困难任务采样让训练关注当前薄弱的类别组合"
+    ],
+    "limitations": [
+      "仍需要足够的基础类别和预训练数据",
+      "困难任务的定义与采样策略增加训练设计成本",
+      "预训练域与目标域差异大时，固定骨干可能限制适应"
+    ],
+    "useCases": [
+      "每类只有少量图片的新类别识别",
+      "已有视觉预训练网络的小样本任务扩展",
+      "比较元学习、微调和迁移学习的实验基线"
+    ],
+    "inputs": "基础类别训练集，以及按任务组织的少量支持样本与查询样本",
+    "outputs": "适合新任务的分类器与类别预测",
+    "complexity": "高",
+    "dataNeed": "基础类别较多；目标类别标注很少",
+    "related": [
+      "maml",
+      "reptile",
+      "resnet",
+      "prototype-completion"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "few-shot",
+      "meta-learning",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "meta-learning",
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Meta-Transfer Learning Through Hard Tasks",
+        "authors": "Qianru Sun, Yaoyao Liu, Zhaozheng Chen, Tat-Seng Chua, Bernt Schiele",
+        "year": 2022,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 44(3):1443–1456",
+        "url": "https://doi.org/10.1109/TPAMI.2020.3018506",
+        "pdfUrl": "https://lyy.mpi-inf.mpg.de/preprints/Meta_Transfer_Learning_through_Hard_Tasks.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "onlineYear": 2020
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-learning-mtl-hard.png",
+      "caption": "期刊论文作者公开稿图 1：预训练、元迁移训练和元测试的三个阶段。",
+      "figureNumber": "Fig. 1",
+      "paperTitle": "Meta-Transfer Learning Through Hard Tasks",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2020.3018506",
+      "pdfUrl": "https://lyy.mpi-inf.mpg.de/preprints/Meta_Transfer_Learning_through_Hard_Tasks.pdf",
+      "page": 3,
+      "license": "原作者及出版方保留权利；图像复用许可请参照论文，网站代码许可证不适用于此图。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "original",
+      "note": "图来自与 TPAMI 期刊论文同题的作者公开稿，PDF 第 3 页；此页码不是期刊印刷页码。保留期刊正式 DOI，未将早期会议论文标为 Q1。"
+    },
+    "figureNote": ""
+  },
+  {
+    "id": "prototype-completion",
+    "name": "ProtoComNet",
+    "fullName": "Prototype Completion for Few-Shot Learning",
+    "category": "dl",
+    "family": "原型与度量学习",
+    "year": 2023,
+    "tags": [
+      "小样本",
+      "元学习",
+      "原型补全",
+      "属性先验",
+      "计算机视觉"
+    ],
+    "level": "高级",
+    "summary": "用部件和属性知识补全少量样本形成的类别原型。",
+    "overview": "ProtoComNet 关注小样本分类中的原型估计问题：少量支持样本的平均特征可能偏离一个类别真正具有代表性的中心。该方法引入类别级部件或属性知识，学习补足支持样本没有体现的信息，再用更完整的原型区分新类别。期刊论文同时研究归纳式和转导式小样本设置。[1]",
+    "mechanism": "方法先从基础类别提取属性或部件的代表性特征，并用属性迁移网络为未见属性推断先验。原型补全网络结合这些先验和支持集的均值原型，预测更完整的类别表示；为降低补全误差，论文还提出利用无标签样本的高斯原型融合策略，把均值原型与补全原型结合后进行分类。[1]",
+    "architecture": [
+      {
+        "name": "预训练特征提取器",
+        "description": "将图像编码到适合类别比较的特征空间。"
+      },
+      {
+        "name": "属性与部件先验",
+        "description": "保存已见属性的代表性特征，并推断未见属性先验。"
+      },
+      {
+        "name": "原型补全网络",
+        "description": "结合支持集原型与先验，补足类别表示。"
+      },
+      {
+        "name": "原型融合与分类",
+        "description": "按具体设置融合原型，再比较查询样本与类别表示。"
+      }
+    ],
+    "strengths": [
+      "直接改善少量样本估计类别中心时的信息不足",
+      "能把已有部件或属性知识用于新类别",
+      "归纳式与转导式设置有清晰的研究入口"
+    ],
+    "limitations": [
+      "需要可用且质量合适的类别属性或部件信息",
+      "错误先验可能使补全原型偏离真实类别",
+      "融合与无标签样本使用方式必须和实验设置匹配"
+    ],
+    "useCases": [
+      "有类别属性描述的细粒度小样本识别",
+      "支持样本难以覆盖类内变化的新类别分类",
+      "研究知识先验如何帮助原型学习"
+    ],
+    "inputs": "少量带标签支持图像、类别部件或属性知识；部分设置另含无标签样本",
+    "outputs": "补全后的类别原型与查询图像类别",
+    "complexity": "高",
+    "dataNeed": "基础类别数据与属性先验；目标类别少量标注",
+    "related": [
+      "meta-transfer-hard",
+      "maml",
+      "ale",
+      "trpn-d"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "few-shot",
+      "meta-learning"
+    ],
+    "paradigms": [
+      "meta-learning",
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Prototype Completion for Few-Shot Learning",
+        "authors": "Baoquan Zhang, Xutao Li, Yunming Ye, Shanshan Feng",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(10):12250–12268",
+        "url": "https://doi.org/10.1109/TPAMI.2023.3277881",
+        "pdfUrl": "https://arxiv.org/pdf/2108.05010",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "pdfVersion": "早期作者预印本；正式出版信息以 DOI 为准"
+      }
+    ],
+    "figure": null,
+    "figureNote": "正式 TPAMI 论文与 DOI 已核验；目前取得的公开 PDF 是早期作者预印本，尚未完成与期刊正式图的一致性核验，暂不展示该图。"
+  },
+  {
+    "id": "trpn-d",
+    "name": "TRPN-D",
+    "fullName": "Transductive Relation-Propagation With Decoupling Training",
+    "category": "dl",
+    "family": "图关系小样本学习",
+    "year": 2022,
+    "tags": [
+      "小样本",
+      "元学习",
+      "转导学习",
+      "图神经网络",
+      "计算机视觉"
+    ],
+    "level": "高级",
+    "summary": "把支持样本与查询样本之间的关系放入图中传播，并分开训练特征和小样本模块。",
+    "overview": "TRPN-D 是转导式小样本分类方法，它在预测时联合利用一批无标签查询样本。方法把支持—查询样本对之间的关系作为建模对象，通过图上的关系传播获得更有区分力的匹配表示，并将特征提取和小样本关系学习解耦训练。[1]",
+    "mechanism": "图中的节点表示支持—查询样本对的关系。网络利用支持样本之间已知的同类与异类关系传播信息，生成关系嵌入并预测查询类别。解耦训练用不同任务训练特征嵌入网络和小样本图模块，以减少两者只适应同一组训练类别的问题；模型因此具有明确的批量查询假设。[1]",
+    "architecture": [
+      {
+        "name": "图像嵌入网络",
+        "description": "提取支持样本和查询样本的视觉表示。"
+      },
+      {
+        "name": "关系节点构建",
+        "description": "以支持—查询样本对为单位构造关系节点。"
+      },
+      {
+        "name": "关系传播图",
+        "description": "根据同类共性和异类差异更新节点表示。"
+      },
+      {
+        "name": "解耦训练与预测",
+        "description": "分开学习特征和小样本模块，再给查询样本分类。"
+      }
+    ],
+    "strengths": [
+      "显式利用样本对关系而非仅比较孤立特征",
+      "能够使用整批查询样本的结构信息",
+      "解耦训练提供了控制特征学习与任务学习关系的途径"
+    ],
+    "limitations": [
+      "转导设置要求联合访问查询批次，部署条件更严格",
+      "构图和关系传播带来额外计算与显存开销",
+      "查询集合类别分布变化可能影响关系传播效果"
+    ],
+    "useCases": [
+      "一次拿到一批无标签新类别图片的小样本分类",
+      "支持样本极少但查询样本之间存在结构的任务",
+      "研究关系网络与图传播在视觉元学习中的作用"
+    ],
+    "inputs": "每类少量带标签支持图像，以及联合处理的无标签查询图像批次",
+    "outputs": "查询样本类别和支持—查询关系表示",
+    "complexity": "高",
+    "dataNeed": "基础类别任务集；目标类别少量支持样本",
+    "related": [
+      "prototype-completion",
+      "maml",
+      "gcn",
+      "meta-transfer-hard"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "few-shot",
+      "meta-learning"
+    ],
+    "paradigms": [
+      "meta-learning",
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Transductive Relation-Propagation With Decoupling Training for Few-Shot Learning",
+        "authors": "Yuqing Ma, Shihao Bai, Wei Liu, Shuo Wang, Yue Yu, Xiao Bai, Xianglong Liu, Meng Wang",
+        "year": 2022,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems 33(11):6652–6664",
+        "url": "https://doi.org/10.1109/TNNLS.2021.3082928",
+        "pdfUrl": "https://vaynelau.github.io/assets/pdf_files/TRPN-D.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "onlineYear": 2021
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-learning-trpn-d.png",
+      "caption": "TRPN-D 期刊原图 2：特征嵌入与小样本图模块的解耦训练流程。",
+      "figureNumber": "Fig. 2",
+      "paperTitle": "Transductive Relation-Propagation With Decoupling Training for Few-Shot Learning",
+      "sourceUrl": "https://doi.org/10.1109/TNNLS.2021.3082928",
+      "pdfUrl": "https://vaynelau.github.io/assets/pdf_files/TRPN-D.pdf",
+      "page": 4,
+      "license": "原作者及出版方保留权利；图像复用许可请参照论文，网站代码许可证不适用于此图。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "original",
+      "note": "作者网站提供的 IEEE 正式排版版本，PDF 第 4 页（期刊第 6655 页）；仅裁切原图区域。"
+    },
+    "figureNote": ""
+  },
+  {
+    "id": "dap-iap",
+    "name": "DAP / IAP",
+    "fullName": "Direct / Indirect Attribute Prediction",
+    "category": "ml",
+    "family": "属性零样本学习",
+    "year": 2014,
+    "tags": [
+      "零样本",
+      "迁移学习",
+      "属性学习",
+      "计算机视觉"
+    ],
+    "level": "进阶",
+    "summary": "通过可迁移的语义属性识别没有训练图片的新类别。",
+    "overview": "DAP 和 IAP 是属性驱动的零样本视觉分类方法。训练阶段学习已经见过的类别或属性；测试阶段只需新类别的属性描述，就能把图片映射到没有训练图像的目标类别。这里的“零样本”指目标类别缺少训练图片，仍然需要语义属性和其他类别的数据作为知识来源。[1]",
+    "mechanism": "DAP 直接学习图像到各个属性的预测器，再依据目标类别的属性签名组合预测。IAP 先预测已见类别的概率，通过已见类别与属性的关系间接得到属性概率，再推断目标类别。两种方式都把属性作为连接已见类别与未见类别的中间层。[1]",
+    "architecture": [
+      {
+        "name": "视觉特征",
+        "description": "从输入图片获得用于分类的固定长度表示。"
+      },
+      {
+        "name": "已见知识学习",
+        "description": "DAP 学习属性预测器；IAP 先学习已见类别预测器。"
+      },
+      {
+        "name": "语义属性层",
+        "description": "表示颜色、形状或部件等可跨类别共享的描述。"
+      },
+      {
+        "name": "未见类别解码",
+        "description": "将属性预测与新类别属性签名匹配。"
+      }
+    ],
+    "strengths": [
+      "不需要为每个目标类别采集训练图片",
+      "属性层让类别间迁移关系比较容易解释",
+      "将视觉表示与类别语义分开，便于替换特征来源"
+    ],
+    "limitations": [
+      "属性签名需要人工或外部知识支持",
+      "属性预测错误会传递到最终类别判断",
+      "属性独立性等建模假设可能无法描述复杂类别关系"
+    ],
+    "useCases": [
+      "有清晰属性定义但缺少图片的新物种识别研究",
+      "新类别频繁增加的属性检索与分类实验",
+      "零样本学习课程中的可解释基线"
+    ],
+    "inputs": "已见类别或属性训练样本，以及未见类别的属性签名",
+    "outputs": "未见类别预测和中间属性概率",
+    "complexity": "中",
+    "dataNeed": "已见类别标注；未见类别仅需属性描述",
+    "related": [
+      "ale",
+      "clip",
+      "prototype-completion"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "zero-shot",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Attribute-Based Classification for Zero-Shot Visual Object Categorization",
+        "authors": "Christoph H. Lampert, Hannes Nickisch, Stefan Harmeling",
+        "year": 2014,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 36(3):453–465",
+        "url": "https://doi.org/10.1109/TPAMI.2013.140",
+        "pdfUrl": "https://hannes.nickisch.org/papers/articles/lampert13attributes.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "onlineYear": 2013
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-learning-dap.png",
+      "caption": "TPAMI 期刊原图 2：传统多类分类、DAP 与 IAP 三种预测结构。",
+      "figureNumber": "Fig. 2",
+      "paperTitle": "Attribute-Based Classification for Zero-Shot Visual Object Categorization",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2013.140",
+      "pdfUrl": "https://hannes.nickisch.org/papers/articles/lampert13attributes.pdf",
+      "page": 3,
+      "license": "原作者及出版方保留权利；图像复用许可请参照论文，网站代码许可证不适用于此图。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "original",
+      "note": "正式排版 PDF 第 3 页（期刊第 455 页）；图中 (b) 为 DAP，(c) 为 IAP。图像保持论文原样。"
+    },
+    "figureNote": ""
+  },
+  {
+    "id": "ale",
+    "name": "ALE",
+    "fullName": "Attribute Label Embedding",
+    "category": "ml",
+    "family": "语义嵌入学习",
+    "year": 2016,
+    "tags": [
+      "零样本",
+      "小样本",
+      "迁移学习",
+      "语义嵌入",
+      "计算机视觉"
+    ],
+    "level": "进阶",
+    "summary": "学习图像特征与类别语义向量的兼容程度，让新类别也能参与分类。",
+    "overview": "ALE 用属性向量表示类别，并学习视觉特征与类别表示之间的兼容函数。这样，分类器的输出不再只是固定编号：只要能够提供新类别的语义向量，就能把它纳入候选集合。TPAMI 论文系统讨论了标签嵌入及其在零样本、少样本和常规图像分类中的使用。[1]",
+    "mechanism": "方法将图像编码为视觉向量，将类别编码为属性或其他标签嵌入，再通过可学习的双线性映射计算匹配分数。训练利用带标签图片调整映射，使正确类别获得更合适的排序。零样本时使用未见类别的语义嵌入直接预测；有少量新类别样本时还可以继续适应模型。[1]",
+    "architecture": [
+      {
+        "name": "图像表示",
+        "description": "使用视觉特征描述输入图片。"
+      },
+      {
+        "name": "类别嵌入",
+        "description": "把属性或其他语义知识转换为类别向量。"
+      },
+      {
+        "name": "兼容性映射",
+        "description": "学习视觉向量与类别向量之间的双线性匹配。"
+      },
+      {
+        "name": "排序与预测",
+        "description": "比较候选类别得分并输出最匹配类别。"
+      }
+    ],
+    "strengths": [
+      "新类别可以通过语义向量接入，不必重建固定输出层",
+      "视觉特征与类别表示可以分别改进",
+      "在零样本与少样本条件之间有自然的连接"
+    ],
+    "limitations": [
+      "语义向量能否区分类别会限制模型上限",
+      "图像特征与类别语义的偏差会导致迁移失效",
+      "通用属性描述不足以保证细粒度类别可分"
+    ],
+    "useCases": [
+      "有属性描述的新类别零样本识别",
+      "逐步获得少量标签后的类别增量适应研究",
+      "比较属性、文本等类别表示的视觉分类实验"
+    ],
+    "inputs": "图像特征、基础类别标签与目标类别的语义嵌入",
+    "outputs": "图像与各候选类别的兼容分数及类别预测",
+    "complexity": "中",
+    "dataNeed": "基础类别有标注；目标类别有语义描述，可附少量标注",
+    "related": [
+      "dap-iap",
+      "clip",
+      "prototype-completion"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "zero-shot",
+      "few-shot",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Label-Embedding for Image Classification",
+        "authors": "Zeynep Akata, Florent Perronnin, Zaid Harchaoui, Cordelia Schmid",
+        "year": 2016,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 38(7):1425–1438",
+        "url": "https://doi.org/10.1109/TPAMI.2015.2487986",
+        "pdfUrl": "https://www.mpi-inf.mpg.de/fileadmin/inf/d2/akata/TPAMI2487986.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "onlineYear": 2015
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-learning-ale.png",
+      "caption": "期刊论文作者公开稿图 1：图像表示与标签嵌入之间的兼容性学习。",
+      "figureNumber": "Fig. 1",
+      "paperTitle": "Label-Embedding for Image Classification",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2015.2487986",
+      "pdfUrl": "https://www.mpi-inf.mpg.de/fileadmin/inf/d2/akata/TPAMI2487986.pdf",
+      "page": 1,
+      "license": "原作者及出版方保留权利；图像复用许可请参照论文，网站代码许可证不适用于此图。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "original",
+      "note": "来自作者机构公开的 TPAMI 论文文件 TPAMI2487986.pdf，第 1 页；不是自绘图。"
+    },
+    "figureNote": ""
+  },
+  {
+    "id": "latentaugment",
+    "name": "LatentAugment",
+    "fullName": "Data Augmentation via Guided Manipulation of GAN’s Latent Space",
+    "category": "dl",
+    "family": "生成式数据增强",
+    "year": 2025,
+    "tags": [
+      "数据增强",
+      "GAN",
+      "潜空间",
+      "医学影像",
+      "计算机视觉"
+    ],
+    "level": "高级",
+    "summary": "从真实图像出发，在 GAN 潜空间中生成兼顾保真度与差异性的增强样本。",
+    "overview": "LatentAugment 是一种生成式数据增强方法，重点是控制合成样本与真实数据之间的关系。它不只随机抽取 GAN 样本，而是以真实图像为起点，在潜空间中寻找既保持合理内容、又能增加训练数据差异性的方向。TPAMI 正式期刊论文研究了医学图像转换等下游任务。[1]",
+    "mechanism": "方法先将真实图像反演到 StyleGAN2 的潜空间，再通过引导损失优化潜向量。引导项兼顾生成样本的保真度与多样性，在图像、感知或潜在表示等层面控制变化；生成器把调整后的潜码变成增强图像，随后与真实数据共同用于下游训练。[1]",
+    "architecture": [
+      {
+        "name": "GAN 与图像反演",
+        "description": "获得真实图像在生成器潜空间中的起始表示。"
+      },
+      {
+        "name": "潜空间引导",
+        "description": "通过多样性与保真度目标优化潜码。"
+      },
+      {
+        "name": "增强样本生成",
+        "description": "将调整后的潜向量解码为合成训练图像。"
+      },
+      {
+        "name": "下游任务训练",
+        "description": "将增强样本用于后续图像转换等任务。"
+      }
+    ],
+    "strengths": [
+      "以真实图像为锚点，有机会减少完全随机采样的无关变化",
+      "能够显式调节保真度与多样性之间的平衡",
+      "把增强过程与下游网络训练分开，便于比较增强策略"
+    ],
+    "limitations": [
+      "需要质量足够的 GAN 及图像反演过程",
+      "潜空间优化会增加生成训练样本的成本",
+      "合成变化不必然保持所有任务标签，需按具体任务检查"
+    ],
+    "useCases": [
+      "训练数据有限的医学图像转换研究",
+      "比较几何增强与生成式增强的效果",
+      "需要控制合成样本变化范围的视觉训练集扩充"
+    ],
+    "inputs": "真实训练图像、预训练或专门训练的 GAN，以及增强优化目标",
+    "outputs": "用于下游训练的合成增强图像",
+    "complexity": "高",
+    "dataNeed": "足以学习生成分布的真实数据；下游标注视任务而定",
+    "related": [
+      "gan",
+      "vae",
+      "ddpm",
+      "models-genesis"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "data-augmentation",
+      "generative-modeling"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "LatentAugment: Data Augmentation via Guided Manipulation of GAN’s Latent Space",
+        "authors": "Lorenzo Tronchin, Minh H. Vu, Paolo Soda, Tommy Löfstedt",
+        "year": 2025,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 47(12):11519–11533",
+        "url": "https://doi.org/10.1109/TPAMI.2025.3598866",
+        "pdfUrl": "https://arxiv.org/pdf/2307.11375",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "pdfVersion": "早期作者预印本；正式出版信息以 DOI 为准"
+      }
+    ],
+    "figure": null,
+    "figureNote": "TPAMI 2025 年正式出版及 DOI 已核验；公开获取到的是 2023 年早期作者预印本，尚未核对期刊正式图，暂不以该预印本图替代 Q1 期刊图。"
+  },
+  {
+    "id": "models-genesis",
+    "name": "Models Genesis",
+    "fullName": "Generic Autodidactic Models for 3D Medical Imaging",
+    "category": "dl",
+    "family": "自监督预训练",
+    "year": 2021,
+    "tags": [
+      "自监督",
+      "迁移学习",
+      "三维图像",
+      "医学影像",
+      "分割"
+    ],
+    "level": "进阶",
+    "summary": "先学习修复被扰动的三维图像，再把表示迁移到分类与分割。",
+    "overview": "Models Genesis 通过无标签三维医学图像建立可迁移的预训练模型。它把图像恢复作为学习任务：模型看到经过扰动的体积块，并尝试恢复原始内容，从而学习三维解剖结构和图像特征。期刊论文将这些表示用于多个三维分类与分割任务。[1]",
+    "mechanism": "训练首先从无标签 CT 中裁出三维子体积，施加非线性强度变化、局部像素打乱、内部遮挡或外部遮挡等变换；带跳跃连接的编码器—解码器学习恢复原始子体积。迁移到分类任务时使用编码器，迁移到分割任务时可使用整个编码器—解码器，并在目标任务标签上微调。[1]",
+    "architecture": [
+      {
+        "name": "三维子体积采样",
+        "description": "从无标签影像中抽取局部三维训练输入。"
+      },
+      {
+        "name": "组合图像扰动",
+        "description": "生成强度、局部结构和遮挡等恢复任务。"
+      },
+      {
+        "name": "编码器—解码器",
+        "description": "利用跳跃连接和重建目标学习通用三维表示。"
+      },
+      {
+        "name": "下游迁移",
+        "description": "分类使用编码器，分割使用编码器—解码器并微调。"
+      }
+    ],
+    "strengths": [
+      "预训练阶段不需要人工逐体素标注",
+      "保持三维空间信息，适合体积影像表示学习",
+      "同一预训练过程可以服务分类和分割任务"
+    ],
+    "limitations": [
+      "三维训练对显存、数据预处理和计算资源要求较高",
+      "恢复任务学到的特征未必与每个下游目标一致",
+      "跨模态或跨采集协议迁移仍需要独立验证"
+    ],
+    "useCases": [
+      "标注有限的三维影像分类研究",
+      "三维器官或结构分割的预训练初始化",
+      "比较自监督三维预训练与二维自然图像迁移"
+    ],
+    "inputs": "无标签三维影像用于预训练，目标任务标签用于后续微调",
+    "outputs": "三维预训练表示，以及微调后的分类或分割结果",
+    "complexity": "高",
+    "dataNeed": "大量无标签三维数据；较少目标任务标签",
+    "related": [
+      "unet",
+      "autoencoder",
+      "resnet",
+      "dinov2"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "image-segmentation",
+      "self-supervised",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "self-supervised",
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Models Genesis",
+        "authors": "Zongwei Zhou, Vatsal Sodha, Jiaxuan Pang, Michael B. Gotway, Jianming Liang",
+        "year": 2021,
+        "venue": "Medical Image Analysis 67:101840",
+        "url": "https://doi.org/10.1016/j.media.2020.101840",
+        "pdfUrl": "https://arxiv.org/pdf/2004.07882",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "onlineYear": 2020,
+        "pdfVersion": "作者公开的期刊论文稿；正式出版年份以 DOI 记录的 2021 年为准"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-learning-models-genesis.png",
+      "caption": "Models Genesis 期刊论文作者公开稿图 1：三维体积扰动、恢复预训练及下游迁移。",
+      "figureNumber": "Fig. 1",
+      "paperTitle": "Models Genesis",
+      "sourceUrl": "https://doi.org/10.1016/j.media.2020.101840",
+      "pdfUrl": "https://arxiv.org/pdf/2004.07882",
+      "page": 3,
+      "license": "原作者及出版方保留权利；图像复用许可请参照论文，网站代码许可证不适用于此图。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "original",
+      "note": "作者项目将该 PDF 链接为 Medical Image Analysis 期刊论文；图为 PDF 第 3 页。公开稿排版年份与正式卷期不同，条目采用 DOI 的 2021 年正式出版年份。"
+    },
+    "figureNote": ""
+  }
+]

@@ -1,0 +1,335 @@
+{
+  "checkedAt": "2026-12-04",
+  "metric": "JIF Quartile",
+  "policy": "明确采用 2024 JIF / 2025 发布版核验证据；不声称为 2026 最新分区，也不代表所引论文发表当年的分区。JCR 是期刊按学科的年度分区，会议和预印本没有 JCR 期刊分区。",
+  "journals": [
+    {
+      "key": "nature",
+      "name": "Nature",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "science",
+      "name": "Science",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "nature-communications",
+      "name": "Nature Communications",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "scientific-reports",
+      "name": "Scientific Reports",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "nature-methods",
+      "name": "Nature Methods",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "BIOCHEMICAL RESEARCH METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "nature-machine-intelligence",
+      "name": "Nature Machine Intelligence",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "tpami",
+      "name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "tnnls",
+      "name": "IEEE Transactions on Neural Networks and Learning Systems",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "jmlr",
+      "name": "Journal of Machine Learning Research",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "medical-image-analysis",
+      "name": "Medical Image Analysis",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "artificial-intelligence-review",
+      "name": "Artificial Intelligence Review",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "information-fusion",
+      "name": "Information Fusion",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "ijcv",
+      "name": "International Journal of Computer Vision",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "expert-systems-applications",
+      "name": "Expert Systems with Applications",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "acm-computing-surveys",
+      "name": "ACM Computing Surveys",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "journal-of-big-data",
+      "name": "Journal of Big Data",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "annals-statistics",
+      "name": "The Annals of Statistics",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "STATISTICS & PROBABILITY",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6281&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "jrss-b",
+      "name": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "STATISTICS & PROBABILITY",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6281&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "technometrics",
+      "name": "Technometrics",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "STATISTICS & PROBABILITY",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6281&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    {
+      "key": "tmi",
+      "name": "IEEE Transactions on Medical Imaging",
+      "issn": "0278-0062",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6179&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "jif": 9.8,
+      "evidencePage": 1
+    },
+    {
+      "key": "jcp",
+      "name": "Journal of Computational Physics",
+      "issn": "0021-9991",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "PHYSICS, MATHEMATICAL",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6254&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "jif": 3.8,
+      "evidencePage": 1
+    },
+    {
+      "key": "proceedings-ieee",
+      "name": "Proceedings of the IEEE",
+      "issn": "0018-9219",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "ENGINEERING, ELECTRICAL & ELECTRONIC",
+        "sourceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2025.pdf",
+        "sourceLabel": "IEEE 官方期刊指标表，2025 年 12 月版",
+        "secondarySourceUrl": "https://scholar2.pusan.ac.kr/journals/019f8e7a-ba19-7344-8b53-55b1ed3c0195",
+        "verified": true
+      },
+      "jif": 25.9,
+      "evidencePage": 4,
+      "note": "IEEE PDF footnote explicitly identifies 2024 JCR study released June 2025. The category is independently confirmed by Pusan National University's 2024 JCR record."
+    },
+    {
+      "key": "nature-reviews-physics",
+      "name": "Nature Reviews Physics",
+      "issn": "2522-5820",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "PHYSICS, APPLIED",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6250&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "jif": 39.5,
+      "evidencePage": 1
+    },
+    {
+      "key": "acm-tist",
+      "name": "ACM Transactions on Intelligent Systems and Technology",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "jif2024": 6.6,
+      "note": "AI 学科 Clarivate 原始导出第 2 页；刊名、ISSN 2157-6904 / 2157-6912、2024 JIF 6.6、JIF Quartile Q1 已核对。"
+    }
+  ]
+}

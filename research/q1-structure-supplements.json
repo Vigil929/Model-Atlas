@@ -1,0 +1,232 @@
+{
+  "schemaNote": "独立整合补丁。给 reference 分配模型内实际引用 id，并将 overviewAppend/mechanismAppend 中 [REF] 替换成该编号。无 figure 字段表示保留模型原有图状态；不要自动置空。",
+  "jcrBasis": "2024 JIF / 2025 发布版；不是文章发表当年的分区，也不是2026最新版本。",
+  "checkedAt": "2026-12-04",
+  "sources": {
+    "graph-neural-networks-review": {
+      "title": "A Comprehensive Survey on Graph Neural Networks",
+      "authors": "Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, Philip S. Yu",
+      "year": 2021,
+      "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+      "volume": "32",
+      "issue": "1",
+      "pages": "4–24",
+      "doi": "10.1109/TNNLS.2020.2978386",
+      "url": "https://doi.org/10.1109/TNNLS.2020.2978386",
+      "pdfUrl": "https://research-repository.griffith.edu.au/server/api/core/bitstreams/7023780a-73fc-4eb2-9130-454761377669/content",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 综述补充",
+      "versionNote": "出版信息对应 IEEE TNNLS 正式期刊论文；全文链接是 Griffith Research Online 收录的作者接收稿，含机构封面。"
+    },
+    "time-series-architectures-review": {
+      "title": "A comprehensive survey of deep learning for time series forecasting: architectural diversity and open challenges",
+      "authors": "Jongseon Kim, Hyungjoon Kim, HyunGi Kim, Dongjun Lee, Sungroh Yoon",
+      "year": 2025,
+      "venue": "Artificial Intelligence Review",
+      "volume": "58",
+      "article": "216",
+      "doi": "10.1007/s10462-025-11223-9",
+      "url": "https://doi.org/10.1007/s10462-025-11223-9",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11223-9.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 综述补充"
+    }
+  },
+  "patches": [
+    {
+      "modelId": "gcn",
+      "reference": {
+        "title": "A Comprehensive Survey on Graph Neural Networks",
+        "authors": "Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, Philip S. Yu",
+        "year": 2021,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "32",
+        "issue": "1",
+        "pages": "4–24",
+        "doi": "10.1109/TNNLS.2020.2978386",
+        "url": "https://doi.org/10.1109/TNNLS.2020.2978386",
+        "pdfUrl": "https://research-repository.griffith.edu.au/server/api/core/bitstreams/7023780a-73fc-4eb2-9130-454761377669/content",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "出版信息对应 IEEE TNNLS 正式期刊论文；全文链接是 Griffith Research Online 收录的作者接收稿，含机构封面。"
+      },
+      "overviewAppend": "Q1 期刊综述从谱方法和邻域聚合两种角度解释 GCN，并将其与注意力加权的图网络区分。[REF]",
+      "mechanismAppend": "综述第 V-A 节给出加入自环后的邻接矩阵及对称度归一化，再对邻居特征进行加权聚合和线性变换。[REF]",
+      "coverage": "Griffith 机构作者接收稿 PDF 第 9 页（稿件标页8），第 V-A 节，公式10–13；版本封面明确 DOI10.1109/TNNLS.2020.2978386、TNNLS、2021。"
+    },
+    {
+      "modelId": "gat",
+      "reference": {
+        "title": "A Comprehensive Survey on Graph Neural Networks",
+        "authors": "Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, Philip S. Yu",
+        "year": 2021,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "32",
+        "issue": "1",
+        "pages": "4–24",
+        "doi": "10.1109/TNNLS.2020.2978386",
+        "url": "https://doi.org/10.1109/TNNLS.2020.2978386",
+        "pdfUrl": "https://research-repository.griffith.edu.au/server/api/core/bitstreams/7023780a-73fc-4eb2-9130-454761377669/content",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "出版信息对应 IEEE TNNLS 正式期刊论文；全文链接是 Griffith Research Online 收录的作者接收稿，含机构封面。"
+      },
+      "overviewAppend": "Q1 期刊综述将 GAT 归入图卷积相关的空间方法，说明邻居的相对贡献由可学习注意力决定。[REF]",
+      "mechanismAppend": "综述第 V-B 节描述了对相连节点计算注意力分数、在邻域内用 softmax 归一化，并结合多个注意力头的过程。[REF]",
+      "coverage": "作者接收稿 PDF 第10–11页（稿件标页9–10），第V-B节，Fig.4与公式25–26。未抽取受IEEE版权约束的图，补丁仅增加引文与中文总结。"
+    },
+    {
+      "modelId": "graphsage",
+      "reference": {
+        "title": "A Comprehensive Survey on Graph Neural Networks",
+        "authors": "Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, Philip S. Yu",
+        "year": 2021,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "32",
+        "issue": "1",
+        "pages": "4–24",
+        "doi": "10.1109/TNNLS.2020.2978386",
+        "url": "https://doi.org/10.1109/TNNLS.2020.2978386",
+        "pdfUrl": "https://research-repository.griffith.edu.au/server/api/core/bitstreams/7023780a-73fc-4eb2-9130-454761377669/content",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "出版信息对应 IEEE TNNLS 正式期刊论文；全文链接是 Griffith Research Online 收录的作者接收稿，含机构封面。"
+      },
+      "overviewAppend": "Q1 期刊综述指出，GraphSAGE 通过采样固定数量的邻居，控制邻域聚合时的计算规模。[REF]",
+      "mechanismAppend": "综述第 V-B 节用采样邻域与聚合函数表示 GraphSAGE 的更新，并讨论均值、求和或最大值等聚合形式。[REF]",
+      "coverage": "作者接收稿 PDF 第10页（稿件标页9），第V-B节，公式24及前后GraphSage段落。"
+    },
+    {
+      "modelId": "mamba",
+      "reference": {
+        "title": "A comprehensive survey of deep learning for time series forecasting: architectural diversity and open challenges",
+        "authors": "Jongseon Kim, Hyungjoon Kim, HyunGi Kim, Dongjun Lee, Sungroh Yoon",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review",
+        "volume": "58",
+        "article": "216",
+        "doi": "10.1007/s10462-025-11223-9",
+        "url": "https://doi.org/10.1007/s10462-025-11223-9",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11223-9.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充"
+      },
+      "overviewAppend": "Q1 时间序列综述将基础 Mamba 与后续时间序列变体分开讨论，并用结构图比较 H3、门控 MLP 和 Mamba 模块。[REF]",
+      "mechanismAppend": "综述第 4.5.2 节说明，Mamba 让部分状态空间参数依赖输入，并通过 GPU 扫描等实现方式处理选择性状态更新。[REF]",
+      "coverage": "Springer正式期刊PDF第56页，第4.5.2节；同页Fig.14已逐图核对。",
+      "figure": {
+        "src": "assets/figures/q1-audit-mamba-review.png",
+        "caption": "Q1 综述图 14：H3、门控 MLP 与 Mamba 模块的结构关系。",
+        "figureNumber": "Fig. 14",
+        "paperTitle": "A comprehensive survey of deep learning for time series forecasting: architectural diversity and open challenges",
+        "sourceUrl": "https://doi.org/10.1007/s10462-025-11223-9",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11223-9.pdf",
+        "page": 56,
+        "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/。论文未在该图图注注明另外的权利限制。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "scope": "review",
+        "note": "直接提取自 Springer 正式期刊 PDF 第 56 页的嵌入图像，保留完整 Fig. 14，未重绘。左、中两部分是 H3 和门控 MLP 的比较，右侧才是 Mamba 模块；这是综述对基础 Mamba 的结构说明，不是某个时间序列应用变体，也不是 Mamba 原始论文发表图。",
+        "extraction": {
+          "pdfPage": 56,
+          "xref": 3050,
+          "pixels": [
+            1418,
+            602
+          ],
+          "method": "Embedded image extraction; converted to PNG without drawing or content changes"
+        }
+      }
+    },
+    {
+      "modelId": "tcn",
+      "reference": {
+        "title": "A comprehensive survey of deep learning for time series forecasting: architectural diversity and open challenges",
+        "authors": "Jongseon Kim, Hyungjoon Kim, HyunGi Kim, Dongjun Lee, Sungroh Yoon",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review",
+        "volume": "58",
+        "article": "216",
+        "doi": "10.1007/s10462-025-11223-9",
+        "url": "https://doi.org/10.1007/s10462-025-11223-9",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11223-9.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充"
+      },
+      "overviewAppend": "Q1 时间序列综述第 3.2.3 节把 TCN 作为卷积方法处理序列的代表，讨论其在长序列建模中的作用。[REF]",
+      "mechanismAppend": "该节指出 TCN 由多层一维卷积构成，并利用扩张卷积扩大感受野，使输出能覆盖更长的历史范围。[REF]",
+      "coverage": "Springer正式期刊PDF第23页，第3.2.3节，TCN段落。该综述未给出独立TCN结构图，因此本补丁不填充TCN图字段。"
+    }
+  ]
+}

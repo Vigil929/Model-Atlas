@@ -1,0 +1,337 @@
+{
+  "schemaNote": "以 modelId 合并补充图与参考文献；完整原图没有裁剪或重绘。引用 scope 区分综述与应用论文，均非模型首次发表原图。",
+  "patches": [
+    {
+      "modelId": "decision-tree",
+      "reference": {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。"
+      },
+      "figure": {
+        "src": "assets/figures/q1-ml-decision-tree.png",
+        "caption": "决策树节点与子树结构（Q1 期刊综述 Fig. 5）。",
+        "figureNumber": "Fig. 5",
+        "sourceFigure": "Fig. 5",
+        "paperTitle": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "sourceUrl": "https://link.springer.com/article/10.1186/s40537-025-01108-7/figures/5",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1186%2Fs40537-025-01108-7/MediaObjects/40537_2025_1108_Fig5_HTML.png",
+        "page": null,
+        "crop": null,
+        "sha256": "588eac073686c867aaba839d6f6585183cba8ca9bf24636f205c4afc1f61aa50",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "scope": "review",
+        "note": "期刊综述中的示例决策树，展示根节点、决策节点、叶节点与子树；不是算法首次发表论文。",
+        "sourceVersion": "出版社正式期刊网页的完整原图",
+        "verification": "已对照出版社图号、题注及下载原图进行肉眼检查；PDF 页码未核验。"
+      },
+      "figureNote": "期刊综述中的示例决策树，展示根节点、决策节点、叶节点与子树；不是算法首次发表论文。"
+    },
+    {
+      "modelId": "random-forest",
+      "reference": {
+        "title": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+        "authors": "Alireza Amjadi, Shahin Kord",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 37719",
+        "doi": "10.1038/s41598-025-21507-3",
+        "url": "https://doi.org/10.1038/s41598-025-21507-3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。"
+      },
+      "figure": {
+        "src": "assets/figures/q1-ml-random-forest.png",
+        "caption": "随机森林回归的采样、树预测与聚合（Q1 应用论文 Fig. 4）。",
+        "figureNumber": "Fig. 4",
+        "sourceFigure": "Fig. 4",
+        "paperTitle": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+        "sourceUrl": "https://www.nature.com/articles/s41598-025-21507-3/figures/4",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+        "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-025-21507-3/MediaObjects/41598_2025_21507_Fig4_HTML.png",
+        "page": null,
+        "crop": null,
+        "sha256": "ac70aacff70b3c9f739236aa1f8056a0fbb93b30d231fad420494e4cc2a9ac8a",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "scope": "application",
+        "note": "来自地下氢储存预测论文的方法图，展示多棵回归树及聚合；不是随机森林原始论文，不将该应用的数据处理步骤视为所有随机森林的必要部分。",
+        "sourceVersion": "出版社正式期刊网页的完整原图",
+        "verification": "已对照出版社图号、题注及下载原图进行肉眼检查；PDF 页码未核验。"
+      },
+      "figureNote": "来自地下氢储存预测论文的方法图，展示多棵回归树及聚合；不是随机森林原始论文，不将该应用的数据处理步骤视为所有随机森林的必要部分。"
+    },
+    {
+      "modelId": "knn",
+      "reference": {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。"
+      },
+      "figure": {
+        "src": "assets/figures/q1-ml-knn.png",
+        "caption": "KNN 邻域与待分类样本示意（Q1 期刊综述 Fig. 7）。",
+        "figureNumber": "Fig. 7",
+        "sourceFigure": "Fig. 7",
+        "paperTitle": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "sourceUrl": "https://link.springer.com/article/10.1186/s40537-025-01108-7/figures/7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1186%2Fs40537-025-01108-7/MediaObjects/40537_2025_1108_Fig7_HTML.png",
+        "page": null,
+        "crop": null,
+        "sha256": "442f965c5406a500c33d3776376ab4a7407527724c0a38eac15427a5a574aa20",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "scope": "review",
+        "note": "综述中的邻域分类示意，以不同 K 值说明邻居选择；此图是机制示意，不是独立训练流程或模型首次发表论文。",
+        "sourceVersion": "出版社正式期刊网页的完整原图",
+        "verification": "已对照出版社图号、题注及下载原图进行肉眼检查；PDF 页码未核验。"
+      },
+      "figureNote": "综述中的邻域分类示意，以不同 K 值说明邻居选择；此图是机制示意，不是独立训练流程或模型首次发表论文。"
+    },
+    {
+      "modelId": "naive-bayes",
+      "reference": {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。"
+      },
+      "figure": {
+        "src": "assets/figures/q1-ml-naive-bayes.png",
+        "caption": "贝叶斯分类概率计算示意（Q1 期刊综述 Fig. 9）。",
+        "figureNumber": "Fig. 9",
+        "sourceFigure": "Fig. 9",
+        "paperTitle": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "sourceUrl": "https://link.springer.com/article/10.1186/s40537-025-01108-7/figures/9",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1186%2Fs40537-025-01108-7/MediaObjects/40537_2025_1108_Fig9_HTML.png",
+        "page": null,
+        "crop": null,
+        "sha256": "1f533e9c9d988db675079986a3068301eb771e6a79aa93aac867e7f198a6fae2",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "scope": "review",
+        "note": "综述朴素贝叶斯小节中的概念图，显示贝叶斯公式与分类输入输出；图中未展开条件独立分解，不能代替完整的朴素贝叶斯数学定义。",
+        "sourceVersion": "出版社正式期刊网页的完整原图",
+        "verification": "已对照出版社图号、题注及下载原图进行肉眼检查；PDF 页码未核验。"
+      },
+      "figureNote": "综述朴素贝叶斯小节中的概念图，显示贝叶斯公式与分类输入输出；图中未展开条件独立分解，不能代替完整的朴素贝叶斯数学定义。"
+    },
+    {
+      "modelId": "svm",
+      "reference": {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。"
+      },
+      "figure": {
+        "src": "assets/figures/q1-ml-svm.png",
+        "caption": "SVM 支持向量、决策边界与间隔示意（Q1 期刊综述 Fig. 11）。",
+        "figureNumber": "Fig. 11",
+        "sourceFigure": "Fig. 11",
+        "paperTitle": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "sourceUrl": "https://link.springer.com/article/10.1186/s40537-025-01108-7/figures/11",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1186%2Fs40537-025-01108-7/MediaObjects/40537_2025_1108_Fig11_HTML.png",
+        "page": null,
+        "crop": null,
+        "sha256": "199669b29795008e3ea8670d9659059326006d65be71b2f6233d0592099e3ca0",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "scope": "review",
+        "note": "综述中的二维线性分隔示意；核化 SVM 的映射与优化步骤须结合正文理解，图不是模型首次发表论文。",
+        "sourceVersion": "出版社正式期刊网页的完整原图",
+        "verification": "已对照出版社图号、题注及下载原图进行肉眼检查；PDF 页码未核验。"
+      },
+      "figureNote": "综述中的二维线性分隔示意；核化 SVM 的映射与优化步骤须结合正文理解，图不是模型首次发表论文。"
+    },
+    {
+      "modelId": "gaussian-process",
+      "reference": {
+        "title": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+        "authors": "Alireza Amjadi, Shahin Kord",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 37719",
+        "doi": "10.1038/s41598-025-21507-3",
+        "url": "https://doi.org/10.1038/s41598-025-21507-3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。"
+      },
+      "figure": {
+        "src": "assets/figures/q1-ml-gaussian-process.png",
+        "caption": "高斯过程回归的应用训练与测试流程（Q1 应用论文 Fig. 3）。",
+        "figureNumber": "Fig. 3",
+        "sourceFigure": "Fig. 3",
+        "paperTitle": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+        "sourceUrl": "https://www.nature.com/articles/s41598-025-21507-3/figures/3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+        "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-025-21507-3/MediaObjects/41598_2025_21507_Fig3_HTML.png",
+        "page": null,
+        "crop": null,
+        "sha256": "ee669fc2d4f780302abb051636f8bb022a323362a7d5ad21c027f4eb4dc463d3",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "scope": "application",
+        "note": "这是地下氢储存预测应用的流程图，含该应用的 copula 状态变量、训练测试划分和评估循环；不是高斯过程统一内部结构，也不表示所有 GP 都需要 copula 预处理。",
+        "sourceVersion": "出版社正式期刊网页的完整原图",
+        "verification": "已对照出版社图号、题注及下载原图进行肉眼检查；PDF 页码未核验。"
+      },
+      "figureNote": "这是地下氢储存预测应用的流程图，含该应用的 copula 状态变量、训练测试划分和评估循环；不是高斯过程统一内部结构，也不表示所有 GP 都需要 copula 预处理。"
+    }
+  ],
+  "notAdded": [
+    {
+      "modelId": "lightgbm",
+      "reason": "已核验的 EV 应用论文仅有通用预测流程和预测结果散点图，没有独立 LightGBM 结构图。"
+    },
+    {
+      "modelId": "xgboost",
+      "reason": "已核验的 EV 应用论文仅有通用预测流程和预测结果散点图，没有独立 XGBoost 结构图。"
+    },
+    {
+      "modelId": "krr",
+      "reason": "已核验的地下氢储存预测论文没有独立 KRR 结构或流程图，相关图为预测结果对照。"
+    }
+  ]
+}

@@ -1,0 +1,657 @@
+{
+  "schemaNote": "为现有条目添加明确的 Q1 补充来源，不替换原始出处。给 reference 分配实际 id，并将 [REF] 替换为该编号。figure=null 表示此次没有补图，不能因此清空现有图。",
+  "jcrBasis": "统一采用2024 JIF / 2025发布版JCR。期刊类别与导出链接逐条记录，不意味着论文发表当年的分区。",
+  "sources": {
+    "biomedical-ml-survey": {
+      "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+      "authors": "Kamal Taha",
+      "year": 2025,
+      "venue": "Journal of Big Data 12, 61",
+      "doi": "10.1186/s40537-025-01108-7",
+      "url": "https://doi.org/10.1186/s40537-025-01108-7",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+        "verified": true
+      },
+      "role": "Q1 综述补充"
+    },
+    "ev-regression-application": {
+      "title": "Evaluating machine learning algorithms for energy consumption prediction in electric vehicles: A comparative study",
+      "authors": "Izhar Hussain, Kok Boon Ching, Chessda Uttraphan, Kim Gaik Tay, Adil Noor",
+      "year": 2025,
+      "venue": "Scientific Reports 15, 16124",
+      "doi": "10.1038/s41598-025-94946-7",
+      "url": "https://doi.org/10.1038/s41598-025-94946-7",
+      "pdfUrl": "https://www.nature.com/articles/s41598-025-94946-7.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+        "verified": true
+      },
+      "role": "Q1 应用论文中的机制说明"
+    },
+    "hydrogen-regression-application": {
+      "title": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+      "authors": "Alireza Amjadi, Shahin Kord",
+      "year": 2025,
+      "venue": "Scientific Reports 15, 37719",
+      "doi": "10.1038/s41598-025-21507-3",
+      "url": "https://doi.org/10.1038/s41598-025-21507-3",
+      "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+        "verified": true
+      },
+      "role": "Q1 应用论文中的机制说明"
+    },
+    "adaboost-rf-analysis": {
+      "title": "Explaining the Success of AdaBoost and Random Forests as Interpolating Classifiers",
+      "authors": "Abraham J. Wyner, Matthew Olson, Justin Bleich, David Mease",
+      "year": 2017,
+      "venue": "Journal of Machine Learning Research 18(48):1–33",
+      "doi": "",
+      "url": "https://jmlr.org/papers/v18/15-240.html",
+      "pdfUrl": "https://jmlr.org/papers/volume18/15-240/15-240.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+        "verified": true
+      },
+      "role": "Q1 期刊理论分析补充"
+    },
+    "outlier-background": {
+      "title": "A new hybrid model for improving outlier detection using combined autoencoder and variational autoencoder",
+      "authors": "Ahmed M. Daoud, Osama M. Elkomy, Walid I. Khedr, Khalid M. Hosny",
+      "year": 2025,
+      "venue": "Scientific Reports 15, 43387",
+      "doi": "10.1038/s41598-025-28976-6",
+      "url": "https://doi.org/10.1038/s41598-025-28976-6",
+      "pdfUrl": "https://www.nature.com/articles/s41598-025-28976-6.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+        "verified": true
+      },
+      "role": "Q1 应用论文相关工作中的机制说明"
+    },
+    "dbscan-background": {
+      "title": "KM-DBSCAN: an enhanced density and centroid based border detection framework for data reduction towards green AI",
+      "authors": "Mohamed Yasser AboElsaad, Mohamed Farouk, Hatem A. Khater",
+      "year": 2026,
+      "venue": "Scientific Reports 16, 10349",
+      "doi": "10.1038/s41598-026-40062-z",
+      "url": "https://doi.org/10.1038/s41598-026-40062-z",
+      "pdfUrl": "https://www.nature.com/articles/s41598-026-40062-z.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+        "verified": true
+      },
+      "role": "Q1 衍生论文背景中的原方法说明"
+    },
+    "clustering-review": {
+      "title": "Data Clustering: A Review",
+      "authors": "Anil K. Jain, M. Narasimha Murty, Patrick J. Flynn",
+      "year": 1999,
+      "venue": "ACM Computing Surveys",
+      "volume": "31",
+      "issue": "3",
+      "pages": "264–323",
+      "doi": "10.1145/331499.331504",
+      "url": "https://doi.org/10.1145/331499.331504",
+      "pdfUrl": "https://www.ee.columbia.edu/~sfchang/course/svia/papers/jain99data-clustering-review.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 综述补充"
+    }
+  },
+  "patches": [
+    {
+      "modelId": "decision-tree",
+      "sourceId": "biomedical-ml-survey",
+      "reference": {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 综述补充"
+      },
+      "overviewAppend": "Q1 综述提供决策树的算法说明。[REF]",
+      "mechanismAppend": "综述以熵、信息增益和 Gini 衡量划分，并沿条件节点到叶子进行预测。[REF]",
+      "coverage": "正文独立章节 Decision tree (DT)，公式 (11)–(13)、Algorithm 4。",
+      "figure": null
+    },
+    {
+      "modelId": "knn",
+      "sourceId": "biomedical-ml-survey",
+      "reference": {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 综述补充"
+      },
+      "overviewAppend": "Q1 综述提供 KNN 的分类与回归说明。[REF]",
+      "mechanismAppend": "先按距离寻找邻居，再通过类别投票或数值平均预测。[REF]",
+      "coverage": "正文独立章节 K-nearest neighbor (KNN)，公式 (16)–(17)、Algorithm 6。",
+      "figure": null
+    },
+    {
+      "modelId": "naive-bayes",
+      "sourceId": "biomedical-ml-survey",
+      "reference": {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 综述补充"
+      },
+      "overviewAppend": "Q1 综述说明朴素贝叶斯的概率建模方式。[REF]",
+      "mechanismAppend": "给定类别后假设特征条件独立，再用贝叶斯规则比较类别。[REF]",
+      "coverage": "正文独立章节 Naïve Bayes (NB)，条件独立假设与 Algorithm 8。",
+      "figure": null
+    },
+    {
+      "modelId": "random-forest",
+      "sourceId": "biomedical-ml-survey",
+      "reference": {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 综述补充"
+      },
+      "overviewAppend": "Q1 综述给出随机森林的训练与集成流程。[REF]",
+      "mechanismAppend": "使用自助采样和随机候选特征训练多棵树，再投票或平均。[REF]",
+      "coverage": "正文独立章节 Random forest (RF)，Bootstrapping / Tree Construction / Ensemble Prediction，公式 (25)–(28)、Algorithm 9。",
+      "figure": null
+    },
+    {
+      "modelId": "svm",
+      "sourceId": "biomedical-ml-survey",
+      "reference": {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 综述补充"
+      },
+      "overviewAppend": "Q1 综述提供 SVM 的间隔与核方法说明。[REF]",
+      "mechanismAppend": "软间隔目标权衡间隔与误分类惩罚，核函数支持非线性分类。[REF]",
+      "coverage": "正文独立章节 Support vector machine (SVM)，软间隔优化公式 (29)–(30)、核函数说明；非仅参考文献中的方法名。",
+      "figure": null
+    },
+    {
+      "modelId": "extra-trees",
+      "sourceId": "ev-regression-application",
+      "reference": {
+        "title": "Evaluating machine learning algorithms for energy consumption prediction in electric vehicles: A comparative study",
+        "authors": "Izhar Hussain, Kok Boon Ching, Chessda Uttraphan, Kim Gaik Tay, Adil Noor",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 16124",
+        "doi": "10.1038/s41598-025-94946-7",
+        "url": "https://doi.org/10.1038/s41598-025-94946-7",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-94946-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明"
+      },
+      "overviewAppend": "该 Q1 应用论文解释 Extra Trees 的随机树集成。[REF]",
+      "mechanismAppend": "分裂时增加随机性，多棵树的回归输出取平均。[REF]",
+      "coverage": "Methodology → Model building → Extra trees regressor，公式 (8)。",
+      "figure": null,
+      "scopeNote": "此引用用于补充应用场景中的机制说明；不将应用论文作为算法首创出处，也不把单数据集结果推广到所有任务。"
+    },
+    {
+      "modelId": "lightgbm",
+      "sourceId": "ev-regression-application",
+      "reference": {
+        "title": "Evaluating machine learning algorithms for energy consumption prediction in electric vehicles: A comparative study",
+        "authors": "Izhar Hussain, Kok Boon Ching, Chessda Uttraphan, Kim Gaik Tay, Adil Noor",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 16124",
+        "doi": "10.1038/s41598-025-94946-7",
+        "url": "https://doi.org/10.1038/s41598-025-94946-7",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-94946-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明"
+      },
+      "overviewAppend": "该 Q1 应用论文说明 LightGBM 的直方图训练。[REF]",
+      "mechanismAppend": "连续特征先分箱，模型逐轮加入弱学习器。[REF]",
+      "coverage": "Methodology → Model building → Light GBM，直方图机制段及公式 (9)。",
+      "figure": null,
+      "scopeNote": "此引用用于补充应用场景中的机制说明；不将应用论文作为算法首创出处，也不把单数据集结果推广到所有任务。"
+    },
+    {
+      "modelId": "xgboost",
+      "sourceId": "ev-regression-application",
+      "reference": {
+        "title": "Evaluating machine learning algorithms for energy consumption prediction in electric vehicles: A comparative study",
+        "authors": "Izhar Hussain, Kok Boon Ching, Chessda Uttraphan, Kim Gaik Tay, Adil Noor",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 16124",
+        "doi": "10.1038/s41598-025-94946-7",
+        "url": "https://doi.org/10.1038/s41598-025-94946-7",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-94946-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明"
+      },
+      "overviewAppend": "该 Q1 应用论文解释 XGBoost 的提升与正则化机制。[REF]",
+      "mechanismAppend": "迭代加入树以修正现有预测，并结合正则化和树剪枝。[REF]",
+      "coverage": "Methodology → Model building → XGBoost，公式 (11) 及正则化、并行与剪枝说明。",
+      "figure": null,
+      "scopeNote": "此引用用于补充应用场景中的机制说明；不将应用论文作为算法首创出处，也不把单数据集结果推广到所有任务。"
+    },
+    {
+      "modelId": "catboost",
+      "sourceId": "ev-regression-application",
+      "reference": {
+        "title": "Evaluating machine learning algorithms for energy consumption prediction in electric vehicles: A comparative study",
+        "authors": "Izhar Hussain, Kok Boon Ching, Chessda Uttraphan, Kim Gaik Tay, Adil Noor",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 16124",
+        "doi": "10.1038/s41598-025-94946-7",
+        "url": "https://doi.org/10.1038/s41598-025-94946-7",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-94946-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明"
+      },
+      "overviewAppend": "该 Q1 应用论文说明 CatBoost 的类别特征与有序提升。[REF]",
+      "mechanismAppend": "利用数据排列构造有序学习过程，再逐轮加入树改进预测。[REF]",
+      "coverage": "Methodology → Model building → CatBoost，ordered boosting 段及公式 (12)。",
+      "figure": null,
+      "scopeNote": "此引用用于补充应用场景中的机制说明；不将应用论文作为算法首创出处，也不把单数据集结果推广到所有任务。"
+    },
+    {
+      "modelId": "linear-regression",
+      "sourceId": "hydrogen-regression-application",
+      "reference": {
+        "title": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+        "authors": "Alireza Amjadi, Shahin Kord",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 37719",
+        "doi": "10.1038/s41598-025-21507-3",
+        "url": "https://doi.org/10.1038/s41598-025-21507-3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明"
+      },
+      "overviewAppend": "该 Q1 工程论文给出多变量线性回归形式。[REF]",
+      "mechanismAppend": "用截距与各输入的加权和预测，系数描述给定模型中的线性关系。[REF]",
+      "coverage": "Methods → Modeling techniques → Linear regression，HTML 公式 (9) 为 y=β0+Σβixi+ε，随后另述多项式扩展。",
+      "figure": null,
+      "scopeNote": "此引用用于补充应用场景中的机制说明；不将应用论文作为算法首创出处，也不把单数据集结果推广到所有任务。 仅使用其中普通线性回归公式作为机制依据，没有把多项式扩展与未经扩展的输入混为一谈。"
+    },
+    {
+      "modelId": "gaussian-process",
+      "sourceId": "hydrogen-regression-application",
+      "reference": {
+        "title": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+        "authors": "Alireza Amjadi, Shahin Kord",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 37719",
+        "doi": "10.1038/s41598-025-21507-3",
+        "url": "https://doi.org/10.1038/s41598-025-21507-3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明"
+      },
+      "overviewAppend": "该 Q1 工程论文说明高斯过程回归的函数分布观点。[REF]",
+      "mechanismAppend": "用均值与协方差描述函数先验，再对新输入计算预测分布。[REF]",
+      "coverage": "Methods → Modeling techniques → Gaussian process regression，函数先验、联合高斯分布及预测分布正文。",
+      "figure": null,
+      "scopeNote": "此引用用于补充应用场景中的机制说明；不将应用论文作为算法首创出处，也不把单数据集结果推广到所有任务。 未采纳论文中“无需验证”等不适合普遍化的表述。"
+    },
+    {
+      "modelId": "krr",
+      "sourceId": "hydrogen-regression-application",
+      "reference": {
+        "title": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+        "authors": "Alireza Amjadi, Shahin Kord",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 37719",
+        "doi": "10.1038/s41598-025-21507-3",
+        "url": "https://doi.org/10.1038/s41598-025-21507-3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明"
+      },
+      "overviewAppend": "该 Q1 工程论文给出核岭回归的目标和求解形式。[REF]",
+      "mechanismAppend": "在核对应的特征空间拟合平方误差，并用 L2 项约束系数。[REF]",
+      "coverage": "Methods → Modeling techniques → Kernel ridge regression，公式 (12)–(13) 及后续核表示。",
+      "figure": null,
+      "scopeNote": "此引用用于补充应用场景中的机制说明；不将应用论文作为算法首创出处，也不把单数据集结果推广到所有任务。"
+    },
+    {
+      "modelId": "adaboost",
+      "sourceId": "adaboost-rf-analysis",
+      "reference": {
+        "title": "Explaining the Success of AdaBoost and Random Forests as Interpolating Classifiers",
+        "authors": "Abraham J. Wyner, Matthew Olson, Justin Bleich, David Mease",
+        "year": 2017,
+        "venue": "Journal of Machine Learning Research 18(48):1–33",
+        "doi": "",
+        "url": "https://jmlr.org/papers/v18/15-240.html",
+        "pdfUrl": "https://jmlr.org/papers/volume18/15-240/15-240.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 期刊理论分析补充"
+      },
+      "overviewAppend": "JMLR 期刊论文分析 AdaBoost 的集成机制。[REF]",
+      "mechanismAppend": "算法反复重加权样本、拟合分类器，再组合带权预测。[REF]",
+      "coverage": "正式 PDF p1 Introduction；p4 第 2 节算法框，含重加权与加权分类器输出。",
+      "figure": null,
+      "scopeNote": "此补充只引用算法及机制；没有把作者关于不早停、大树插值的研究观点写成通用最佳实践。"
+    },
+    {
+      "modelId": "pca",
+      "sourceId": "outlier-background",
+      "reference": {
+        "title": "A new hybrid model for improving outlier detection using combined autoencoder and variational autoencoder",
+        "authors": "Ahmed M. Daoud, Osama M. Elkomy, Walid I. Khedr, Khalid M. Hosny",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 43387",
+        "doi": "10.1038/s41598-025-28976-6",
+        "url": "https://doi.org/10.1038/s41598-025-28976-6",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-28976-6.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 应用论文相关工作中的机制说明"
+      },
+      "overviewAppend": "该 Q1 论文的相关工作解释 PCA 的线性降维。[REF]",
+      "mechanismAppend": "通过特征向量构造正交方向，以较大方差方向表示主要变化。[REF]",
+      "coverage": "Related work 中以 Principal Component Analysis (PCA) 开始的实质段落，讨论 SVD、协方差特征向量与方差。",
+      "figure": null,
+      "scopeNote": "此论文提出 AE/VAE 混合模型；PCA 引用来自相关工作中的机制解释，不把该混合模型冒充 PCA。"
+    },
+    {
+      "modelId": "isolation-forest",
+      "sourceId": "outlier-background",
+      "reference": {
+        "title": "A new hybrid model for improving outlier detection using combined autoencoder and variational autoencoder",
+        "authors": "Ahmed M. Daoud, Osama M. Elkomy, Walid I. Khedr, Khalid M. Hosny",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 43387",
+        "doi": "10.1038/s41598-025-28976-6",
+        "url": "https://doi.org/10.1038/s41598-025-28976-6",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-28976-6.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 应用论文相关工作中的机制说明"
+      },
+      "overviewAppend": "该 Q1 论文的相关工作解释孤立森林如何隔离观测。[REF]",
+      "mechanismAppend": "随机选择特征和阈值构造分裂，以森林中的路径深度衡量隔离难度。[REF]",
+      "coverage": "Related work 中 Isolation Forest (IF) 段落，明确解释随机特征、随机切分值、树路径和平均深度。",
+      "figure": null,
+      "scopeNote": "此论文提出 AE/VAE 混合模型；这里只引用它对原始 Isolation Forest 的实质说明。"
+    },
+    {
+      "modelId": "kmeans",
+      "sourceId": "clustering-review",
+      "reference": {
+        "title": "Data Clustering: A Review",
+        "authors": "Anil K. Jain, M. Narasimha Murty, Patrick J. Flynn",
+        "year": 1999,
+        "venue": "ACM Computing Surveys",
+        "volume": "31",
+        "issue": "3",
+        "pages": "264–323",
+        "doi": "10.1145/331499.331504",
+        "url": "https://doi.org/10.1145/331499.331504",
+        "pdfUrl": "https://www.ee.columbia.edu/~sfchang/course/svia/papers/jain99data-clustering-review.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充"
+      },
+      "overviewAppend": "ACM 期刊综述给出 K-means 的平方误差准则与迭代步骤。[REF]",
+      "mechanismAppend": "在最近中心分配与按当前成员重算中心之间交替，直到满足收敛条件。[REF]",
+      "coverage": "Section 5.2.1 Squared Error Algorithms；PDF p15–16，期刊印刷 p278–279；明确的 k-Means Clustering Algorithm 四步。",
+      "figure": null
+    },
+    {
+      "modelId": "dbscan",
+      "sourceId": "dbscan-background",
+      "reference": {
+        "title": "KM-DBSCAN: an enhanced density and centroid based border detection framework for data reduction towards green AI",
+        "authors": "Mohamed Yasser AboElsaad, Mohamed Farouk, Hatem A. Khater",
+        "year": 2026,
+        "venue": "Scientific Reports 16, 10349",
+        "doi": "10.1038/s41598-026-40062-z",
+        "url": "https://doi.org/10.1038/s41598-026-40062-z",
+        "pdfUrl": "https://www.nature.com/articles/s41598-026-40062-z.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+          "verified": true
+        },
+        "role": "Q1 衍生论文背景中的原方法说明"
+      },
+      "overviewAppend": "该 Q1 衍生论文在背景节解释原始 DBSCAN。[REF]",
+      "mechanismAppend": "以邻域半径和最小点数定义核心点，区分边界点与噪声。[REF]",
+      "coverage": "Background and related work，公式 (2) 及紧随其后的 core / border / noise 定义；不是只在参考文献或实验表中列名。",
+      "figure": null,
+      "scopeNote": "论文新方法是 KM-DBSCAN；本补丁只援引背景节中原始 DBSCAN 的机制，没有把质心预处理等衍生设计加入 DBSCAN 定义。"
+    }
+  ],
+  "pending": [
+    {
+      "modelId": "tabm",
+      "reason": "未核实与TabM本身对应、含机制说明的正式Q1期刊来源；不使用泛表格学习综述替代。"
+    },
+    {
+      "modelId": "tabpfn-3-5",
+      "reason": "未核实TabPFN3.5版本对应的正式Q1期刊来源；不以早期TabPFN论文证明后续3.5版本机制。"
+    }
+  ],
+  "auditNotes": [
+    "本次新增5个核心来源，并复用已核验ACM综述；另补1篇有原始DBSCAN背景定义的Scientific Reports正式论文。",
+    "ACM 1999综述全文未检出DBSCAN，故仅给K-means使用，未强行给DBSCAN认证。",
+    "Scientific Reports应用论文的模型排名、最佳参数和性能数据均没有泛化为算法普遍优点。",
+    "HTML正文已逐节检查；JMLR正式PDF已下载核查。"
+  ]
+}

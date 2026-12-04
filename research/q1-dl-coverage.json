@@ -1,0 +1,376 @@
+{
+  "schemaNote": "为现有条目添加指定 Q1 补充来源，不替换或重标原始会议/预印本出处。给 reference 分配实际 id，并把 [REF] 替换为对应引用编号。figure=null 表示本次无新增图，整合时不要因此覆盖原有图。",
+  "jcrBasis": "统一采用 2024 JIF / 2025 发布版 COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE 的 JIF Quartile；与论文发表当年分区不是一回事。",
+  "sources": {
+    "vision-transformer-review": {
+      "title": "A Survey on Vision Transformer",
+      "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+      "year": 2023,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+      "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+      "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "role": "Q1 综述补充",
+      "onlineYear": 2022,
+      "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。"
+    },
+    "generic-object-detection-review": {
+      "title": "Deep Learning for Generic Object Detection: A Survey",
+      "authors": "Li Liu, Wanli Ouyang, Xiaogang Wang, Paul Fieguth, Jie Chen, Xinwang Liu, Matti Pietikäinen",
+      "year": 2020,
+      "venue": "International Journal of Computer Vision 128:261–318",
+      "url": "https://doi.org/10.1007/s11263-019-01247-4",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s11263-019-01247-4.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "role": "Q1 综述补充"
+    },
+    "medical-image-deep-review": {
+      "title": "A survey on deep learning in medical image analysis",
+      "authors": "Geert Litjens, Thijs Kooi, Babak Ehteshami Bejnordi, Arnaud Arindra Adiyoso Setio, Francesco Ciompi, Mohsen Ghafoorian, Jeroen A. W. M. van der Laak, Bram van Ginneken, Clara I. Sánchez",
+      "year": 2017,
+      "venue": "Medical Image Analysis 42:60–88",
+      "url": "https://doi.org/10.1016/j.media.2017.07.005",
+      "pdfUrl": "https://geertlitjens.nl/publication/litj-17/litj-17.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "role": "Q1 综述补充"
+    },
+    "edge-deep-learning-review": {
+      "title": "Edge deep learning in computer vision and medical diagnostics: a comprehensive survey",
+      "authors": "Yiwen Xu, Tariq M. Khan, Yang Song, Erik Meijering",
+      "year": 2025,
+      "venue": "Artificial Intelligence Review 58:93",
+      "url": "https://doi.org/10.1007/s10462-024-11033-5",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-024-11033-5.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "role": "Q1 综述补充"
+    }
+  },
+  "patches": [
+    {
+      "modelId": "transformer",
+      "sourceId": "vision-transformer-review",
+      "reference": {
+        "title": "A Survey on Vision Transformer",
+        "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+        "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "onlineYear": 2022,
+        "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。"
+      },
+      "overviewAppend": "Q1 期刊综述把 Transformer 解释为以自注意力为核心的网络，并梳理它从序列建模迁移到视觉任务的过程。[REF]",
+      "mechanismAppend": "综述的基础部分说明了查询、键和值构成的注意力计算、多头投影与位置编码；编码器—解码器注意力使用解码器查询读取编码器输出。[REF]",
+      "coverage": "第 2 节：Transformer 基础、自注意力、多头注意力和位置编码的实际正文与公式；不是只出现在参考文献。",
+      "figure": null
+    },
+    {
+      "modelId": "vit",
+      "sourceId": "vision-transformer-review",
+      "reference": {
+        "title": "A Survey on Vision Transformer",
+        "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+        "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "onlineYear": 2022,
+        "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。"
+      },
+      "overviewAppend": "Q1 综述将 ViT 列为使用纯 Transformer 处理图像分类的代表方法：把图像切成块，将图块序列交给 Transformer 学习整幅图像的表示。[REF]",
+      "mechanismAppend": "综述的骨干网络部分讨论 ViT 的图块表示、Transformer 块堆叠及预训练规模与视觉归纳偏置之间的关系。[REF]",
+      "coverage": "TPAMI 接收版本 v5 第 3.1.1 节 Pure Transformer，PDF 第 4–5 页实际解释 ViT；不将 DeiT、Swin 等衍生方法的全部行为归到 ViT。",
+      "figure": null
+    },
+    {
+      "modelId": "swin",
+      "sourceId": "vision-transformer-review",
+      "reference": {
+        "title": "A Survey on Vision Transformer",
+        "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+        "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "onlineYear": 2022,
+        "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。"
+      },
+      "overviewAppend": "Q1 视觉 Transformer 综述将 Swin 作为引入局部信息及分层视觉表示的代表网络，并与标准 ViT 作比较。[REF]",
+      "mechanismAppend": "Swin 在局部窗口中计算注意力，通过移位窗口建立跨窗口连接；综述还把它列入采用金字塔式层级结构的视觉 Transformer。[REF]",
+      "coverage": "TPAMI 接收版本 v5 第 3.1.1 节 Pure Transformer，PDF 第 5 页实际解释局部窗口、shifted window 和 pyramid-like architecture；不是仅依赖性能表中的模型名。",
+      "figure": null
+    },
+    {
+      "modelId": "bert",
+      "sourceId": "vision-transformer-review",
+      "reference": {
+        "title": "A Survey on Vision Transformer",
+        "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+        "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "onlineYear": 2022,
+        "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。"
+      },
+      "overviewAppend": "Q1 视觉 Transformer 综述在背景中明确介绍 BERT：它在无标签文本上预训练 Transformer，并通过双向上下文建立语言表示。[REF]",
+      "mechanismAppend": "综述在讨论 BERT 目标时，说明通过可见元素预测被遮蔽元素的学习形式；其视觉扩展示例 iGPT 将同类掩码目标用于图像序列，须与原始文本 BERT 区分。[REF]",
+      "coverage": "第 1 节直接解释 BERT 双向上下文；自监督表示部分实际写出 BERT 掩码目标，但该小节的具体实现对象是 iGPT，本补充句明确区分。",
+      "figure": null
+    },
+    {
+      "modelId": "gpt",
+      "sourceId": "vision-transformer-review",
+      "reference": {
+        "title": "A Survey on Vision Transformer",
+        "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+        "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "onlineYear": 2022,
+        "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。"
+      },
+      "overviewAppend": "Q1 综述在 Transformer 发展背景中讨论 GPT-3 的大规模语言预训练与不更新参数即可进行的任务适应；这一补充对应 GPT 家族中的 GPT-3，不泛指后续所有版本。[REF]",
+      "mechanismAppend": "综述还在 iGPT 示例中解释了 GPT-2 式解码器块及用于自回归条件化的注意力掩码，展示语言模型结构向图像序列建模的迁移。[REF]",
+      "coverage": "第 1 节对 GPT-3 有实际说明；自监督表示部分解释 GPT-2 decoder block 与上三角注意力掩码。仅支持这些明确事实，不为 GPT-4 或后续模型作来源担保。",
+      "figure": null
+    },
+    {
+      "modelId": "yolo",
+      "sourceId": "generic-object-detection-review",
+      "reference": {
+        "title": "Deep Learning for Generic Object Detection: A Survey",
+        "authors": "Li Liu, Wanli Ouyang, Xiaogang Wang, Paul Fieguth, Jie Chen, Xinwang Liu, Matti Pietikäinen",
+        "year": 2020,
+        "venue": "International Journal of Computer Vision 128:261–318",
+        "url": "https://doi.org/10.1007/s11263-019-01247-4",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s11263-019-01247-4.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充"
+      },
+      "overviewAppend": "Q1 目标检测综述将初代 YOLO 描述为把检测统一成从图像到边界框及类别概率的回归问题，并介绍后续 YOLOv2 / YOLO9000。[REF]",
+      "mechanismAppend": "综述的 YOLO 小节说明初代模型将图像划分为网格，每个网格预测类别概率、边界框与置信度，省去单独生成候选区域的阶段；后续版本的具体结构需分别查看其论文。[REF]",
+      "coverage": "正式期刊全文第 5 节 YOLO / YOLOv2 and YOLO9000 段落；下载的正式 PDF 第 17–18 页。覆盖初代及所列早期版本，不延伸为全部 YOLO 版本。",
+      "figure": null
+    },
+    {
+      "modelId": "unet",
+      "sourceId": "medical-image-deep-review",
+      "reference": {
+        "title": "A survey on deep learning in medical image analysis",
+        "authors": "Geert Litjens, Thijs Kooi, Babak Ehteshami Bejnordi, Arnaud Arindra Adiyoso Setio, Francesco Ciompi, Mohsen Ghafoorian, Jeroen A. W. M. van der Laak, Bram van Ginneken, Clara I. Sánchez",
+        "year": 2017,
+        "venue": "Medical Image Analysis 42:60–88",
+        "url": "https://doi.org/10.1016/j.media.2017.07.005",
+        "pdfUrl": "https://geertlitjens.nl/publication/litj-17/litj-17.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充"
+      },
+      "overviewAppend": "Q1 医学图像综述明确讨论 U-Net：它把收缩路径与恢复空间分辨率的扩张路径组合，用于像素级预测。[REF]",
+      "mechanismAppend": "正文说明 U-Net 使用上卷积逐步恢复图像尺寸，并通过跳跃连接直接连接相对位置的收缩层和扩张层，使深层语义信息与较细的空间信息结合。[REF]",
+      "coverage": "第 2.4 节关于 fully convolutional networks 的正文；正式 Medical Image Analysis 排版 PDF 第 5 页（期刊第 64 页）明确解释 U-Net，非仅参考文献。",
+      "figure": null
+    },
+    {
+      "modelId": "mobilenet",
+      "sourceId": "edge-deep-learning-review",
+      "reference": {
+        "title": "Edge deep learning in computer vision and medical diagnostics: a comprehensive survey",
+        "authors": "Yiwen Xu, Tariq M. Khan, Yang Song, Erik Meijering",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review 58:93",
+        "url": "https://doi.org/10.1007/s10462-024-11033-5",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-024-11033-5.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充"
+      },
+      "overviewAppend": "Q1 边缘深度学习综述设有 MobileNet 专节，介绍其面向移动与嵌入式设备的设计，以及 V1、V2、V3 的结构演进。[REF]",
+      "mechanismAppend": "该节说明 MobileNetV1 使用深度可分离卷积，V2 引入倒置残差块和线性瓶颈，V3 进一步采用包括 h-swish 在内的优化。不同版本的模块需分别理解。[REF]",
+      "coverage": "Springer 正式全文第 4.4.1 节 MobileNet，包含完整机制说明；不是来自文献列表或模型对照表。",
+      "figure": null
+    },
+    {
+      "modelId": "efficientnet",
+      "sourceId": "edge-deep-learning-review",
+      "reference": {
+        "title": "Edge deep learning in computer vision and medical diagnostics: a comprehensive survey",
+        "authors": "Yiwen Xu, Tariq M. Khan, Yang Song, Erik Meijering",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review 58:93",
+        "url": "https://doi.org/10.1007/s10462-024-11033-5",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-024-11033-5.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充"
+      },
+      "overviewAppend": "Q1 综述在 EfficientNet 专节讨论了 B0 至 B7 的模型系列，以及模型规模、计算需求与任务表现之间的取舍。[REF]",
+      "mechanismAppend": "EfficientNetV1 的复合缩放同时调整网络宽度、深度与输入分辨率，依据统一的缩放方式形成不同预算的模型，而非只单独增加某一个维度。[REF]",
+      "coverage": "Springer 正式全文第 4.4.2 节 EfficientNet，具体解释 compound scaling 与 B0–B7。没有采用 JBD 2021 文章仅在参考文献中出现的 EfficientNet 名称作为证据。",
+      "figure": null
+    }
+  ],
+  "pending": [
+    {
+      "modelId": "mamba2",
+      "status": "pending",
+      "reason": "本轮 4 篇已核验 Q1 综述没有确认到解释该模型的正文；未把名称出现、同族模型或参考文献列表当作覆盖。"
+    },
+    {
+      "modelId": "fno",
+      "status": "pending",
+      "reason": "本轮 4 篇已核验 Q1 综述没有确认到解释该模型的正文；未把名称出现、同族模型或参考文献列表当作覆盖。"
+    },
+    {
+      "modelId": "sam",
+      "status": "pending",
+      "reason": "本轮 4 篇已核验 Q1 综述没有确认到解释该模型的正文；未把名称出现、同族模型或参考文献列表当作覆盖。"
+    },
+    {
+      "modelId": "dit",
+      "status": "pending",
+      "reason": "本轮 4 篇已核验 Q1 综述没有确认到解释该模型的正文；未把名称出现、同族模型或参考文献列表当作覆盖。"
+    },
+    {
+      "modelId": "kan",
+      "status": "pending",
+      "reason": "本轮 4 篇已核验 Q1 综述没有确认到解释该模型的正文；未把名称出现、同族模型或参考文献列表当作覆盖。"
+    },
+    {
+      "modelId": "moe",
+      "status": "pending",
+      "reason": "本轮 4 篇已核验 Q1 综述没有确认到解释该模型的正文；未把名称出现、同族模型或参考文献列表当作覆盖。"
+    },
+    {
+      "modelId": "dinov2",
+      "status": "pending",
+      "reason": "本轮 4 篇已核验 Q1 综述没有确认到解释该模型的正文；未把名称出现、同族模型或参考文献列表当作覆盖。"
+    }
+  ]
+}

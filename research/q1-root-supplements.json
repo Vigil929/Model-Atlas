@@ -1,0 +1,476 @@
+{
+  "sources": {
+    "deepseek-r1": {
+      "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+      "authors": "Daya Guo, Dejian Yang, Haowei Zhang, et al.",
+      "year": 2025,
+      "venue": "Nature 645:633–638",
+      "url": "https://doi.org/10.1038/s41586-025-09422-z",
+      "doi": "10.1038/s41586-025-09422-z",
+      "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    "deep-learning-review": {
+      "title": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+      "authors": "Shams Forruque Ahmed, Md. Sakib Bin Alam, Maruf Hassan, et al.",
+      "year": 2023,
+      "venue": "Artificial Intelligence Review 56:13521–13617",
+      "url": "https://doi.org/10.1007/s10462-023-10466-8",
+      "doi": "10.1007/s10462-023-10466-8",
+      "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    "rl-review": {
+      "title": "Deep Reinforcement Learning Versus Evolution Strategies: A Comparative Survey",
+      "authors": "Amjad Yousef Majid, Serge Saaybi, Vincent François-Lavet, R. Venkatesha Prasad, Chris Verhoeven",
+      "year": 2024,
+      "venue": "IEEE Transactions on Neural Networks and Learning Systems 35(9):11939–11957",
+      "url": "https://doi.org/10.1109/TNNLS.2023.3264540",
+      "doi": "10.1109/TNNLS.2023.3264540",
+      "pdfUrl": "https://pure.tudelft.nl/ws/portalfiles/portal/225312599/Deep_Reinforcement_Learning_Versus_Evolution_Strategies_A_Comparative_Survey.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    },
+    "gru-application": {
+      "title": "The forecasting of surface displacement for tunnel slopes utilizing the WD-IPSO-GRU model",
+      "authors": "Guoqing Ma, Xiaopeng Zang, Shitong Chen, Momo Zhi, Xiaoming Huang",
+      "year": 2024,
+      "venue": "Scientific Reports 14:20717",
+      "url": "https://doi.org/10.1038/s41598-024-71742-3",
+      "doi": "10.1038/s41598-024-71742-3",
+      "pdfUrl": "https://www.nature.com/articles/s41598-024-71742-3.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      }
+    }
+  },
+  "patches": [
+    {
+      "modelId": "grpo",
+      "reference": {
+        "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+        "authors": "Daya Guo, Dejian Yang, Haowei Zhang, et al.",
+        "year": 2025,
+        "venue": "Nature 645:633–638",
+        "url": "https://doi.org/10.1038/s41586-025-09422-z",
+        "doi": "10.1038/s41586-025-09422-z",
+        "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "overviewAppend": "Nature 正式论文进一步记录了 GRPO 在 DeepSeek-R1 推理后训练中的使用，作为原始算法文献之外的 Q1 期刊依据。[REF]",
+      "mechanismAppend": "该论文的方法部分与扩展数据图 2 对比了 PPO 的价值估计和 GRPO 的组内相对优势；图中是语言模型训练配置，不是所有强化学习任务的通用网络拓扑。[REF]",
+      "figure": {
+        "src": "assets/figures/q1-grpo.png",
+        "caption": "语言模型后训练中 PPO 与 GRPO 的结构对照",
+        "figureNumber": "Extended Data Fig. 2",
+        "paperTitle": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+        "sourceUrl": "https://doi.org/10.1038/s41586-025-09422-z",
+        "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+        "page": 10,
+        "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "scope": "application",
+        "note": "取自 Nature 论文的扩展数据图。下半部分说明 GRPO 的组内奖励比较，上半部分是语言模型后训练中的 PPO 配置；参考模型与奖励模型并非所有一般控制任务中的 PPO 都必须具有的模块。图中文字保留原样。"
+      }
+    },
+    {
+      "modelId": "ppo",
+      "reference": {
+        "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+        "authors": "Daya Guo, Dejian Yang, Haowei Zhang, et al.",
+        "year": 2025,
+        "venue": "Nature 645:633–638",
+        "url": "https://doi.org/10.1038/s41586-025-09422-z",
+        "doi": "10.1038/s41586-025-09422-z",
+        "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "overviewAppend": "PPO 也用于语言模型后训练；DeepSeek-R1 的 Nature 论文在扩展数据图 2 中将这类 PPO 配置与 GRPO 进行比较。[REF]",
+      "mechanismAppend": "图中的 PPO 分支同时使用策略、价值、参考与奖励模块，其中价值估计用于计算优势。参考和奖励模型属于所示语言模型应用配置，而非 PPO 定义要求的通用组件。[REF]",
+      "figure": {
+        "src": "assets/figures/q1-grpo.png",
+        "caption": "语言模型后训练中 PPO 与 GRPO 的结构对照",
+        "figureNumber": "Extended Data Fig. 2",
+        "paperTitle": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+        "sourceUrl": "https://doi.org/10.1038/s41586-025-09422-z",
+        "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+        "page": 10,
+        "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "scope": "application",
+        "note": "取自 Nature 论文的扩展数据图。下半部分说明 GRPO 的组内奖励比较，上半部分是语言模型后训练中的 PPO 配置；参考模型与奖励模型并非所有一般控制任务中的 PPO 都必须具有的模块。图中文字保留原样。"
+      }
+    },
+    {
+      "modelId": "mlp",
+      "reference": {
+        "title": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+        "authors": "Shams Forruque Ahmed, Md. Sakib Bin Alam, Maruf Hassan, et al.",
+        "year": 2023,
+        "venue": "Artificial Intelligence Review 56:13521–13617",
+        "url": "https://doi.org/10.1007/s10462-023-10466-8",
+        "doi": "10.1007/s10462-023-10466-8",
+        "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "overviewAppend": "该结构也由 Artificial Intelligence Review 的深度学习综述整理，并给出了相应网络单元或层次示意。[REF]",
+      "mechanismAppend": "",
+      "figure": {
+        "src": "assets/figures/q1-mlp-review.png",
+        "caption": "浅层与深层全连接网络的示意对照",
+        "figureNumber": "Fig. 2",
+        "paperTitle": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+        "sourceUrl": "https://doi.org/10.1007/s10462-023-10466-8",
+        "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+        "page": 7,
+        "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "scope": "review",
+        "note": "综述图 2，图注追溯到 Oka et al. (2021)；展示全连接层的组合，不代表某个唯一的 MLP 配置。"
+      }
+    },
+    {
+      "modelId": "rnn",
+      "reference": {
+        "title": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+        "authors": "Shams Forruque Ahmed, Md. Sakib Bin Alam, Maruf Hassan, et al.",
+        "year": 2023,
+        "venue": "Artificial Intelligence Review 56:13521–13617",
+        "url": "https://doi.org/10.1007/s10462-023-10466-8",
+        "doi": "10.1007/s10462-023-10466-8",
+        "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "overviewAppend": "该结构也由 Artificial Intelligence Review 的深度学习综述整理，并给出了相应网络单元或层次示意。[REF]",
+      "mechanismAppend": "",
+      "figure": {
+        "src": "assets/figures/q1-rnn-review.png",
+        "caption": "沿时间维展开的循环神经网络",
+        "figureNumber": "Fig. 8",
+        "paperTitle": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+        "sourceUrl": "https://doi.org/10.1007/s10462-023-10466-8",
+        "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+        "page": 18,
+        "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "scope": "review",
+        "note": "综述图 8，原图注注明 LeCun et al. (2015)。用于解释共享循环权重与时间展开，不是该综述首次提出 RNN。"
+      }
+    },
+    {
+      "modelId": "lstm",
+      "reference": {
+        "title": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+        "authors": "Shams Forruque Ahmed, Md. Sakib Bin Alam, Maruf Hassan, et al.",
+        "year": 2023,
+        "venue": "Artificial Intelligence Review 56:13521–13617",
+        "url": "https://doi.org/10.1007/s10462-023-10466-8",
+        "doi": "10.1007/s10462-023-10466-8",
+        "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "overviewAppend": "该结构也由 Artificial Intelligence Review 的深度学习综述整理，并给出了相应网络单元或层次示意。[REF]",
+      "mechanismAppend": "",
+      "figure": {
+        "src": "assets/figures/q1-lstm-review.png",
+        "caption": "具有遗忘门、输入门和输出门的 LSTM 单元",
+        "figureNumber": "Fig. 9",
+        "paperTitle": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+        "sourceUrl": "https://doi.org/10.1007/s10462-023-10466-8",
+        "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+        "page": 18,
+        "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "scope": "review",
+        "note": "综述图 9，原图注注明 Jenkins et al. (2018)；只提取原图，没有重新绘制网络。"
+      }
+    },
+    {
+      "modelId": "gru",
+      "reference": {
+        "title": "The forecasting of surface displacement for tunnel slopes utilizing the WD-IPSO-GRU model",
+        "authors": "Guoqing Ma, Xiaopeng Zang, Shitong Chen, Momo Zhi, Xiaoming Huang",
+        "year": 2024,
+        "venue": "Scientific Reports 14:20717",
+        "url": "https://doi.org/10.1038/s41598-024-71742-3",
+        "doi": "10.1038/s41598-024-71742-3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-024-71742-3.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "overviewAppend": "一项发表在 Scientific Reports 的隧道边坡位移研究采用了 GRU，并在基础概念部分给出标准 GRU 单元图；其完整 WD-IPSO-GRU 预测系统包含额外的分解与优化步骤。[REF]",
+      "mechanismAppend": "此处仅选取该应用论文图 1 中的 GRU 单元：重置门影响候选状态，更新门组合历史状态与候选状态；未把论文的外层优化流程当作 GRU 本身。[REF]",
+      "figure": {
+        "src": "assets/figures/q1-gru-application.png",
+        "caption": "应用论文基础部分中的标准 GRU 单元",
+        "figureNumber": "Fig. 1",
+        "paperTitle": "The forecasting of surface displacement for tunnel slopes utilizing the WD-IPSO-GRU model",
+        "sourceUrl": "https://doi.org/10.1038/s41598-024-71742-3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-024-71742-3.pdf",
+        "page": 4,
+        "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "scope": "application",
+        "note": "Scientific Reports 正式 PDF 第 4 页，图注为 GRU Core Structure。截取的是基础单元，未包含该文 WD、IPSO 等额外模块。"
+      }
+    },
+    {
+      "modelId": "a3c",
+      "reference": {
+        "title": "Deep Reinforcement Learning Versus Evolution Strategies: A Comparative Survey",
+        "authors": "Amjad Yousef Majid, Serge Saaybi, Vincent François-Lavet, R. Venkatesha Prasad, Chris Verhoeven",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems 35(9):11939–11957",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3264540",
+        "doi": "10.1109/TNNLS.2023.3264540",
+        "pdfUrl": "https://pure.tudelft.nl/ws/portalfiles/portal/225312599/Deep_Reinforcement_Learning_Versus_Evolution_Strategies_A_Comparative_Survey.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "overviewAppend": "TNNLS 综述在并行深度强化学习部分比较了 A3C 等架构，并说明各工作进程与全局网络之间的参数和梯度交换。[REF]",
+      "mechanismAppend": "",
+      "figure": {
+        "src": "assets/figures/q1-a3c-review.png",
+        "caption": "A3C 的并行工作进程、独立环境与全局网络",
+        "figureNumber": "Fig. 4(b)",
+        "paperTitle": "Deep Reinforcement Learning Versus Evolution Strategies: A Comparative Survey",
+        "sourceUrl": "https://doi.org/10.1109/TNNLS.2023.3264540",
+        "pdfUrl": "https://pure.tudelft.nl/ws/portalfiles/portal/225312599/Deep_Reinforcement_Learning_Versus_Evolution_Strategies_A_Comparative_Survey.pdf",
+        "page": 7,
+        "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "scope": "review",
+        "note": "原论文 PDF 第 7 页包含机构封面，期刊印刷页为 11944。仅裁取图 4 的 (b) 面板，保留原有模块、箭头及面板标记。"
+      }
+    },
+    {
+      "modelId": "q-learning",
+      "reference": {
+        "title": "Deep Reinforcement Learning Versus Evolution Strategies: A Comparative Survey",
+        "authors": "Amjad Yousef Majid, Serge Saaybi, Vincent François-Lavet, R. Venkatesha Prasad, Chris Verhoeven",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems 35(9):11939–11957",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3264540",
+        "doi": "10.1109/TNNLS.2023.3264540",
+        "pdfUrl": "https://pure.tudelft.nl/ws/portalfiles/portal/225312599/Deep_Reinforcement_Learning_Versus_Evolution_Strategies_A_Comparative_Survey.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "overviewAppend": "这篇 Q1 综述在基础部分将 Q-learning 归为基于价值的离策略方法，并与 SARSA 的更新目标作对照。[REF]",
+      "mechanismAppend": ""
+    },
+    {
+      "modelId": "sarsa",
+      "reference": {
+        "title": "Deep Reinforcement Learning Versus Evolution Strategies: A Comparative Survey",
+        "authors": "Amjad Yousef Majid, Serge Saaybi, Vincent François-Lavet, R. Venkatesha Prasad, Chris Verhoeven",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems 35(9):11939–11957",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3264540",
+        "doi": "10.1109/TNNLS.2023.3264540",
+        "pdfUrl": "https://pure.tudelft.nl/ws/portalfiles/portal/225312599/Deep_Reinforcement_Learning_Versus_Evolution_Strategies_A_Comparative_Survey.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "overviewAppend": "这篇 Q1 综述在基础部分给出 SARSA 的状态—动作价值更新，说明其下一步动作来自当前行为策略。[REF]",
+      "mechanismAppend": ""
+    },
+    {
+      "modelId": "ddpg",
+      "reference": {
+        "title": "Deep Reinforcement Learning Versus Evolution Strategies: A Comparative Survey",
+        "authors": "Amjad Yousef Majid, Serge Saaybi, Vincent François-Lavet, R. Venkatesha Prasad, Chris Verhoeven",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems 35(9):11939–11957",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3264540",
+        "doi": "10.1109/TNNLS.2023.3264540",
+        "pdfUrl": "https://pure.tudelft.nl/ws/portalfiles/portal/225312599/Deep_Reinforcement_Learning_Versus_Evolution_Strategies_A_Comparative_Survey.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "overviewAppend": "该 Q1 综述将 DDPG 列为 actor–critic 方法，并讨论可使用 DDPG 作为学习器的分布式采样架构。[REF]",
+      "mechanismAppend": ""
+    }
+  ]
+}

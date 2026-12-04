@@ -1,0 +1,326 @@
+{
+  "schemaNote": "这是供整合的补丁；不要把它整体并入模型数组。sources 中的 reference 添加到对应模型 references，分配实际 id，将 [REF] 替换成该引用编号。优缺点与场景继续作为编辑总结。",
+  "jcrBasis": "全部依据统一的 2024 JIF / 2025 发布版 AI 学科 JCR Quartile，不能解释为论文发表当年分区。",
+  "sources": {
+    "meta-learning-review": {
+      "title": "A survey of deep meta-learning",
+      "authors": "Mike Huisman, Jan N. van Rijn, Aske Plaat",
+      "year": 2021,
+      "venue": "Artificial Intelligence Review 54:4483–4541",
+      "url": "https://doi.org/10.1007/s10462-021-10004-4",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-021-10004-4.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "role": "Q1 综述补充"
+    },
+    "diffusion-review": {
+      "title": "Diffusion Models in Vision: A Survey",
+      "authors": "Florinel-Alin Croitoru, Vlad Hondru, Radu Tudor Ionescu, Mubarak Shah",
+      "year": 2023,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(9):10850–10869",
+      "url": "https://doi.org/10.1109/TPAMI.2023.3261988",
+      "pdfUrl": "https://arxiv.org/pdf/2209.04747",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "role": "Q1 综述补充"
+    },
+    "vision-language-review": {
+      "title": "Vision-Language Models for Vision Tasks: A Survey",
+      "authors": "Jingyi Zhang, Jiaxing Huang, Sheng Jin, Shijian Lu",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 46(8):5625–5644",
+      "url": "https://doi.org/10.1109/TPAMI.2024.3369699",
+      "pdfUrl": "https://arxiv.org/pdf/2304.00685",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "role": "Q1 综述补充"
+    }
+  },
+  "patches": [
+    {
+      "sourceId": "meta-learning-review",
+      "overviewAppend": "Q1 期刊综述将 MAML 归为基于优化的元学习：它跨多个任务学习初始化，使新任务能通过少量梯度更新适应。[REF]",
+      "mechanismAppend": "综述第 5.5 节具体区分了任务内的参数更新与跨任务的元目标，并说明完整 MAML 需要对内部更新继续求导。[REF]",
+      "coverage": "正式期刊全文第 5.5 节；PDF 第 36–38 页。",
+      "figure": {
+        "src": "assets/figures/q1-learning-maml-review.png",
+        "caption": "Q1 综述图 24：MAML 学习一个能快速适应多个任务的初始化。",
+        "figureNumber": "Fig. 24",
+        "paperTitle": "A survey of deep meta-learning",
+        "sourceUrl": "https://doi.org/10.1007/s10462-021-10004-4",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-021-10004-4.pdf",
+        "page": 37,
+        "license": "综述文章采用 CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；第三方原图权利以图注与原文说明为准。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "scope": "review",
+        "note": "提取自 Springer 正式期刊 PDF，第 37 页（期刊第 4519 页）。这是综述收录的 MAML 学习示意图，原图注明来源 Finn et al. (2017)；不是该综述首次提出 MAML，也不是网络结构图。"
+      },
+      "modelId": "maml",
+      "reference": {
+        "title": "A survey of deep meta-learning",
+        "authors": "Mike Huisman, Jan N. van Rijn, Aske Plaat",
+        "year": 2021,
+        "venue": "Artificial Intelligence Review 54:4483–4541",
+        "url": "https://doi.org/10.1007/s10462-021-10004-4",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-021-10004-4.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充"
+      }
+    },
+    {
+      "sourceId": "meta-learning-review",
+      "overviewAppend": "Q1 期刊综述第 5.8 节将 Reptile 归为寻找良好初始化的优化式元学习方法：反复抽取任务、执行任务训练，再把初始化向训练后的参数移动。[REF]",
+      "mechanismAppend": "Reptile 的外层更新依赖任务适应前后的参数差，不需要像完整 MAML 那样对整个内部优化轨迹求导；批量任务时可平均这些更新方向。[REF]",
+      "coverage": "正式期刊全文第 5.8 节；PDF 第 41–42 页。",
+      "figure": {
+        "src": "assets/figures/q1-learning-reptile-review.png",
+        "caption": "Q1 综述图 26：Reptile 初始化在不同任务的最优参数之间逐步移动。",
+        "figureNumber": "Fig. 26",
+        "paperTitle": "A survey of deep meta-learning",
+        "sourceUrl": "https://doi.org/10.1007/s10462-021-10004-4",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-021-10004-4.pdf",
+        "page": 42,
+        "license": "综述文章采用 CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；第三方原图权利以图注与原文说明为准。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "scope": "review",
+        "note": "提取自 Springer 正式期刊 PDF，第 42 页（期刊第 4524 页）。图注注明改编自 Nichol et al. (2018)；scope=review，作为综述中的学习过程示意图，未冒充 Reptile 原始论文架构。"
+      },
+      "modelId": "reptile",
+      "reference": {
+        "title": "A survey of deep meta-learning",
+        "authors": "Mike Huisman, Jan N. van Rijn, Aske Plaat",
+        "year": 2021,
+        "venue": "Artificial Intelligence Review 54:4483–4541",
+        "url": "https://doi.org/10.1007/s10462-021-10004-4",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-021-10004-4.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充"
+      }
+    },
+    {
+      "sourceId": "diffusion-review",
+      "overviewAppend": "Q1 视觉扩散综述将 DDPM 列为扩散建模的主要框架之一，并梳理其图像生成、条件生成和图像转换应用。[REF]",
+      "mechanismAppend": "综述第 2.1 节解释了逐步加噪的前向过程与学习得到的反向去噪过程；第 3.1.1 节讨论 Ho 等人的噪声预测训练形式。[REF]",
+      "coverage": "作者公开稿第 2.1 节、3.1.1 节；DOI 对应正式 TPAMI 2023 综述。",
+      "modelId": "ddpm",
+      "reference": {
+        "title": "Diffusion Models in Vision: A Survey",
+        "authors": "Florinel-Alin Croitoru, Vlad Hondru, Radu Tudor Ionescu, Mubarak Shah",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(9):10850–10869",
+        "url": "https://doi.org/10.1109/TPAMI.2023.3261988",
+        "pdfUrl": "https://arxiv.org/pdf/2209.04747",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充"
+      },
+      "figure": null
+    },
+    {
+      "sourceId": "diffusion-review",
+      "overviewAppend": "Q1 扩散综述将 VAE 与扩散模型放在同一生成建模框架下比较：二者都涉及潜在表示及基于似然下界的学习，但 VAE 的编码映射可学习，并通常采用较低维潜空间。[REF]",
+      "mechanismAppend": "综述第 2.4 节指出，VAE 从学习到的潜在表示生成数据，这与标准像素空间扩散通过固定加噪过程破坏数据的做法存在区别。[REF]",
+      "coverage": "第 2.4 节，作者公开稿 PDF 第 6 页；仅为 VAE 与扩散关系的补充，不替代 VAE 原始论文。",
+      "modelId": "vae",
+      "reference": {
+        "title": "Diffusion Models in Vision: A Survey",
+        "authors": "Florinel-Alin Croitoru, Vlad Hondru, Radu Tudor Ionescu, Mubarak Shah",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(9):10850–10869",
+        "url": "https://doi.org/10.1109/TPAMI.2023.3261988",
+        "pdfUrl": "https://arxiv.org/pdf/2209.04747",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充"
+      },
+      "figure": null
+    },
+    {
+      "sourceId": "diffusion-review",
+      "overviewAppend": "Q1 视觉扩散综述在第 2.4 节比较了 GAN 与扩散模型，涉及对抗目标、潜空间及采样过程的差异。[REF]",
+      "mechanismAppend": "该综述讨论了 GAN 潜空间中的语义方向：改变特定潜在表示可能改变生成图像的视觉属性，这也是研究潜空间编辑和生成式增强的一条基础思路。[REF]",
+      "coverage": "第 2.4 节，作者公开稿 PDF 第 7 页；支持这一明确比较，不为所有 GAN 衍生方法作统一担保。",
+      "modelId": "gan",
+      "reference": {
+        "title": "Diffusion Models in Vision: A Survey",
+        "authors": "Florinel-Alin Croitoru, Vlad Hondru, Radu Tudor Ionescu, Mubarak Shah",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(9):10850–10869",
+        "url": "https://doi.org/10.1109/TPAMI.2023.3261988",
+        "pdfUrl": "https://arxiv.org/pdf/2209.04747",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充"
+      },
+      "figure": null
+    },
+    {
+      "sourceId": "diffusion-review",
+      "overviewAppend": "Q1 视觉扩散综述把 Latent Diffusion Models 纳入视觉扩散方法，并讨论在压缩表示中执行扩散、再映射回图像的思路。[REF]",
+      "mechanismAppend": "潜空间扩散将生成过程的一部分放入编码器得到的低维表示中，最后经解码恢复图像；综述把这类方法与像素空间扩散作了对照。[REF]",
+      "coverage": "第 1 节、2.4 节及条件生成相关部分；已检查公开稿中 LDM 与其原论文引用，未将所有潜空间扩散实现视为同一模型。",
+      "modelId": "latent-diffusion",
+      "reference": {
+        "title": "Diffusion Models in Vision: A Survey",
+        "authors": "Florinel-Alin Croitoru, Vlad Hondru, Radu Tudor Ionescu, Mubarak Shah",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(9):10850–10869",
+        "url": "https://doi.org/10.1109/TPAMI.2023.3261988",
+        "pdfUrl": "https://arxiv.org/pdf/2209.04747",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充"
+      },
+      "figure": null
+    },
+    {
+      "sourceId": "vision-language-review",
+      "overviewAppend": "Q1 视觉语言综述把 CLIP 作为图像—文本预训练与零样本视觉预测的重要代表，描述了利用自然语言类别描述连接预训练知识与新任务的方式。[REF]",
+      "mechanismAppend": "CLIP 的图像和文本编码器通过对比目标学习匹配的表示；零样本分类比较输入图像与各类别文本描述的嵌入相似度。该综述也区分零样本直接使用与后续提示调优、特征适配等迁移方法。[REF]",
+      "coverage": "第 1–3 节、图像—文本对比学习部分和第 6 节；公开稿 PDF 第 1、3、4 页明确提及 CLIP。",
+      "modelId": "clip",
+      "reference": {
+        "title": "Vision-Language Models for Vision Tasks: A Survey",
+        "authors": "Jingyi Zhang, Jiaxing Huang, Sheng Jin, Shijian Lu",
+        "year": 2024,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 46(8):5625–5644",
+        "url": "https://doi.org/10.1109/TPAMI.2024.3369699",
+        "pdfUrl": "https://arxiv.org/pdf/2304.00685",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充"
+      },
+      "figure": null
+    }
+  ],
+  "categorySources": {
+    "meta-learning": [
+      "meta-learning-review"
+    ],
+    "few-shot": [
+      "meta-learning-review"
+    ],
+    "transfer-learning": [
+      "meta-learning-review",
+      "vision-language-review"
+    ],
+    "zero-shot": [
+      "vision-language-review"
+    ],
+    "self-supervised": [
+      "vision-language-review"
+    ],
+    "multimodal-learning": [
+      "vision-language-review"
+    ],
+    "generative-modeling": [
+      "diffusion-review"
+    ]
+  },
+  "figurePolicy": "仅 MAML / Reptile 附加图已提取并核验为正式 Q1 期刊综述中的图；其他综述的早期预印本图没有当作已核验 Q1 图发布。",
+  "scopeWarnings": [
+    "Q1 综述是对特定介绍句的补充来源；不会把其引用的 ICML、NeurIPS、CVPR、ICLR 论文变成 JCR Q1 论文。",
+    "综述对自监督或迁移类别的讨论不代表该类别下的每个模型均已由该综述逐一覆盖。",
+    "数据增强目前新增 LatentAugment 的 Q1 原论文，未用一篇仅介绍该方法的论文担保所有增强算法。"
+  ]
+}

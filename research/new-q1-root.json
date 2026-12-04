@@ -1,0 +1,117 @@
+[
+  {
+    "id": "deepseek-r1",
+    "name": "DeepSeek-R1",
+    "fullName": "DeepSeek-R1 reasoning model",
+    "category": "rl",
+    "family": "语言模型后训练",
+    "year": 2025,
+    "tags": [
+      "推理模型",
+      "强化学习",
+      "GRPO",
+      "蒸馏"
+    ],
+    "level": "前沿",
+    "summary": "以多阶段监督微调与强化学习，提高语言模型处理可验证推理任务的能力。",
+    "overview": "DeepSeek-R1 是基于预训练语言模型进行后训练的推理模型。Nature 论文先研究直接强化学习的 R1-Zero，再通过冷启动监督微调、推理强化学习、拒绝采样与通用数据微调、后续对齐训练构建 R1。两者训练流程不同，不能把 R1 概括为从头训练或完全没有监督数据。[1]",
+    "mechanism": "基础模型先用少量冷启动长推理示例进行监督微调，再以可检查的任务反馈训练推理能力。生成的候选经过筛选后与非推理数据组成后续监督训练集，最后继续强化学习。GRPO 对同一问题的一组回答计算相对优势，避免为该阶段单独训练与策略同规模的价值网络；蒸馏则把所得推理样本用于训练较小模型。[1]",
+    "architecture": [
+      {
+        "name": "预训练基础模型",
+        "description": "以 DeepSeek-V3 Base 提供语言与知识表示；R1 论文研究的是后训练流程。[1]"
+      },
+      {
+        "name": "冷启动与推理强化学习",
+        "description": "用冷启动示例稳定输出风格，再围绕可验证任务反馈优化推理策略。[1]"
+      },
+      {
+        "name": "拒绝采样与监督微调",
+        "description": "筛选模型生成的推理样本，与非推理数据一起用于监督微调。[1]"
+      },
+      {
+        "name": "后续强化学习与蒸馏",
+        "description": "继续优化多类任务的行为，并把生成的推理样本迁移到较小模型。[1]"
+      }
+    ],
+    "strengths": [
+      "适合有自动验证器的数学与代码任务，奖励信号较容易检查。",
+      "把推理后训练流程公开为可研究的多阶段方案。",
+      "可通过蒸馏把大模型产生的推理样本用于较小模型。"
+    ],
+    "limitations": [
+      "长回答会增加推理耗时与计算开销，延长思考不保证每次正确。",
+      "奖励设计与数据分布会影响所学行为，不能把可验证任务结果外推到所有场景。",
+      "完整后训练和评估需要较多算力、可靠验证器及数据治理。"
+    ],
+    "useCases": [
+      "研究语言模型的强化学习后训练。",
+      "对带测试用例的代码与数学问题进行候选生成。",
+      "构建领域推理数据，并评估蒸馏后的小模型。"
+    ],
+    "inputs": "文本提示、问题及后训练阶段的验证或偏好反馈",
+    "outputs": "文本回答与生成的推理过程；不保证推理文字完整反映内部计算",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "grpo",
+      "ppo",
+      "gpt",
+      "dpo"
+    ],
+    "capabilities": [
+      "reinforcement-learning",
+      "generative-modeling",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning",
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+        "authors": "Daya Guo, Dejian Yang, Haowei Zhang, et al.",
+        "year": 2025,
+        "venue": "Nature 645:633–638",
+        "url": "https://doi.org/10.1038/s41586-025-09422-z",
+        "doi": "10.1038/s41586-025-09422-z",
+        "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-deepseek-r1.png",
+      "caption": "DeepSeek-R1-Zero 与 DeepSeek-R1 的多阶段训练流程",
+      "figureNumber": "Fig. 2",
+      "paperTitle": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+      "sourceUrl": "https://doi.org/10.1038/s41586-025-09422-z",
+      "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+      "page": 3,
+      "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "original",
+      "note": "取自 Nature 正式发表版，PDF 第 3 页（期刊第 635 页）。只裁去图外正文，图中模块和箭头保持原样。R1 的多阶段训练包含监督微调与强化学习，不等同于仅用 GRPO 的单一步骤。"
+    },
+    "figureNote": ""
+  }
+]

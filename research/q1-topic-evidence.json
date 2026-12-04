@@ -1,0 +1,261 @@
+{
+  "checkedAt": "2026-12-04",
+  "jcrPolicy": "All quartiles below refer to 2024 JIF / JCR released in 2025; they are not claims about the article-publication-year quartile or the latest 2026 release. The AIS Rank column is not a JIF ranking.",
+  "journals": [
+    {
+      "key": "tmi",
+      "name": "IEEE Transactions on Medical Imaging",
+      "issn": "0278-0062",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6179&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "jif": 9.8,
+      "evidencePage": 1
+    },
+    {
+      "key": "jcp",
+      "name": "Journal of Computational Physics",
+      "issn": "0021-9991",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "PHYSICS, MATHEMATICAL",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6254&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "jif": 3.8,
+      "evidencePage": 1
+    },
+    {
+      "key": "proceedings-ieee",
+      "name": "Proceedings of the IEEE",
+      "issn": "0018-9219",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "ENGINEERING, ELECTRICAL & ELECTRONIC",
+        "sourceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2025.pdf",
+        "sourceLabel": "IEEE 官方期刊指标表，2025 年 12 月版",
+        "secondarySourceUrl": "https://scholar2.pusan.ac.kr/journals/019f8e7a-ba19-7344-8b53-55b1ed3c0195",
+        "verified": true
+      },
+      "jif": 25.9,
+      "evidencePage": 4,
+      "note": "IEEE PDF footnote explicitly identifies 2024 JCR study released June 2025. The category is independently confirmed by Pusan National University's 2024 JCR record."
+    },
+    {
+      "key": "nature-reviews-physics",
+      "name": "Nature Reviews Physics",
+      "issn": "2522-5820",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "PHYSICS, APPLIED",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6250&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "jif": 39.5,
+      "evidencePage": 1
+    }
+  ],
+  "corrections": [
+    {
+      "title": "Isolation-Based Anomaly Detection",
+      "authors": "Fei Tony Liu, Kai Ming Ting, Zhi-Hua Zhou",
+      "year": 2012,
+      "venue": "ACM Transactions on Knowledge Discovery from Data",
+      "volume": "6",
+      "issue": "1",
+      "article": "3",
+      "doi": "10.1145/2133360.2133363",
+      "url": "https://doi.org/10.1145/2133360.2133363",
+      "metadataUrl": "https://research.monash.edu/en/publications/isolation-based-anomaly-detection/",
+      "note": "Not IEEE TKDE. Do not use DOI10.1109/TKDE.2011.83 or TKDE's Q1 evidence for this paper. TKDD quartile not verified in this task."
+    }
+  ],
+  "topics": [
+    {
+      "topicId": "graph-learning",
+      "summary": "图学习围绕节点及其连接关系建模，图神经网络综述将相关方法归为循环图网络、图卷积、图自编码器和时空图网络等方向。",
+      "reference": {
+        "id": 1,
+        "title": "A Comprehensive Survey on Graph Neural Networks",
+        "authors": "Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, Philip S. Yu",
+        "year": 2021,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "32",
+        "issue": "1",
+        "pages": "4–24",
+        "doi": "10.1109/TNNLS.2020.2978386",
+        "url": "https://doi.org/10.1109/TNNLS.2020.2978386",
+        "pdfUrl": "https://research-repository.griffith.edu.au/server/api/core/bitstreams/7023780a-73fc-4eb2-9130-454761377669/content",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "metadataUrl": "https://research.monash.edu/en/publications/a-comprehensive-survey-on-graph-neural-networks/",
+      "scopeNote": "Suitable for category overview; paper explicitly covers GCN, GAT, GraphSAGE. Read full paper before attaching per-model claims or exact figures."
+    },
+    {
+      "topicId": "anomaly-detection",
+      "summary": "异常检测关注偏离常见数据模式的样本；这篇综述按表示学习和异常评分方式整理深度异常检测方法，并讨论其假设与局限。",
+      "reference": {
+        "id": 1,
+        "title": "Deep Learning for Anomaly Detection: A Review",
+        "authors": "Guansong Pang, Chunhua Shen, Longbing Cao, Anton van den Hengel",
+        "year": 2021,
+        "venue": "ACM Computing Surveys",
+        "volume": "54",
+        "issue": "2",
+        "article": "38",
+        "pages": "1–38",
+        "doi": "10.1145/3439950",
+        "url": "https://doi.org/10.1145/3439950",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "metadataUrl": "https://opus.lib.uts.edu.au/handle/10453/147799",
+      "scopeNote": "Published online 5 March 2021 according to ACM; some institutional issue records use March2022. Use2021 as online publication year. Supports deep anomaly detection; not an original IsolationForest paper."
+    },
+    {
+      "topicId": "clustering-reduction",
+      "summary": "聚类依据数据之间的相似性组织未标注样本；这篇综述讨论表示与特征提取、相似度、层次和划分式聚类以及结果评估。",
+      "reference": {
+        "id": 1,
+        "title": "Data Clustering: A Review",
+        "authors": "Anil K. Jain, M. Narasimha Murty, Patrick J. Flynn",
+        "year": 1999,
+        "venue": "ACM Computing Surveys",
+        "volume": "31",
+        "issue": "3",
+        "pages": "264–323",
+        "doi": "10.1145/331499.331504",
+        "url": "https://doi.org/10.1145/331499.331504",
+        "pdfUrl": "https://www.ee.columbia.edu/~sfchang/course/svia/papers/jain99data-clustering-review.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "metadataUrl": "https://www.ee.columbia.edu/~sfchang/course/svia/papers/jain99data-clustering-review.pdf",
+      "scopeNote": "Supports clustering and the representation/feature-extraction pipeline, not a standalone primary PCA derivation. Figure2 (PDFpage4, printed267) depicts stages in clustering; copyright remains ACM, not CC-BY."
+    },
+    {
+      "topicId": "tabular-learning",
+      "summary": "表格学习处理不同量纲、类型及缺失情况的列特征；该研究比较深度模型和梯度提升树，提醒模型选择应基于数据特点及一致的实验设置。",
+      "reference": {
+        "id": 1,
+        "title": "Tabular data: Deep learning is not all you need",
+        "authors": "Ravid Shwartz-Ziv, Amitai Armon",
+        "year": 2022,
+        "venue": "Information Fusion",
+        "volume": "81",
+        "pages": "84–90",
+        "doi": "10.1016/j.inffus.2021.11.011",
+        "url": "https://doi.org/10.1016/j.inffus.2021.11.011",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "metadataUrl": "https://www.sciencedirect.com/science/article/pii/S1566253521002360",
+      "scopeNote": "Historical2022empiricalcomparison; do not extrapolate its outcomes to all later methods such as2025TabPFN. Pair with existing NatureTabPFN2025reference in category."
+    },
+    {
+      "topicId": "time-series",
+      "summary": "时间序列预测利用历史顺序估计未来值；这篇综述比较循环、卷积、图网络、Transformer、扩散和 Mamba 等架构，并讨论通道依赖与分布变化。",
+      "reference": {
+        "id": 1,
+        "title": "A comprehensive survey of deep learning for time series forecasting: architectural diversity and open challenges",
+        "authors": "Jongseon Kim, Hyungjoon Kim, HyunGi Kim, Dongjun Lee, Sungroh Yoon",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review",
+        "volume": "58",
+        "article": "216",
+        "doi": "10.1007/s10462-025-11223-9",
+        "url": "https://doi.org/10.1007/s10462-025-11223-9",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11223-9.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "metadataUrl": "https://link.springer.com/article/10.1007/s10462-025-11223-9",
+      "scopeNote": "Published23April2025,openaccess. Fig14 = Structure of the Mamba block; Fig13 = discretized SSM. Fig14 can provide Q1 review figure for existing Mamba if exact figure and reuse license verified."
+    },
+    {
+      "topicId": "scientific-ml",
+      "summary": "科学机器学习可以把观测数据与物理规律共同纳入模型，用于正问题、逆问题以及从数据中识别未知物理关系。",
+      "reference": {
+        "id": 1,
+        "title": "Physics-informed machine learning",
+        "authors": "George Em Karniadakis, Ioannis G. Kevrekidis, Lu Lu, Paris Perdikaris, Sifan Wang, Liu Yang",
+        "year": 2021,
+        "venue": "Nature Reviews Physics",
+        "volume": "3",
+        "pages": "422–440",
+        "doi": "10.1038/s42254-021-00314-5",
+        "url": "https://doi.org/10.1038/s42254-021-00314-5",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "PHYSICS, APPLIED",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6250&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      "metadataUrl": "https://yannis-kevrekidis.scholar.princeton.edu/publications/physics-informed-machine-learning",
+      "scopeNote": "Category background for physics-informedlearning. Pair with existing DeepONet/PINN primary references; don't imply allscientificML methods imposephysicsconstraints."
+    }
+  ]
+}

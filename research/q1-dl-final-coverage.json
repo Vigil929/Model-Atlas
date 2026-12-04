@@ -1,0 +1,377 @@
+{
+  "schemaNote": "为原有条目补充真实解释该模型的 Q1 期刊来源。分配实际引用 id 后，将 [REF] 替换为对应编号。保留原始会议/预印本出处。figure=null 表示本次不新增图，不应覆盖旧图。",
+  "sources": {
+    "mamba-survey-tist": {
+      "title": "A Survey of Mamba",
+      "authors": "Haohao Qu, Liangbo Ning, Rui An, Wenqi Fan, Tyler Derr, Hui Liu, Xin Xu, Qing Li",
+      "year": 2026,
+      "venue": "ACM Transactions on Intelligent Systems and Technology 17(5), Article 116:1–43",
+      "url": "https://doi.org/10.1145/3819582",
+      "pdfUrl": "https://dl.acm.org/doi/pdf/10.1145/3819582",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 综述补充",
+      "scope": "review",
+      "publishedDate": "2026-07-23"
+    },
+    "neural-operator-jmlr": {
+      "title": "Neural Operator: Learning Maps Between Function Spaces With Applications to PDEs",
+      "authors": "Nikola Kovachki, Zongyi Li, Burigede Liu, Kamyar Azizzadenesheli, Kaushik Bhattacharya, Andrew Stuart, Anima Anandkumar",
+      "year": 2023,
+      "venue": "Journal of Machine Learning Research 24(89):1–97",
+      "url": "https://jmlr.org/papers/v24/21-1524.html",
+      "pdfUrl": "https://jmlr.org/papers/volume24/21-1524/21-1524.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 期刊理论与方法扩展",
+      "scope": "variant"
+    },
+    "medsam-application": {
+      "title": "Segment anything in medical images",
+      "authors": "Jun Ma, Yuting He, Feifei Li, Lin Han, Chenyu You, Bo Wang",
+      "year": 2024,
+      "venue": "Nature Communications 15:654",
+      "url": "https://doi.org/10.1038/s41467-024-44824-z",
+      "pdfUrl": "https://www.nature.com/articles/s41467-024-44824-z.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 应用与衍生方法来源：MedSAM",
+      "scope": "application"
+    },
+    "diffusion-augmentation-review": {
+      "title": "Advances in diffusion models for image data augmentation: a review of methods, models, evaluation metrics and future research directions",
+      "authors": "Panagiotis Alimisis, Ioannis Mademlis, Panagiotis Radoglou-Grammatikis, Panagiotis Sarigiannidis, Georgios Th. Papadopoulos",
+      "year": 2025,
+      "venue": "Artificial Intelligence Review 58:112",
+      "url": "https://doi.org/10.1007/s10462-025-11116-x",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11116-x.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 综述补充",
+      "scope": "review"
+    },
+    "ka-gnn-variant": {
+      "title": "Kolmogorov–Arnold graph neural networks for molecular property prediction",
+      "authors": "Longlong Li, Yipeng Zhang, Guanghui Wang, Kelin Xia",
+      "year": 2025,
+      "venue": "Nature Machine Intelligence 7:1346–1354",
+      "url": "https://doi.org/10.1038/s42256-025-01087-7",
+      "pdfUrl": "https://www.nature.com/articles/s42256-025-01087-7.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 衍生模型来源：KA-GNN；含原始 KAN 理论介绍",
+      "scope": "variant"
+    },
+    "switch-transformers-jmlr": {
+      "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+      "authors": "William Fedus, Barret Zoph, Noam Shazeer",
+      "year": 2022,
+      "venue": "Journal of Machine Learning Research 23(120):1–39",
+      "url": "https://jmlr.org/papers/v23/21-0998.html",
+      "pdfUrl": "https://jmlr.org/papers/volume23/21-0998/21-0998.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 稀疏 MoE 方法来源：Switch Transformer",
+      "scope": "variant"
+    },
+    "dinov2-morphology-application": {
+      "title": "Advancing morphological profiling with self-supervised learning through comparative insights into representation learning of cellular perturbations",
+      "authors": "Walid M. Abdelmoula, Tomé Albuquerque, Steffen Jaensch, Pushpak Pati, Michiel Van Dyck, Samantha J. Allen, Litao Zhang, Tommaso Mansi, Rui Liao",
+      "year": 2026,
+      "venue": "Nature Methods 23:2181–2194",
+      "url": "https://doi.org/10.1038/s41592-026-03270-z",
+      "pdfUrl": "https://www.nature.com/articles/s41592-026-03270-z.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "BIOCHEMICAL RESEARCH METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 应用与比较研究来源：细胞形态学表征",
+      "scope": "application",
+      "publishedDate": "2026-10-29"
+    }
+  },
+  "patches": [
+    {
+      "modelId": "mamba2",
+      "sourceId": "mamba-survey-tist",
+      "reference": {
+        "title": "A Survey of Mamba",
+        "authors": "Haohao Qu, Liangbo Ning, Rui An, Wenqi Fan, Tyler Derr, Hui Liu, Xin Xu, Qing Li",
+        "year": 2026,
+        "venue": "ACM Transactions on Intelligent Systems and Technology 17(5), Article 116:1–43",
+        "url": "https://doi.org/10.1145/3819582",
+        "pdfUrl": "https://dl.acm.org/doi/pdf/10.1145/3819582",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "scope": "review",
+        "publishedDate": "2026-07-23"
+      },
+      "overviewAppend": "Q1 期刊综述在 Mamba-2 专节中介绍状态空间对偶（SSD），用它建立结构化状态空间模型与某些注意力计算之间的联系。[REF]",
+      "mechanismAppend": "该节用半可分矩阵表示状态空间序列变换，并说明 Mamba-2 如何通过分块矩阵乘法组织计算，使已有的硬件优化更容易用于状态空间模型。[REF]",
+      "coverage": "ACM TIST 正式论文第 3.2 节 Mamba-2: State Space Duality，实际包含 SSD 公式、半可分表示和计算解释。该刊不是 ACM Computing Surveys；已独立核验 AI 学科导出第 2 页 TIST 的 2024 JIF 6.6 / Q1。",
+      "figure": null
+    },
+    {
+      "modelId": "fno",
+      "sourceId": "neural-operator-jmlr",
+      "reference": {
+        "title": "Neural Operator: Learning Maps Between Function Spaces With Applications to PDEs",
+        "authors": "Nikola Kovachki, Zongyi Li, Burigede Liu, Kamyar Azizzadenesheli, Kaushik Bhattacharya, Andrew Stuart, Anima Anandkumar",
+        "year": 2023,
+        "venue": "Journal of Machine Learning Research 24(89):1–97",
+        "url": "https://jmlr.org/papers/v24/21-1524.html",
+        "pdfUrl": "https://jmlr.org/papers/volume24/21-1524/21-1524.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 期刊理论与方法扩展",
+        "scope": "variant"
+      },
+      "overviewAppend": "JMLR 的 Q1 期刊论文将 FNO 作为神经算子的具体参数化方式，讨论学习函数空间之间的映射及偏微分方程求解算子的代理建模。[REF]",
+      "mechanismAppend": "论文第 4.4 节把积分核放到傅里叶空间中参数化：先对输入函数作傅里叶变换，在频域使用可学习的系数变换，再通过逆变换回到原空间，并与网络其他运算组合。[REF]",
+      "coverage": "正式 JMLR PDF 第 21 页开始的第 4.4 节 Fourier Neural Operator (FNO)；正文给出傅里叶核参数化、FFT 与逆变换公式，不是只在基线表中列名。",
+      "figure": null
+    },
+    {
+      "modelId": "sam",
+      "sourceId": "medsam-application",
+      "reference": {
+        "title": "Segment anything in medical images",
+        "authors": "Jun Ma, Yuting He, Feifei Li, Lin Han, Chenyu You, Bo Wang",
+        "year": 2024,
+        "venue": "Nature Communications 15:654",
+        "url": "https://doi.org/10.1038/s41467-024-44824-z",
+        "pdfUrl": "https://www.nature.com/articles/s41467-024-44824-z.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用与衍生方法来源：MedSAM",
+        "scope": "application"
+      },
+      "overviewAppend": "Nature Communications 的 Q1 医学应用论文明确介绍 SAM 是可由点或边界框指定目标的提示式分割方法，并说明直接应用到医学图像时需要考虑领域差异。[REF]",
+      "mechanismAppend": "MedSAM 论文明确说明它沿用 SAM 的图像编码器、提示编码器和掩码解码器三部分结构，再对医学数据进行适配；这一来源用于解释共享架构，不把 MedSAM 的训练设置当成原始 SAM 的设置。[REF]",
+      "coverage": "正式全文 Introduction、Results 中的 MedSAM 架构段落以及 Methods / Network architecture；应用论文明确写出沿用 SAM 三模块结构。不是 SAM 原始发表来源。",
+      "figure": null
+    },
+    {
+      "modelId": "dit",
+      "sourceId": "diffusion-augmentation-review",
+      "reference": {
+        "title": "Advances in diffusion models for image data augmentation: a review of methods, models, evaluation metrics and future research directions",
+        "authors": "Panagiotis Alimisis, Ioannis Mademlis, Panagiotis Radoglou-Grammatikis, Panagiotis Sarigiannidis, Georgios Th. Papadopoulos",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review 58:112",
+        "url": "https://doi.org/10.1007/s10462-025-11116-x",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11116-x.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "scope": "review"
+      },
+      "overviewAppend": "Q1 扩散增强综述设有 DiT 专节，将它描述为用 Transformer 块构建去噪网络的扩散模型架构，并讨论图块序列处理方式。[REF]",
+      "mechanismAppend": "该节说明 DiT 将空间输入切成图块并线性嵌入，使用含自注意力的 Transformer 块处理序列，结合扩散时间步与条件信息，再通过输出层恢复空间布局。[REF]",
+      "coverage": "Springer 正式全文第 2.6 节 Diffusion transformer，对 Peebles and Xie 的 DiT 有完整结构说明；没有仅凭参考文献条目判为覆盖。",
+      "figure": null
+    },
+    {
+      "modelId": "kan",
+      "sourceId": "ka-gnn-variant",
+      "reference": {
+        "title": "Kolmogorov–Arnold graph neural networks for molecular property prediction",
+        "authors": "Longlong Li, Yipeng Zhang, Guanghui Wang, Kelin Xia",
+        "year": 2025,
+        "venue": "Nature Machine Intelligence 7:1346–1354",
+        "url": "https://doi.org/10.1038/s42256-025-01087-7",
+        "pdfUrl": "https://www.nature.com/articles/s42256-025-01087-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 衍生模型来源：KA-GNN；含原始 KAN 理论介绍",
+        "scope": "variant"
+      },
+      "overviewAppend": "Nature Machine Intelligence 的 Q1 衍生研究在理论背景中明确介绍 KAN：它在连接边上设置可学习的一元函数，并通过组合这些函数表达多变量关系。[REF]",
+      "mechanismAppend": "该文的 KAN 小节说明下一层节点由各条输入边的一元函数输出求和得到，并指出原始 KAN 使用 B 样条参数化。论文自身提出的 KA-GNN 进一步研究傅里叶基函数；二者在这里明确区分。[REF]",
+      "coverage": "正式全文 Kolmogorov–Arnold networks and their theoretical background / KAN 小节，含式 (2)、(3) 及 B-splines 说明；引用的主体论文是 KA-GNN 衍生模型，不冒充 KAN 原始论文。",
+      "figure": null
+    },
+    {
+      "modelId": "moe",
+      "sourceId": "switch-transformers-jmlr",
+      "reference": {
+        "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+        "authors": "William Fedus, Barret Zoph, Noam Shazeer",
+        "year": 2022,
+        "venue": "Journal of Machine Learning Research 23(120):1–39",
+        "url": "https://jmlr.org/papers/v23/21-0998.html",
+        "pdfUrl": "https://jmlr.org/papers/volume23/21-0998/21-0998.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 稀疏 MoE 方法来源：Switch Transformer",
+        "scope": "variant"
+      },
+      "overviewAppend": "JMLR 的 Q1 期刊论文以 Switch Transformer 研究稀疏 MoE：不同输入经路由选择不同专家参数，从而区分模型总参数规模与每个输入实际使用的计算。[REF]",
+      "mechanismAppend": "论文先给出按路由分数组合所选专家输出的 MoE 形式，再介绍 Switch 的单专家路由。单专家选择是这一具体变体的设计，不代表所有 MoE 都只能选择一个专家。[REF]",
+      "coverage": "正式 JMLR PDF 第 3–5 页，第 2 节 Routing with Switch Transformers；含门控概率、top-k 专家输出公式、Switch top-1 路由和容量讨论。",
+      "figure": null
+    },
+    {
+      "modelId": "dinov2",
+      "sourceId": "dinov2-morphology-application",
+      "reference": {
+        "title": "Advancing morphological profiling with self-supervised learning through comparative insights into representation learning of cellular perturbations",
+        "authors": "Walid M. Abdelmoula, Tomé Albuquerque, Steffen Jaensch, Pushpak Pati, Michiel Van Dyck, Samantha J. Allen, Litao Zhang, Tommaso Mansi, Rui Liao",
+        "year": 2026,
+        "venue": "Nature Methods 23:2181–2194",
+        "url": "https://doi.org/10.1038/s41592-026-03270-z",
+        "pdfUrl": "https://www.nature.com/articles/s41592-026-03270-z.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用与比较研究来源：细胞形态学表征",
+        "scope": "application",
+        "publishedDate": "2026-10-29"
+      },
+      "overviewAppend": "Nature Methods 的 Q1 应用研究把 DINOv2 用于无标签细胞图像的形态学表征学习，并把它作为结合不同自监督目标的方法进行训练与比较。[REF]",
+      "mechanismAppend": "论文明确说明 DINOv2 结合 DINO 的知识蒸馏思路与 iBOT 的掩码学习机制，并在方法部分报告教师网络动量、温度等训练设置；这些是细胞图像应用的设置，不替代 DINOv2 原始预训练配置。[REF]",
+      "coverage": "正式论文引言关于 hybrid DINOv2 的解释、Results 的预训练策略分析与 Methods / DINOv2；公开全文也可见 https://pmc.ncbi.nlm.nih.gov/articles/PMC13736651/ 。不是仅来自基线结果表。",
+      "figure": null
+    }
+  ],
+  "pending": [],
+  "journalsToAdd": [
+    {
+      "key": "acm-tist",
+      "name": "ACM Transactions on Intelligent Systems and Technology",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "jif2024": 6.6,
+      "note": "AI 学科 Clarivate 原始导出第 2 页；刊名、ISSN 2157-6904 / 2157-6912、2024 JIF 6.6、JIF Quartile Q1 已核对。"
+    }
+  ],
+  "categorySources": {
+    "data-augmentation": [
+      "diffusion-augmentation-review"
+    ],
+    "generative-modeling": [
+      "diffusion-augmentation-review"
+    ],
+    "scientific-ml": [
+      "neural-operator-jmlr"
+    ]
+  },
+  "jcrBasis": "统一采用 2024 JIF / 2025 发布版。TIST、JMLR、AIR、NMI 用 AI 学科；Nature Communications 用多学科；Nature Methods 用生化研究方法。2026 年论文也采用这一明确标注的核验年度，不声称为发表当年分区。"
+}

@@ -27,6 +27,7 @@ jobs:
         run: |
           node scripts/validate.mjs
           node --check dist/app.js
+          node --check dist/taxonomy.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static website

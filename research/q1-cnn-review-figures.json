@@ -1,0 +1,312 @@
+[
+  {
+    "modelId": "cnn",
+    "reference": {
+      "title": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "authors": "Laith Alzubaidi, Jinglan Zhang, Amjad J. Humaidi, Ayad Al-Dujaili, Ye Duan, Omran Al-Shamma, J. Santamaría, Mohammed A. Fadhel, Muthana Al-Amidie, Laith Farhan",
+      "year": 2021,
+      "venue": "Journal of Big Data",
+      "url": "https://doi.org/10.1186/s40537-021-00444-8",
+      "doi": "10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "volume": "8",
+      "articleNumber": "53"
+    },
+    "figure": {
+      "src": "assets/figures/q1-review-cnn.png",
+      "caption": "CNN 图像分类流程（JCR Q1 综述 Fig. 7）。",
+      "figureNumber": "Fig. 7",
+      "sourceFigure": "Fig. 7",
+      "paperTitle": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "sourceUrl": "https://doi.org/10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "page": 14,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          118,
+          88,
+          479,
+          264
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "498792e3f62df273601dc0cad25cfb8a8ac508dc531762548a85e0e571510209",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "review",
+      "note": "这是期刊综述的 CNN 示例图，不表示某一网络家族只有这一种结构。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "这是期刊综述的 CNN 示例图，不表示某一网络家族只有这一种结构。"
+  },
+  {
+    "modelId": "alexnet",
+    "reference": {
+      "title": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "authors": "Laith Alzubaidi, Jinglan Zhang, Amjad J. Humaidi, Ayad Al-Dujaili, Ye Duan, Omran Al-Shamma, J. Santamaría, Mohammed A. Fadhel, Muthana Al-Amidie, Laith Farhan",
+      "year": 2021,
+      "venue": "Journal of Big Data",
+      "url": "https://doi.org/10.1186/s40537-021-00444-8",
+      "doi": "10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "volume": "8",
+      "articleNumber": "53"
+    },
+    "figure": {
+      "src": "assets/figures/q1-review-alexnet.png",
+      "caption": "AlexNet 架构（JCR Q1 综述 Fig. 15）。",
+      "figureNumber": "Fig. 15",
+      "sourceFigure": "Fig. 15",
+      "paperTitle": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "sourceUrl": "https://doi.org/10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "page": 28,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          118,
+          413,
+          479,
+          596
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "e13124536469db023a76a1b9d2532d6594b810088a09b3ffb416978a4d14080c",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "review",
+      "note": "图从 JCR Q1 期刊综述直接提取；综述作者的结构概括与原始 AlexNet 论文分别列出。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "图从 JCR Q1 期刊综述直接提取；综述作者的结构概括与原始 AlexNet 论文分别列出。"
+  },
+  {
+    "modelId": "vgg",
+    "reference": {
+      "title": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "authors": "Laith Alzubaidi, Jinglan Zhang, Amjad J. Humaidi, Ayad Al-Dujaili, Ye Duan, Omran Al-Shamma, J. Santamaría, Mohammed A. Fadhel, Muthana Al-Amidie, Laith Farhan",
+      "year": 2021,
+      "venue": "Journal of Big Data",
+      "url": "https://doi.org/10.1186/s40537-021-00444-8",
+      "doi": "10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "volume": "8",
+      "articleNumber": "53"
+    },
+    "figure": {
+      "src": "assets/figures/q1-review-vgg.png",
+      "caption": "VGG 架构概览（JCR Q1 综述 Fig. 18）。",
+      "figureNumber": "Fig. 18",
+      "sourceFigure": "Fig. 18",
+      "paperTitle": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "sourceUrl": "https://doi.org/10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "page": 31,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          118,
+          88,
+          479,
+          213
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "c14e628302f566677a61b1c59ff7c13c6061db86069211aa2674409e653c776c",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "review",
+      "note": "这是简化的 VGG 架构概览，重复部分以省略号表示，不把它标为逐层完整的 VGG-16 图。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "这是简化的 VGG 架构概览，重复部分以省略号表示，不把它标为逐层完整的 VGG-16 图。"
+  },
+  {
+    "modelId": "resnet",
+    "reference": {
+      "title": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "authors": "Laith Alzubaidi, Jinglan Zhang, Amjad J. Humaidi, Ayad Al-Dujaili, Ye Duan, Omran Al-Shamma, J. Santamaría, Mohammed A. Fadhel, Muthana Al-Amidie, Laith Farhan",
+      "year": 2021,
+      "venue": "Journal of Big Data",
+      "url": "https://doi.org/10.1186/s40537-021-00444-8",
+      "doi": "10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "volume": "8",
+      "articleNumber": "53"
+    },
+    "figure": {
+      "src": "assets/figures/q1-review-resnet.png",
+      "caption": "ResNet 残差模块（JCR Q1 综述 Fig. 20）。",
+      "figureNumber": "Fig. 20",
+      "sourceFigure": "Fig. 20",
+      "paperTitle": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "sourceUrl": "https://doi.org/10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "page": 33,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          118,
+          88,
+          479,
+          444
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "283a916620705e578ed0d15f62ac9c0463fe2eac8706441fecf4c24b8c8949f9",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "review",
+      "note": "本图解释残差连接；它不是 ResNet-50 或 ResNet-101 的完整网络。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "本图解释残差连接；它不是 ResNet-50 或 ResNet-101 的完整网络。"
+  },
+  {
+    "modelId": "densenet",
+    "reference": {
+      "title": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "authors": "Laith Alzubaidi, Jinglan Zhang, Amjad J. Humaidi, Ayad Al-Dujaili, Ye Duan, Omran Al-Shamma, J. Santamaría, Mohammed A. Fadhel, Muthana Al-Amidie, Laith Farhan",
+      "year": 2021,
+      "venue": "Journal of Big Data",
+      "url": "https://doi.org/10.1186/s40537-021-00444-8",
+      "doi": "10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "volume": "8",
+      "articleNumber": "53"
+    },
+    "figure": {
+      "src": "assets/figures/q1-review-densenet.png",
+      "caption": "DenseNet 密集连接（JCR Q1 综述 Fig. 22）。",
+      "figureNumber": "Fig. 22",
+      "sourceFigure": "Fig. 22",
+      "paperTitle": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "sourceUrl": "https://doi.org/10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "page": 35,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          118,
+          459,
+          479,
+          725
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "2914417cfe8d21ddfd3f91de20110d91e045e1de54349cf2947cccdc8074620c",
+      "license": "综述文章为 CC BY 4.0；Fig.22 注明 adopted from [112]，保留原始出处。第三方原图的权利仍依其来源标注。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "review",
+      "note": "保留原图中 adopted from [112] 的来源标注；综述参考文献 [112] 指向 Huang 等的 DenseNet 原始工作。图是在 Q1 综述中刊载的转载图，不把原始会议论文称为 JCR Q1。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "保留原图中 adopted from [112] 的来源标注；综述参考文献 [112] 指向 Huang 等的 DenseNet 原始工作。图是在 Q1 综述中刊载的转载图，不把原始会议论文称为 JCR Q1。"
+  }
+]

@@ -1,0 +1,236 @@
+{
+  "patches": [
+    {
+      "modelId": "transformer",
+      "reference": {
+        "title": "A Survey on Vision Transformer",
+        "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+        "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "onlineYear": 2022,
+        "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。"
+      },
+      "figure": {
+        "src": "assets/figures/q1-dl-extra-transformer.png",
+        "caption": "Transformer 编码器—解码器结构。图取自 TPAMI 综述 Fig. 2，综述注明该图原始出处为 Vaswani 等的 Transformer 论文。",
+        "figureNumber": "Fig. 2",
+        "paperTitle": "A Survey on Vision Transformer",
+        "sourceUrl": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "page": 2,
+        "license": "© 综述作者 / IEEE；原图另见综述引用 [9] Vaswani et al.。未将作者可读版本视为开放许可。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "scope": "review",
+        "note": "固定使用作者 2022-02-23 的 TPAMI 接收版 v5，第 2 页 Fig. 2；保留原图内容，裁除正文和图注。综述转载原始 Transformer 图，并非综述新提出的模型。"
+      }
+    },
+    {
+      "modelId": "vit",
+      "reference": {
+        "title": "A Survey on Vision Transformer",
+        "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+        "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充",
+        "onlineYear": 2022,
+        "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。"
+      },
+      "figure": {
+        "src": "assets/figures/q1-dl-extra-vit.png",
+        "caption": "ViT 的图像分块、线性映射与 Transformer 编码器。图取自 TPAMI 综述 Fig. 5，综述注明原图来源为 Dosovitskiy 等。",
+        "figureNumber": "Fig. 5",
+        "paperTitle": "A Survey on Vision Transformer",
+        "sourceUrl": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "page": 5,
+        "license": "© 综述作者 / IEEE；原图另见综述引用 [15] Dosovitskiy et al.。未将作者可读版本视为开放许可。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "scope": "review",
+        "note": "固定使用作者 2022-02-23 的 TPAMI 接收版 v5，第 5 页 Fig. 5；直接裁取原图，未重绘。图中包括分类 token、位置嵌入与编码器。"
+      }
+    },
+    {
+      "modelId": "unet",
+      "reference": {
+        "title": "A survey on deep learning in medical image analysis",
+        "authors": "Geert Litjens, Thijs Kooi, Babak Ehteshami Bejnordi, Arnaud Arindra Adiyoso Setio, Francesco Ciompi, Mohsen Ghafoorian, Jeroen A. W. M. van der Laak, Bram van Ginneken, Clara I. Sánchez",
+        "year": 2017,
+        "venue": "Medical Image Analysis 42:60–88",
+        "url": "https://doi.org/10.1016/j.media.2017.07.005",
+        "pdfUrl": "https://geertlitjens.nl/publication/litj-17/litj-17.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "role": "Q1 综述补充"
+      },
+      "figure": {
+        "src": "assets/figures/q1-dl-extra-unet.png",
+        "caption": "U-Net 的简化一维节点示意图：仅展示一次下采样、一次上采样与跨层拼接。来自 Medical Image Analysis 综述 Fig. 2(f)，并非完整原版二维 U-Net 架构图。",
+        "figureNumber": "Fig. 2(f)",
+        "paperTitle": "A survey on deep learning in medical image analysis",
+        "sourceUrl": "https://doi.org/10.1016/j.media.2017.07.005",
+        "pdfUrl": "https://geertlitjens.nl/publication/litj-17/litj-17.pdf",
+        "page": 4,
+        "license": "© 2017 Elsevier B.V. All rights reserved.",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+        },
+        "scope": "review",
+        "note": "正式出版 PDF 第 4 页（期刊页码 63）Fig. 2 的 (f) 子图；直接裁取单个面板，未改动连线与节点。原文说明为 1D representation with a single downsampling stage。"
+      }
+    },
+    {
+      "modelId": "fno",
+      "reference": {
+        "title": "Neural Operator: Learning Maps Between Function Spaces With Applications to PDEs",
+        "authors": "Nikola Kovachki, Zongyi Li, Burigede Liu, Kamyar Azizzadenesheli, Kaushik Bhattacharya, Andrew Stuart, Anima Anandkumar",
+        "year": 2023,
+        "venue": "Journal of Machine Learning Research 24(89):1–97",
+        "url": "https://jmlr.org/papers/v24/21-1524.html",
+        "pdfUrl": "https://jmlr.org/papers/volume24/21-1524/21-1524.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 期刊理论与方法扩展",
+        "scope": "variant"
+      },
+      "figure": {
+        "src": "assets/figures/q1-dl-extra-fno.png",
+        "caption": "FNO 的整体映射与 Fourier 层：输入提升 P、多层频域积分变换、输出投影 Q；下图展开 Fourier 变换、频域权重 R、逆变换及局部分支 W。",
+        "figureNumber": "Fig. 5",
+        "paperTitle": "Neural Operator: Learning Maps Between Function Spaces With Applications to PDEs",
+        "sourceUrl": "https://jmlr.org/papers/v24/21-1524.html",
+        "pdfUrl": "https://jmlr.org/papers/volume24/21-1524/21-1524.pdf",
+        "page": 22,
+        "license": "CC BY 4.0；© 2023 Nikola Kovachki et al.；https://creativecommons.org/licenses/by/4.0/",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "scope": "variant",
+        "note": "JMLR 正式期刊 PDF 第 22 页 Fig. 5，包含 (a)(b) 两个原图面板。来源为 Neural Operator 的期刊理论与方法扩展，明确标为扩展版本，未冒称 ICLR 原稿图。"
+      }
+    },
+    {
+      "modelId": "moe",
+      "reference": {
+        "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+        "authors": "William Fedus, Barret Zoph, Noam Shazeer",
+        "year": 2022,
+        "venue": "Journal of Machine Learning Research 23(120):1–39",
+        "url": "https://jmlr.org/papers/v23/21-0998.html",
+        "pdfUrl": "https://jmlr.org/papers/volume23/21-0998/21-0998.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 稀疏 MoE 方法来源：Switch Transformer",
+        "scope": "variant"
+      },
+      "figure": {
+        "src": "assets/figures/q1-dl-extra-moe.png",
+        "caption": "Switch Transformer 的稀疏专家编码器块：路由器为每个 token 选取一个前馈专家，并用路由权重缩放输出。该图表示 top-1 Switch 变体。",
+        "figureNumber": "Fig. 2",
+        "paperTitle": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+        "sourceUrl": "https://jmlr.org/papers/v23/21-0998.html",
+        "pdfUrl": "https://jmlr.org/papers/volume23/21-0998/21-0998.pdf",
+        "page": 4,
+        "license": "CC BY 4.0；© 2022 William Fedus, Barret Zoph and Noam Shazeer；https://creativecommons.org/licenses/by/4.0/",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "scope": "variant",
+        "note": "JMLR 正式期刊 PDF 第 4 页 Fig. 2。图中展示四个前馈专家与两个示例 token 的独立路由；top-1 是 Switch 的选择，不应推广为所有 MoE 的定义。"
+      }
+    }
+  ],
+  "notes": [
+    "仅从已经下载并核对的期刊对应 PDF 直接裁图，没有生成、重绘或修改原图。",
+    "Transformer/ViT 使用明确对应 TPAMI 接收的固定 arXiv v5，而非更新后的 v6。",
+    "Swin 综述对应章节未提供适合本次范围的独立架构图，保留缺图状态。",
+    "分区统一为 2024 JIF / 2025 发布版，并非论文发表年分区。"
+  ]
+}

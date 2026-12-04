@@ -1,0 +1,86 @@
+{
+  "checkedOn": "2026-12-04",
+  "patches": [
+    {
+      "modelId": "dpo",
+      "reference": {
+        "title": "A Survey of Direct Preference Optimization: Datasets, Theories, Variants, and Applications",
+        "authors": "Wenyi Xiao, Zechuan Wang, Leilei Gan, Shuai Zhao, Zongyue Li, Ruirui Lei, Wanggui He, Luu Anh Tuan, Long Chan, Hao Jiang, Zhou Zhao, Fei Wu",
+        "year": 2026,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "volume": "48",
+        "issue": "10",
+        "pages": "13079–13098",
+        "doi": "10.1109/TPAMI.2026.3704314",
+        "url": "https://doi.org/10.1109/TPAMI.2026.3704314",
+        "pdfUrl": "https://arxiv.org/pdf/2410.15595v4",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "正式期刊出版信息由 PubMed 与 DOI 核对；作者公开稿 v4（2026-06-09）在 arXiv 明确标记 Accepted by TPAMI 2026，关联同一正式 DOI，PDF 题目及作者与期刊记录相符。"
+      },
+      "figure": {
+        "src": "assets/figures/q1-rl-extra-dpo-review.png",
+        "caption": "Q1 综述图 2：DPO 与 RLHF 的训练流程比较（作者最终接收稿）。",
+        "figureNumber": "Fig. 2",
+        "paperTitle": "A Survey of Direct Preference Optimization: Datasets, Theories, Variants, and Applications",
+        "sourceUrl": "https://doi.org/10.1109/TPAMI.2026.3704314",
+        "pdfUrl": "https://arxiv.org/pdf/2410.15595v4",
+        "page": 5,
+        "license": "作者/IEEE 保留权利。公开作者接收稿采用 arXiv 非独占分发许可（https://arxiv.org/licenses/nonexclusive-distrib/1.0/）；该许可本身不授予第三方转载权，不能标记为 CC BY。",
+        "verified": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "scope": "review",
+        "note": "直接提取 TPAMI 2026 综述作者最终接收稿 v4 第 5 页的完整 Fig. 2。上半图明确标示 DPO 的偏好对采集和最大似然优化，下半图展示 RLHF 的奖励模型训练与强化学习；这是综述比较图，非 DPO 原始论文图。保留图例和全部分图，未重绘。",
+        "extraction": {
+          "pdfPage": 5,
+          "xref": 754,
+          "pixels": [
+            3325,
+            1866
+          ],
+          "method": "Embedded raster image extraction; converted to PNG without drawing or content changes"
+        }
+      }
+    }
+  ],
+  "pending": [
+    {
+      "modelIds": [
+        "cql",
+        "iql",
+        "decision-transformer"
+      ],
+      "reason": "已下载 TNNLS 离线 RL 综述的 Fig. 1–5 是范式比较、通用离线流程、通用损失项、时间线和性能热图；没有算法专属结构或流程图，未强配。"
+    },
+    {
+      "modelIds": [
+        "sac",
+        "td3"
+      ],
+      "reason": "已有 ESWA 综述未成功下载 PDF；已查看正文中的图 4 是算法分类、图 6 是通用 actor–critic 结构，未当作 SAC/TD3 专属图。"
+    }
+  ],
+  "auditNotes": [
+    "本轮仅复核已有来源，没有扩展新论文搜索。",
+    "DPO 公开接收稿的 arXiv 页面明确关联正式 TPAMI DOI 并标记 Accepted by TPAMI 2026。",
+    "本图的第三方重用许可没有在公开稿中明确授予；已如实保留权利说明，没有虚构 CC 许可。",
+    "仅写补丁和图片，不改主模型数据或 UI。"
+  ]
+}

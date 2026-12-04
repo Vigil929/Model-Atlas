@@ -1,0 +1,1236 @@
+[
+  {
+    "id": "hrnet",
+    "name": "HRNet",
+    "fullName": "High-Resolution Network",
+    "category": "dl",
+    "family": "高分辨率视觉骨干",
+    "year": 2021,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "高分辨率",
+      "姿态估计",
+      "语义分割",
+      "迁移学习"
+    ],
+    "level": "进阶",
+    "summary": "始终保留高分辨率特征，并让不同分辨率分支持续交换信息。",
+    "overview": "HRNet 在网络内部保留高分辨率分支，逐步加入较低分辨率分支，避免只在末端恢复空间细节。TPAMI 期刊版讨论了人体姿态、语义分割、目标检测等任务中的高分辨率表示，并区分 HRNetV1、V2 和 V2p 的输出形式。[1]",
+    "mechanism": "不同分辨率的卷积分支并行计算；重复的信息交换把高分辨率的定位线索与低分辨率的语义线索融合。任务头可以使用高分辨率表示、拼接后的多分辨率表示，或构造特征金字塔。[1]",
+    "architecture": [
+      {
+        "name": "并行分支",
+        "description": "保留高分辨率分支，并按阶段增加较低分辨率分支。"
+      },
+      {
+        "name": "跨尺度融合",
+        "description": "用上采样和步幅卷积对齐各分支后交换特征。"
+      },
+      {
+        "name": "任务输出",
+        "description": "根据姿态、分割或检测任务选择对应表示和预测头。"
+      }
+    ],
+    "strengths": [
+      "适合对位置和边缘细节敏感的任务",
+      "同一骨干可接入多种视觉预测头",
+      "多尺度信息在整个网络中反复融合"
+    ],
+    "limitations": [
+      "高分辨率分支持续占用显存和计算量",
+      "并行融合设计比单链骨干复杂",
+      "整体效果仍依赖训练数据和任务头"
+    ],
+    "useCases": [
+      "人体关键点与姿态估计",
+      "精细语义分割",
+      "需要精确定位的检测骨干"
+    ],
+    "inputs": "二维图像",
+    "outputs": "高分辨率特征、关键点热图、类别掩膜或检测结果",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "resnet",
+      "unet",
+      "deeplab",
+      "swin"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "image-segmentation",
+      "object-detection"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Deep High-Resolution Representation Learning for Visual Recognition",
+        "authors": "Jingdong Wang, Ke Sun, Tianheng Cheng, Borui Jiang, Chaorui Deng, Yang Zhao, Dong Liu, Yadong Mu, Mingkui Tan, Xinggang Wang, Wenyu Liu, Bin Xiao",
+        "year": 2021,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "url": "https://doi.org/10.1109/TPAMI.2020.2983686",
+        "doi": "10.1109/TPAMI.2020.2983686",
+        "pdfUrl": "https://wuhanrui.github.io/files/publications/Deep_High.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+        "version": "作者公开的 IEEE 已接受期刊稿；稿件首页标明正式 DOI",
+        "volume": "43",
+        "issue": "10",
+        "pages": "3349–3364"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-hrnet.png",
+      "caption": "HRNet 主干的多分辨率并行与融合结构（期刊论文 Fig. 2）。",
+      "figureNumber": "Fig. 2",
+      "sourceFigure": "Fig. 2",
+      "paperTitle": "Deep High-Resolution Representation Learning for Visual Recognition",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2020.2983686",
+      "pdfUrl": "https://wuhanrui.github.io/files/publications/Deep_High.pdf",
+      "downloadUrl": "https://wuhanrui.github.io/files/publications/Deep_High.pdf",
+      "page": 3,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          46,
+          42,
+          566,
+          126
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "be61b744b92b2043751cb2fb20ae9435d7ce95b026d035341055e8793b57df17",
+      "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "原图只展示主体；论文明确省略了输入端两层步幅为 2 的 3×3 卷积。该图来自带正式 DOI 的 IEEE 已接受期刊稿。",
+      "sourceVersion": "作者公开的 IEEE 已接受期刊稿；稿件首页标明正式 DOI"
+    },
+    "figureNote": "原图只展示主体；论文明确省略了输入端两层步幅为 2 的 3×3 卷积。该图来自带正式 DOI 的 IEEE 已接受期刊稿。"
+  },
+  {
+    "id": "mask-rcnn",
+    "name": "Mask R-CNN",
+    "fullName": "Mask Region-based Convolutional Neural Network",
+    "category": "dl",
+    "family": "目标检测与实例分割",
+    "year": 2020,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "目标检测",
+      "实例分割"
+    ],
+    "level": "进阶",
+    "summary": "在检测每个对象的同时，为它生成独立的像素掩膜。",
+    "overview": "Mask R-CNN 在基于候选区域的检测框架上增加实例掩膜分支，同时完成对象分类、边界框回归和像素级实例分割。本条引用 TPAMI 正式期刊版本；该框架还可扩展到人体关键点预测。[1]",
+    "mechanism": "骨干提取特征后生成候选区域；RoIAlign 通过对齐采样减少区域量化误差。每个区域分别进入分类与框回归分支、全卷积掩膜分支，使掩膜预测保留空间布局。[1]",
+    "architecture": [
+      {
+        "name": "图像骨干",
+        "description": "提取供候选区域生成与区域预测共享的特征。"
+      },
+      {
+        "name": "候选区域与 RoIAlign",
+        "description": "对感兴趣区域进行精确对齐采样。"
+      },
+      {
+        "name": "并行预测分支",
+        "description": "输出区域类别、检测框和每个实例的掩膜。"
+      }
+    ],
+    "strengths": [
+      "检测与实例分割可使用统一框架",
+      "能分开表示同类的多个对象",
+      "掩膜与检测头容易扩展和替换"
+    ],
+    "limitations": [
+      "多阶段区域处理增加推理开销",
+      "高质量训练通常需要实例级标注",
+      "密集遮挡和细小对象仍有难度"
+    ],
+    "useCases": [
+      "实例级计数与测量",
+      "需要检测框和掩膜的工业视觉",
+      "通用实例分割实验基线"
+    ],
+    "inputs": "二维图像",
+    "outputs": "对象类别、检测框和实例掩膜",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "yolo",
+      "sam",
+      "medsam",
+      "hrnet"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "object-detection",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "Mask R-CNN",
+        "authors": "Kaiming He, Georgia Gkioxari, Piotr Dollár, Ross Girshick",
+        "year": 2020,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "url": "https://doi.org/10.1109/TPAMI.2018.2844175",
+        "doi": "10.1109/TPAMI.2018.2844175",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+        "version": "正式期刊版本；2018 年在线发表，2020 年编入卷期",
+        "volume": "42",
+        "issue": "2",
+        "pages": "386–397"
+      }
+    ],
+    "figure": null,
+    "figureNote": "TPAMI 正式期刊出处与 JCR Q1 已核验；现有可访问架构图来自 arXiv 作者稿，尚未完成与正式期刊图的逐图核对，因此本条暂不展示 Q1 论文流程图。"
+  },
+  {
+    "id": "deeplab",
+    "name": "DeepLab",
+    "fullName": "DeepLab — Atrous Convolution and Fully Connected CRF",
+    "category": "dl",
+    "family": "语义分割",
+    "year": 2018,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "语义分割",
+      "空洞卷积",
+      "多尺度"
+    ],
+    "level": "进阶",
+    "summary": "用空洞卷积获得稠密特征，再用多尺度上下文和边界细化完成语义分割。",
+    "overview": "本条介绍 TPAMI 期刊版 DeepLab：空洞卷积、空洞空间金字塔池化和全连接条件随机场共同服务于语义分割。这里的结构与后续 DeepLabv3+ 的编码器—解码器版本分别记录，不能混作同一张架构图。[1]",
+    "mechanism": "空洞卷积在较少下采样的特征图上扩大感受野；不同采样率的 ASPP 捕获多尺度上下文；分数图经双线性插值恢复尺寸，再用全连接 CRF 根据像素位置与外观细化标签边界。[1]",
+    "architecture": [
+      {
+        "name": "空洞卷积骨干",
+        "description": "在保留较密集输出的同时增加感受野。"
+      },
+      {
+        "name": "多尺度上下文",
+        "description": "使用不同空洞率的空间金字塔池化聚合信息。"
+      },
+      {
+        "name": "插值与边界细化",
+        "description": "上采样分数图，并以全连接 CRF 改善边缘。"
+      }
+    ],
+    "strengths": [
+      "适合学习空洞卷积与语义分割的关系",
+      "兼顾较大感受野和像素定位",
+      "多尺度上下文有助于处理不同大小目标"
+    ],
+    "limitations": [
+      "CRF 后处理增加系统复杂度与延迟",
+      "空洞率与输出步幅需要合理选择",
+      "语义标签本身不区分同类对象实例"
+    ],
+    "useCases": [
+      "道路场景的像素分类",
+      "遥感与自然图像语义分割",
+      "研究上下文聚合及边界优化"
+    ],
+    "inputs": "二维图像",
+    "outputs": "每个像素的语义类别",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "cnn",
+      "resnet",
+      "unet",
+      "hrnet"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs",
+        "authors": "Liang-Chieh Chen, George Papandreou, Iasonas Kokkinos, Kevin Murphy, Alan L. Yuille",
+        "year": 2018,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "url": "https://doi.org/10.1109/TPAMI.2017.2699184",
+        "doi": "10.1109/TPAMI.2017.2699184",
+        "pdfUrl": "https://www.cs.jhu.edu/~alanlab/Pubs17/chen2017deeplab.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+        "version": "作者主页公开的 TPAMI 期刊稿（2017 在线发表，2018 卷期）",
+        "volume": "40",
+        "issue": "4",
+        "pages": "834–848"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-deeplab.png",
+      "caption": "TPAMI 版 DeepLab 的空洞卷积、插值与 CRF 流程（Fig. 1）。",
+      "figureNumber": "Fig. 1",
+      "sourceFigure": "Fig. 1",
+      "paperTitle": "DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2017.2699184",
+      "pdfUrl": "https://www.cs.jhu.edu/~alanlab/Pubs17/chen2017deeplab.pdf",
+      "downloadUrl": "https://www.cs.jhu.edu/~alanlab/Pubs17/chen2017deeplab.pdf",
+      "page": 3,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          48,
+          40,
+          564,
+          213
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "eb3f9254ec0a60cbd823cb460b0604d4fa5991aa9c7627d2dff2e18dbfd70344",
+      "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "这是本期刊论文的总体流程示意；图中没有展开 ASPP 内部分支。不能把该图标成 DeepLabv3+。",
+      "sourceVersion": "作者主页公开的 TPAMI 期刊稿（2017 在线发表，2018 卷期）"
+    },
+    "figureNote": "这是本期刊论文的总体流程示意；图中没有展开 ASPP 内部分支。不能把该图标成 DeepLabv3+。"
+  },
+  {
+    "id": "unet-plus-plus",
+    "name": "UNet++",
+    "fullName": "UNet++ — Redesigned Nested Skip Connections",
+    "category": "dl",
+    "family": "编码器—解码器",
+    "year": 2020,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "图像分割",
+      "医学影像",
+      "深监督",
+      "U-Net衍生"
+    ],
+    "level": "进阶",
+    "summary": "在 U-Net 的跨层连接中加入嵌套节点，让不同尺度特征逐步对齐。",
+    "overview": "UNet++ 重新设计 U-Net 编码器与解码器之间的跳跃连接，用嵌套的密集连接减少直接融合时的语义差异。TMI 期刊版系统描述了多尺度特征融合、深监督，以及根据输出分支进行剪枝的设计。[1]",
+    "mechanism": "解码路径上的中间节点同时接收同层先前节点和更深层的上采样特征。多个输出分支接受监督，推理时可以融合它们，或选取较短路径以调整计算成本。[1]",
+    "architecture": [
+      {
+        "name": "编码器",
+        "description": "提取不同分辨率的视觉特征。"
+      },
+      {
+        "name": "嵌套跳跃路径",
+        "description": "逐步融合相同尺度的中间特征与深层上采样特征。"
+      },
+      {
+        "name": "深监督输出",
+        "description": "多个分割头提供训练信号，并支持不同推理路径。"
+      }
+    ],
+    "strengths": [
+      "对多尺度细节与语义融合提供更细的控制",
+      "深监督能直接训练中间解码分支",
+      "可按任务在效果与计算量之间取舍"
+    ],
+    "limitations": [
+      "嵌套连接增加显存、参数与实现复杂度",
+      "并不保证在每个数据集上优于普通 U-Net",
+      "剪枝后需要重新检查精度和校准"
+    ],
+    "useCases": [
+      "医学图像器官与病灶分割",
+      "对边缘和小结构敏感的分割任务",
+      "比较跳跃连接与深监督的实验"
+    ],
+    "inputs": "二维或按实现扩展的三维图像",
+    "outputs": "像素或体素类别概率与分割掩膜",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "unet",
+      "nnunet",
+      "deeplab"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation",
+        "authors": "Zongwei Zhou, Md Mahfuzur Rahman Siddiquee, Nima Tajbakhsh, Jianming Liang",
+        "year": 2020,
+        "venue": "IEEE Transactions on Medical Imaging",
+        "url": "https://doi.org/10.1109/TMI.2019.2959609",
+        "doi": "10.1109/TMI.2019.2959609",
+        "pdfUrl": "https://www.cs.jhu.edu/~zongwei/publication/zhou2020unetplusplus.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6179&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+        "version": "作者主页公开的正式期刊排版版本",
+        "volume": "39",
+        "issue": "6",
+        "pages": "1856–1867"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-unet-plus-plus.png",
+      "caption": "从不同深度 U-Net 到 UNet++ 的连接结构（正式期刊 Fig. 1）。",
+      "figureNumber": "Fig. 1",
+      "sourceFigure": "Fig. 1",
+      "paperTitle": "UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation",
+      "sourceUrl": "https://doi.org/10.1109/TMI.2019.2959609",
+      "pdfUrl": "https://www.cs.jhu.edu/~zongwei/publication/zhou2020unetplusplus.pdf",
+      "downloadUrl": "https://www.cs.jhu.edu/~zongwei/publication/zhou2020unetplusplus.pdf",
+      "page": 2,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          48,
+          44,
+          565,
+          280
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "1f55e2a17300513e6393247be10a99c7967bac2ea69cfeb40d1379b9c2fe89ca",
+      "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6179&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "完整保留原论文 Fig.1 的 a–g 子图；g 为 UNet++。期刊印刷页为 1857，PDF 第 2 页。",
+      "sourceVersion": "作者主页公开的正式期刊排版版本"
+    },
+    "figureNote": "完整保留原论文 Fig.1 的 a–g 子图；g 为 UNet++。期刊印刷页为 1857，PDF 第 2 页。"
+  },
+  {
+    "id": "nnunet",
+    "name": "nnU-Net",
+    "fullName": "No-New-Net / Self-configuring U-Net Framework",
+    "category": "dl",
+    "family": "自动配置分割",
+    "year": 2021,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "医学影像",
+      "图像分割",
+      "自动配置"
+    ],
+    "level": "进阶",
+    "summary": "依据数据的形状、分辨率和统计特征，自动配置一套 U-Net 分割流程。",
+    "overview": "nnU-Net 把医学图像分割中的预处理、网络配置、训练、模型选择和后处理组织为可自动配置的系统。它不是单一新网络层，而是从数据属性出发配置 U-Net 方案的完整方法；论文在多种生物医学分割数据集上进行了评估。[1]",
+    "mechanism": "先建立包含体素间距、图像形状和强度分布的数据指纹，再结合固定规则与显存约束选择预处理、图块尺寸及 2D/3D 网络。交叉验证结果进一步决定模型组合和后处理策略。[1]",
+    "architecture": [
+      {
+        "name": "数据指纹",
+        "description": "汇总空间分辨率、尺寸、模态与强度统计。"
+      },
+      {
+        "name": "自动配置",
+        "description": "结合规则、硬件约束和固定训练设置生成候选方案。"
+      },
+      {
+        "name": "验证与推理",
+        "description": "训练并比较候选模型，选择组合和后处理流程。"
+      }
+    ],
+    "strengths": [
+      "可快速建立一致而完整的医学分割基线",
+      "减少大量分散的手工配置工作",
+      "数据预处理与网络训练被统一考虑"
+    ],
+    "limitations": [
+      "完整交叉验证和模型集成可能很耗时",
+      "训练质量依赖标注、数据划分和预处理",
+      "跨医院或跨模态泛化仍需单独验证"
+    ],
+    "useCases": [
+      "新医学分割数据集的强基线",
+      "器官或病灶的 2D / 3D 分割",
+      "比较新架构是否超越成熟完整流程"
+    ],
+    "inputs": "具有分割标注的二维或三维医学图像",
+    "outputs": "配置好的训练与推理流程、分割掩膜",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "unet",
+      "unet-plus-plus",
+      "medsam"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation",
+        "authors": "Fabian Isensee, Paul F. Jaeger, Simon A. A. Kohl, Jens Petersen, Klaus H. Maier-Hein",
+        "year": 2021,
+        "venue": "Nature Methods",
+        "url": "https://doi.org/10.1038/s41592-020-01008-z",
+        "doi": "10.1038/s41592-020-01008-z",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "© Springer Nature / 原作者。出版社公开展示该图，文章页面未声明 CC BY 开放许可；未将公开可访问等同于自由再授权。",
+        "version": "出版社正式期刊版本；2020 在线发表，2021 卷期",
+        "volume": "18",
+        "pages": "203–211"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-nnunet.png",
+      "caption": "nnU-Net 自动配置流程（出版社 Fig. 2 的上部流程图）。",
+      "figureNumber": "Fig. 2（上部流程图）",
+      "sourceFigure": "Fig. 2（上部流程图）",
+      "paperTitle": "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation",
+      "sourceUrl": "https://www.nature.com/articles/s41592-020-01008-z/figures/2",
+      "pdfUrl": "",
+      "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41592-020-01008-z/MediaObjects/41592_2020_1008_Fig2_HTML.png",
+      "page": null,
+      "crop": {
+        "unit": "source image pixels",
+        "box": [
+          0,
+          0,
+          1200,
+          557
+        ]
+      },
+      "sha256": "fe8a4304884e61b1c41fc03de49b022897eec6ee3714792bb27af4979fcd6385",
+      "license": "© Springer Nature / 原作者。出版社公开展示该图，文章页面未声明 CC BY 开放许可；未将公开可访问等同于自由再授权。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "BIOCHEMICAL RESEARCH METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "直接截取出版社公开原图的流程部分，省略下部参数表。图号已核验；公开图页没有 PDF 页码，因此 page 留空，不推测正文页码。",
+      "sourceVersion": "出版社正式期刊版本；2020 在线发表，2021 卷期"
+    },
+    "figureNote": "直接截取出版社公开原图的流程部分，省略下部参数表。图号已核验；公开图页没有 PDF 页码，因此 page 留空，不推测正文页码。"
+  },
+  {
+    "id": "medsam",
+    "name": "MedSAM",
+    "fullName": "Medical Segment Anything Model",
+    "category": "dl",
+    "family": "视觉基础模型",
+    "year": 2024,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "医学影像",
+      "提示式分割",
+      "迁移学习",
+      "SAM衍生"
+    ],
+    "level": "进阶",
+    "summary": "把 SAM 的提示式分割能力迁移到多种医学影像。",
+    "overview": "MedSAM 以 SAM 为基础，在大规模医学图像—掩膜数据上进行领域适配。论文提供图像编码器、提示编码器和掩膜解码器组成的提示式医学分割方法，重点使用边界框明确用户需要分割的结构。[1]",
+    "mechanism": "医学图像先生成图像嵌入，框提示经提示编码器转换为定位信息，再由掩膜解码器结合两者输出目标掩膜。论文方法以二维图像为基础，三维影像通过切片方式处理。[1]",
+    "architecture": [
+      {
+        "name": "图像编码器",
+        "description": "提取医学图像的视觉嵌入。"
+      },
+      {
+        "name": "提示编码器",
+        "description": "把目标的边界框转成提示表示。"
+      },
+      {
+        "name": "掩膜解码器",
+        "description": "结合图像与提示预测指定目标区域。"
+      }
+    ],
+    "strengths": [
+      "一个模型可用于多种医学分割任务的交互起点",
+      "提示使用户能够指定任务目标",
+      "适合作为领域迁移与基础模型适配案例"
+    ],
+    "limitations": [
+      "结果受提示框位置与目标尺度影响",
+      "二维切片方案不能自动保证三维一致性",
+      "新模态和新机构数据仍可能存在明显域差异"
+    ],
+    "useCases": [
+      "医学图像交互标注",
+      "跨任务分割原型与研究基线",
+      "研究自然图像模型向医学领域迁移"
+    ],
+    "inputs": "医学图像或体数据切片，加目标边界框",
+    "outputs": "所指定目标的分割掩膜",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "sam",
+      "microsam",
+      "nnunet",
+      "unet"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Segment anything in medical images",
+        "authors": "Jun Ma, Yuting He, Feifei Li, Lin Han, Chenyu You, Bo Wang",
+        "year": 2024,
+        "venue": "Nature Communications",
+        "url": "https://doi.org/10.1038/s41467-024-44824-z",
+        "doi": "10.1038/s41467-024-44824-z",
+        "pdfUrl": "https://www.nature.com/articles/s41467-024-44824-z.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "version": "出版社正式期刊 PDF",
+        "volume": "15",
+        "articleNumber": "654"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-medsam.png",
+      "caption": "MedSAM 的图像编码器、提示编码器与掩膜解码器（Fig. 2b）。",
+      "figureNumber": "Fig. 2b",
+      "sourceFigure": "Fig. 2b",
+      "paperTitle": "Segment anything in medical images",
+      "sourceUrl": "https://doi.org/10.1038/s41467-024-44824-z",
+      "pdfUrl": "https://www.nature.com/articles/s41467-024-44824-z.pdf",
+      "downloadUrl": "https://www.nature.com/articles/s41467-024-44824-z.pdf",
+      "page": 3,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          217,
+          48,
+          560,
+          164
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "1eb09d2daed39c61b6e5416673724fb8af5e51f49a0e1c18ecf4e38267242a96",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "从 Nature Communications 正式 PDF 第 3 页裁取 Fig.2b。此图是 MedSAM 的原图；如果用于解释 SAM，应明确标注为医学领域适配版本。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "从 Nature Communications 正式 PDF 第 3 页裁取 Fig.2b。此图是 MedSAM 的原图；如果用于解释 SAM，应明确标注为医学领域适配版本。"
+  },
+  {
+    "id": "cellpose",
+    "name": "Cellpose",
+    "fullName": "Cellpose Generalist Cellular Segmentation",
+    "category": "dl",
+    "family": "显微图像实例分割",
+    "year": 2021,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "显微图像",
+      "实例分割",
+      "流场"
+    ],
+    "level": "进阶",
+    "summary": "预测指向细胞内部的流场，再把汇聚到一起的像素组成独立细胞。",
+    "overview": "Cellpose 面向形态和成像条件多样的细胞分割。它把细胞标注转换为流场学习目标，训练通用分割网络，再从预测的流场与细胞概率恢复实例掩膜；原论文同时讨论了利用二维模型进行三维分割的方式。[1]",
+    "mechanism": "残差编码器—解码器预测水平流、垂直流和细胞内部概率。通过沿流场移动像素并聚集其终点形成细胞实例，网络中的风格表示参与解码过程，以适应不同图像外观。[1]",
+    "architecture": [
+      {
+        "name": "编码与风格表示",
+        "description": "提取多尺度特征和概括图像外观的风格向量。"
+      },
+      {
+        "name": "流场预测",
+        "description": "生成水平、垂直流及细胞概率。"
+      },
+      {
+        "name": "实例恢复",
+        "description": "沿流场追踪像素，并把汇聚像素组合为细胞实例。"
+      }
+    ],
+    "strengths": [
+      "适合形状变化较大的细胞对象",
+      "可直接试用通用预训练模型",
+      "输出实例掩膜便于计数和形态分析"
+    ],
+    "limitations": [
+      "目标尺度与图像风格变化可能降低质量",
+      "高密度遮挡和异常形态需要人工检查",
+      "通用预训练不等于对任意数据无需适配"
+    ],
+    "useCases": [
+      "显微细胞实例分割",
+      "细胞数量、面积与形态统计",
+      "少标注迁移前的基础模型"
+    ],
+    "inputs": "二维显微图像，或按实现处理的三维图像",
+    "outputs": "每个细胞的独立掩膜与流场",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "unet",
+      "cellpose2",
+      "cellpose3",
+      "microsam"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "Cellpose: a generalist algorithm for cellular segmentation",
+        "authors": "Carsen Stringer, Tim Wang, Michalis Michaelos, Marius Pachitariu",
+        "year": 2021,
+        "venue": "Nature Methods",
+        "url": "https://doi.org/10.1038/s41592-020-01018-x",
+        "doi": "10.1038/s41592-020-01018-x",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "© Springer Nature / 原作者。出版社公开展示该图，文章页面未声明 CC BY 开放许可；未将公开可访问等同于自由再授权。",
+        "version": "出版社正式期刊版本；2020 在线发表，2021 卷期",
+        "volume": "18",
+        "pages": "100–106"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-cellpose.png",
+      "caption": "Cellpose 的流场目标、网络与实例恢复（出版社 Fig. 1）。",
+      "figureNumber": "Fig. 1",
+      "sourceFigure": "Fig. 1",
+      "paperTitle": "Cellpose: a generalist algorithm for cellular segmentation",
+      "sourceUrl": "https://www.nature.com/articles/s41592-020-01018-x/figures/1",
+      "pdfUrl": "",
+      "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41592-020-01018-x/MediaObjects/41592_2020_1018_Fig1_HTML.png",
+      "page": null,
+      "crop": null,
+      "sha256": "6c0e9b10998c80a8b5b81300ceda55b90e7d4baed8eacb0b8d639b676dabf5cf",
+      "license": "© Springer Nature / 原作者。出版社公开展示该图，文章页面未声明 CC BY 开放许可；未将公开可访问等同于自由再授权。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "BIOCHEMICAL RESEARCH METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "保留出版社完整原图 a–f：c/d 展示预测与网络，e/f 展示流场追踪和实例恢复。公开图页未核实 PDF 页码，page 留空。",
+      "sourceVersion": "出版社正式期刊版本；2020 在线发表，2021 卷期"
+    },
+    "figureNote": "保留出版社完整原图 a–f：c/d 展示预测与网络，e/f 展示流场追踪和实例恢复。公开图页未核实 PDF 页码，page 留空。"
+  },
+  {
+    "id": "cellpose2",
+    "name": "Cellpose 2.0",
+    "fullName": "Cellpose 2.0 — Human-in-the-loop Fine-tuning",
+    "category": "dl",
+    "family": "小样本迁移分割",
+    "year": 2022,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "小样本学习",
+      "迁移学习",
+      "交互式标注"
+    ],
+    "level": "进阶",
+    "summary": "先用预训练模型分割，再用少量人工纠正的标注微调到自己的图像风格。",
+    "overview": "Cellpose 2.0 针对不同数据集的标注风格，引入模型库和人工参与的迭代训练流程。论文通过小规模标注微调比较预训练与从零训练，说明少量针对性纠正可以快速适配新的显微分割任务。[1]",
+    "mechanism": "从预训练模型开始自动分割新图像，用户纠正漏标和误标，再把修正结果加入训练集更新模型。重复这一过程，使预测逐步符合目标数据的对象定义和标注风格；这属于预训练迁移，不是任务式元学习。[1]",
+    "architecture": [
+      {
+        "name": "选择预训练模型",
+        "description": "选择与目标数据及标注风格较接近的初始模型。"
+      },
+      {
+        "name": "预测与纠正",
+        "description": "运行自动分割，由用户修正实例掩膜。"
+      },
+      {
+        "name": "微调与迭代",
+        "description": "把累计标注用于训练，再对新的图像重复上述流程。"
+      }
+    ],
+    "strengths": [
+      "能把人工时间集中在模型当前的错误上",
+      "适合标注量有限的领域适配",
+      "可针对自己的对象定义调整分割风格"
+    ],
+    "limitations": [
+      "少量标注仍需有代表性且保持一致",
+      "迭代训练需要计算资源和人工反馈",
+      "这里的小样本结果不能直接等同于任意任务的 N-way K-shot 保证"
+    ],
+    "useCases": [
+      "少量标注的显微图像分割",
+      "新实验室成像条件的模型适配",
+      "交互式建立专用细胞分割模型"
+    ],
+    "inputs": "显微图像、预训练模型及少量人工纠正掩膜",
+    "outputs": "面向目标风格微调的模型与实例掩膜",
+    "complexity": "高",
+    "dataNeed": "少量目标域标注，加预训练模型",
+    "related": [
+      "cellpose",
+      "cellpose3",
+      "microsam",
+      "maml"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [
+      "few-shot",
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Cellpose 2.0: how to train your own model",
+        "authors": "Marius Pachitariu, Carsen Stringer",
+        "year": 2022,
+        "venue": "Nature Methods",
+        "url": "https://doi.org/10.1038/s41592-022-01663-4",
+        "doi": "10.1038/s41592-022-01663-4",
+        "pdfUrl": "https://www.nature.com/articles/s41592-022-01663-4.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "version": "出版社正式期刊 PDF",
+        "volume": "19",
+        "pages": "1634–1641"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-cellpose2.png",
+      "caption": "人工纠正与微调循环（Cellpose 2.0 正式论文 Fig. 4a）。",
+      "figureNumber": "Fig. 4a",
+      "sourceFigure": "Fig. 4a",
+      "paperTitle": "Cellpose 2.0: how to train your own model",
+      "sourceUrl": "https://doi.org/10.1038/s41592-022-01663-4",
+      "pdfUrl": "https://www.nature.com/articles/s41592-022-01663-4.pdf",
+      "downloadUrl": "https://www.nature.com/articles/s41592-022-01663-4.pdf",
+      "page": 5,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          104,
+          49,
+          484,
+          121
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "c23dc23bf359408cf0f8eee22f956ee66d26ad170371a442f415bd5b667ca79a",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "BIOCHEMICAL RESEARCH METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "裁取原论文工作流程面板，PDF 第 5 页、期刊印刷页 1638。图中包含从 Cellpose 1.0 初始化、自动分割、人工纠正和重新训练。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "裁取原论文工作流程面板，PDF 第 5 页、期刊印刷页 1638。图中包含从 Cellpose 1.0 初始化、自动分割、人工纠正和重新训练。"
+  },
+  {
+    "id": "cellpose3",
+    "name": "Cellpose3",
+    "fullName": "Cellpose3 — Segmentation-aware Image Restoration",
+    "category": "dl",
+    "family": "图像复原与分割",
+    "year": 2025,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "图像复原",
+      "显微图像",
+      "退化增强",
+      "实例分割"
+    ],
+    "level": "进阶",
+    "summary": "把去噪、去模糊和分辨率恢复与后续细胞分割目标结合起来。",
+    "overview": "Cellpose3 为低信噪比、模糊或采样不足的显微图像训练复原网络。论文利用合成退化构造训练数据，并将分割相关损失与感知损失引入复原，使恢复后的图像更适合细胞实例分割。[1]",
+    "mechanism": "退化图像先经过可训练复原网络，再送入固定参数的 Cellpose 分割网络。梯度穿过固定分割器回传到复原器，结合感知信息训练复原输出；论文分别研究噪声、模糊和下采样情形。[1]",
+    "architecture": [
+      {
+        "name": "退化样本",
+        "description": "向训练图像加入噪声、模糊或下采样等可控退化。"
+      },
+      {
+        "name": "复原网络",
+        "description": "学习把退化输入映射到更适合分割的图像。"
+      },
+      {
+        "name": "固定分割器与损失",
+        "description": "利用分割输出和内部表征监督复原器。"
+      }
+    ],
+    "strengths": [
+      "把图像复原与真正关心的分割任务联系起来",
+      "适合低光照或采样受限的显微图像",
+      "可作为研究训练时数据退化增强的实例"
+    ],
+    "limitations": [
+      "任务驱动复原不保证逐像素还原真实信号",
+      "与训练退化不同的噪声可能仍难处理",
+      "定量测量时需要检查复原造成的结构偏差"
+    ],
+    "useCases": [
+      "低信噪比显微图像的分割预处理",
+      "模糊与低采样图像的复原研究",
+      "比较像素损失和下游任务损失"
+    ],
+    "inputs": "含噪、模糊或低采样的显微图像",
+    "outputs": "复原图像及后续细胞实例掩膜",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "cellpose",
+      "cellpose2",
+      "unet",
+      "autoencoder"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "Cellpose3: one-click image restoration for improved cellular segmentation",
+        "authors": "Carsen Stringer, Marius Pachitariu",
+        "year": 2025,
+        "venue": "Nature Methods",
+        "url": "https://doi.org/10.1038/s41592-025-02595-5",
+        "doi": "10.1038/s41592-025-02595-5",
+        "pdfUrl": "https://www.nature.com/articles/s41592-025-02595-5.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "version": "出版社正式期刊 PDF",
+        "volume": "22",
+        "pages": "592–599"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-cellpose3.png",
+      "caption": "Cellpose3 去噪模型原图；e 面板为训练流程（Fig. 1）。",
+      "figureNumber": "Fig. 1（含 e 面板训练流程）",
+      "sourceFigure": "Fig. 1（含 e 面板训练流程）",
+      "paperTitle": "Cellpose3: one-click image restoration for improved cellular segmentation",
+      "sourceUrl": "https://doi.org/10.1038/s41592-025-02595-5",
+      "pdfUrl": "https://www.nature.com/articles/s41592-025-02595-5.pdf",
+      "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41592-025-02595-5/MediaObjects/41592_2025_2595_Fig1_HTML.png",
+      "page": 2,
+      "crop": null,
+      "sha256": "c91598e459788f4950a41745cf3c42e61d991a08fddd49337a9162311c572fa6",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "BIOCHEMICAL RESEARCH METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "直接使用出版社 Fig.1 原始图片，与正式 PDF 第 2 页核对。完整保留各面板；e 中说明可训练复原网络、固定分割网络及各类损失。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "直接使用出版社 Fig.1 原始图片，与正式 PDF 第 2 页核对。完整保留各面板；e 中说明可训练复原网络、固定分割网络及各类损失。"
+  },
+  {
+    "id": "microsam",
+    "name": "μSAM",
+    "fullName": "Segment Anything for Microscopy",
+    "category": "dl",
+    "family": "显微视觉基础模型",
+    "year": 2025,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "显微图像",
+      "迁移学习",
+      "提示式分割",
+      "SAM衍生"
+    ],
+    "level": "进阶",
+    "summary": "把 SAM 适配为显微图像的交互分割、自动分割和标注工具。",
+    "overview": "μSAM 将 SAM 迁移到光学和电子显微图像，训练不同领域的通用模型，并加入自动实例分割解码器。论文同时提供交互式分割、自动分割和模型微调流程，支持多维显微数据的标注与跟踪工作。[1]",
+    "mechanism": "保留 SAM 的图像嵌入和提示分割能力，并增加预测前景及到目标中心、边界距离的解码器，通过后处理形成自动实例分割。缓存图像嵌入后，用户可快速反复修改提示，再用标注结果微调模型。[1]",
+    "architecture": [
+      {
+        "name": "SAM 图像表示",
+        "description": "编码并缓存显微图像嵌入以支持交互。"
+      },
+      {
+        "name": "提示与自动解码",
+        "description": "保留提示式掩膜预测，并增加用于自动分割的距离与前景预测。"
+      },
+      {
+        "name": "标注和适配流程",
+        "description": "组合自动结果、人工交互纠正与独立微调。"
+      }
+    ],
+    "strengths": [
+      "将自动分割与交互纠错放进同一工具流程",
+      "领域微调可适配特定显微模态",
+      "适合作为基础视觉模型迁移的完整案例"
+    ],
+    "limitations": [
+      "Transformer 编码器带来较高计算成本",
+      "光学与电子显微领域并未由一个统一模型完全解决",
+      "切片传播和跟踪流程需要检查对象一致性"
+    ],
+    "useCases": [
+      "显微图像实例标注",
+      "显微领域的 SAM 适配实验",
+      "多切片对象分割与辅助跟踪"
+    ],
+    "inputs": "光学或电子显微图像，以及可选的点、框或掩膜提示",
+    "outputs": "实例掩膜、交互标注及相应跟踪结果",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "sam",
+      "medsam",
+      "cellpose",
+      "cellpose2"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Segment Anything for Microscopy",
+        "authors": "Anwai Archit, Luca Freckmann, Sushmita Nair, Nabeel Khalid, Paul Hilt, Vikas Rajashekar, et al.",
+        "year": 2025,
+        "venue": "Nature Methods",
+        "url": "https://doi.org/10.1038/s41592-024-02580-4",
+        "doi": "10.1038/s41592-024-02580-4",
+        "pdfUrl": "https://www.nature.com/articles/s41592-024-02580-4.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "version": "出版社正式期刊 PDF；出版社注明 2025-06-10 作者更正，当前下载版本已带更新说明",
+        "volume": "22",
+        "pages": "579–591"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-microsam.png",
+      "caption": "μSAM 的自动分割、交互纠正和微调流程（正式论文 Fig. 1a）。",
+      "figureNumber": "Fig. 1a",
+      "sourceFigure": "Fig. 1a",
+      "paperTitle": "Segment Anything for Microscopy",
+      "sourceUrl": "https://doi.org/10.1038/s41592-024-02580-4",
+      "pdfUrl": "https://www.nature.com/articles/s41592-024-02580-4.pdf",
+      "downloadUrl": "https://www.nature.com/articles/s41592-024-02580-4.pdf",
+      "page": 2,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          106,
+          49,
+          289,
+          336
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "78522f49c179c60ba7138e32bff0dd02ae03a32a497c703bfd9ad808a86de159",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "BIOCHEMICAL RESEARCH METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "该面板是 μSAM 的工作流程，而非逐层网络结构图。它来自 Nature Methods 正式 PDF 第 2 页；不能冒充原始 SAM 论文配图。",
+      "sourceVersion": "出版社正式期刊 PDF；出版社注明 2025-06-10 作者更正，当前下载版本已带更新说明"
+    },
+    "figureNote": "该面板是 μSAM 的工作流程，而非逐层网络结构图。它来自 Nature Methods 正式 PDF 第 2 页；不能冒充原始 SAM 论文配图。"
+  }
+]

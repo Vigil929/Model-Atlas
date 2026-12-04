@@ -1,0 +1,235 @@
+[
+  {
+    "id": "hrnet",
+    "file": "q1-hrnet.png",
+    "sourceFigure": "Fig. 2",
+    "downloadUrl": "https://wuhanrui.github.io/files/publications/Deep_High.pdf",
+    "page": 3,
+    "crop": {
+      "unit": "PDF points",
+      "box": [
+        46,
+        42,
+        566,
+        126
+      ],
+      "rasterScale": 3
+    },
+    "sha256": "be61b744b92b2043751cb2fb20ae9435d7ce95b026d035341055e8793b57df17"
+  },
+  {
+    "id": "deeplab",
+    "file": "q1-deeplab.png",
+    "sourceFigure": "Fig. 1",
+    "downloadUrl": "https://www.cs.jhu.edu/~alanlab/Pubs17/chen2017deeplab.pdf",
+    "page": 3,
+    "crop": {
+      "unit": "PDF points",
+      "box": [
+        48,
+        40,
+        564,
+        213
+      ],
+      "rasterScale": 3
+    },
+    "sha256": "eb3f9254ec0a60cbd823cb460b0604d4fa5991aa9c7627d2dff2e18dbfd70344"
+  },
+  {
+    "id": "unet-plus-plus",
+    "file": "q1-unet-plus-plus.png",
+    "sourceFigure": "Fig. 1",
+    "downloadUrl": "https://www.cs.jhu.edu/~zongwei/publication/zhou2020unetplusplus.pdf",
+    "page": 2,
+    "crop": {
+      "unit": "PDF points",
+      "box": [
+        48,
+        44,
+        565,
+        280
+      ],
+      "rasterScale": 3
+    },
+    "sha256": "1f55e2a17300513e6393247be10a99c7967bac2ea69cfeb40d1379b9c2fe89ca"
+  },
+  {
+    "id": "medsam",
+    "file": "q1-medsam.png",
+    "sourceFigure": "Fig. 2b",
+    "downloadUrl": "https://www.nature.com/articles/s41467-024-44824-z.pdf",
+    "page": 3,
+    "crop": {
+      "unit": "PDF points",
+      "box": [
+        217,
+        48,
+        560,
+        164
+      ],
+      "rasterScale": 3
+    },
+    "sha256": "1eb09d2daed39c61b6e5416673724fb8af5e51f49a0e1c18ecf4e38267242a96"
+  },
+  {
+    "id": "cellpose2",
+    "file": "q1-cellpose2.png",
+    "sourceFigure": "Fig. 4a",
+    "downloadUrl": "https://www.nature.com/articles/s41592-022-01663-4.pdf",
+    "page": 5,
+    "crop": {
+      "unit": "PDF points",
+      "box": [
+        104,
+        49,
+        484,
+        121
+      ],
+      "rasterScale": 3
+    },
+    "sha256": "c23dc23bf359408cf0f8eee22f956ee66d26ad170371a442f415bd5b667ca79a"
+  },
+  {
+    "id": "microsam",
+    "file": "q1-microsam.png",
+    "sourceFigure": "Fig. 1a",
+    "downloadUrl": "https://www.nature.com/articles/s41592-024-02580-4.pdf",
+    "page": 2,
+    "crop": {
+      "unit": "PDF points",
+      "box": [
+        106,
+        49,
+        289,
+        336
+      ],
+      "rasterScale": 3
+    },
+    "sha256": "78522f49c179c60ba7138e32bff0dd02ae03a32a497c703bfd9ad808a86de159"
+  },
+  {
+    "id": "nnunet",
+    "file": "q1-nnunet.png",
+    "sourceFigure": "Fig. 2（上部流程图）",
+    "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41592-020-01008-z/MediaObjects/41592_2020_1008_Fig2_HTML.png",
+    "page": null,
+    "crop": {
+      "unit": "source image pixels",
+      "box": [
+        0,
+        0,
+        1200,
+        557
+      ]
+    },
+    "sha256": "fe8a4304884e61b1c41fc03de49b022897eec6ee3714792bb27af4979fcd6385"
+  },
+  {
+    "id": "cellpose",
+    "file": "q1-cellpose.png",
+    "sourceFigure": "Fig. 1",
+    "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41592-020-01018-x/MediaObjects/41592_2020_1018_Fig1_HTML.png",
+    "page": null,
+    "crop": null,
+    "sha256": "6c0e9b10998c80a8b5b81300ceda55b90e7d4baed8eacb0b8d639b676dabf5cf"
+  },
+  {
+    "id": "cellpose3",
+    "file": "q1-cellpose3.png",
+    "sourceFigure": "Fig. 1（含 e 面板训练流程）",
+    "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41592-025-02595-5/MediaObjects/41592_2025_2595_Fig1_HTML.png",
+    "page": 2,
+    "crop": null,
+    "sha256": "c91598e459788f4950a41745cf3c42e61d991a08fddd49337a9162311c572fa6"
+  },
+  {
+    "id": "review-cnn",
+    "file": "q1-review-cnn.png",
+    "sourceFigure": "Fig. 7",
+    "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+    "page": 14,
+    "crop": {
+      "unit": "PDF points",
+      "box": [
+        118,
+        88,
+        479,
+        264
+      ],
+      "rasterScale": 3
+    },
+    "sha256": "498792e3f62df273601dc0cad25cfb8a8ac508dc531762548a85e0e571510209"
+  },
+  {
+    "id": "review-alexnet",
+    "file": "q1-review-alexnet.png",
+    "sourceFigure": "Fig. 15",
+    "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+    "page": 28,
+    "crop": {
+      "unit": "PDF points",
+      "box": [
+        118,
+        413,
+        479,
+        596
+      ],
+      "rasterScale": 3
+    },
+    "sha256": "e13124536469db023a76a1b9d2532d6594b810088a09b3ffb416978a4d14080c"
+  },
+  {
+    "id": "review-vgg",
+    "file": "q1-review-vgg.png",
+    "sourceFigure": "Fig. 18",
+    "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+    "page": 31,
+    "crop": {
+      "unit": "PDF points",
+      "box": [
+        118,
+        88,
+        479,
+        213
+      ],
+      "rasterScale": 3
+    },
+    "sha256": "c14e628302f566677a61b1c59ff7c13c6061db86069211aa2674409e653c776c"
+  },
+  {
+    "id": "review-resnet",
+    "file": "q1-review-resnet.png",
+    "sourceFigure": "Fig. 20",
+    "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+    "page": 33,
+    "crop": {
+      "unit": "PDF points",
+      "box": [
+        118,
+        88,
+        479,
+        444
+      ],
+      "rasterScale": 3
+    },
+    "sha256": "283a916620705e578ed0d15f62ac9c0463fe2eac8706441fecf4c24b8c8949f9"
+  },
+  {
+    "id": "review-densenet",
+    "file": "q1-review-densenet.png",
+    "sourceFigure": "Fig. 22",
+    "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+    "page": 35,
+    "crop": {
+      "unit": "PDF points",
+      "box": [
+        118,
+        459,
+        479,
+        725
+      ],
+      "rasterScale": 3
+    },
+    "sha256": "2914417cfe8d21ddfd3f91de20110d91e045e1de54349cf2947cccdc8074620c"
+  }
+]

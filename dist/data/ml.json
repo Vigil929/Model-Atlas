@@ -12,8 +12,8 @@
     ],
     "level": "入门",
     "summary": "用输入变量的加权和，建立清楚、快速的数值预测基线。",
-    "overview": "线性回归把目标写成输入变量的加权和与截距，普通最小二乘通过减小预测值与观测值之间的平方误差来估计参数。这里的“线性”指对系数线性，加入多项式或交互项后仍可使用线性回归。它既是回归预测的基础，也是理解正则化与广义线性模型的起点。[1] 最小二乘法的早期公开文献可追溯至 Legendre 的 1805 年著作。[2]",
-    "mechanism": "先确定特征表达并形成设计矩阵，再寻找使残差平方和最小的系数。预测时计算特征与系数的内积并加上截距。满列秩条件下解是唯一的；共线性会让系数不稳定，数值实现通常使用矩阵分解而非直接求逆。[1]",
+    "overview": "线性回归把目标写成输入变量的加权和与截距，普通最小二乘通过减小预测值与观测值之间的平方误差来估计参数。这里的“线性”指对系数线性，加入多项式或交互项后仍可使用线性回归。它既是回归预测的基础，也是理解正则化与广义线性模型的起点。[1] 最小二乘法的早期公开文献可追溯至 Legendre 的 1805 年著作。[2] 该 Q1 工程论文给出多变量线性回归形式。[3]",
+    "mechanism": "先确定特征表达并形成设计矩阵，再寻找使残差平方和最小的系数。预测时计算特征与系数的内积并加上截距。满列秩条件下解是唯一的；共线性会让系数不稳定，数值实现通常使用矩阵分解而非直接求逆。[1] 用截距与各输入的加权和预测，系数描述给定模型中的线性关系。[3]",
     "architecture": [
       {
         "name": "特征矩阵",
@@ -72,11 +72,37 @@
         "url": "https://catalogue.bnf.fr/ark:/12148/cb30775990h",
         "pdfUrl": "https://www.york.ac.uk/depts/maths/histstat/legendre2.pdf",
         "publicationType": "专著"
+      },
+      {
+        "title": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+        "authors": "Alireza Amjadi, Shahin Kord",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 37719",
+        "doi": "10.1038/s41598-025-21507-3",
+        "url": "https://doi.org/10.1038/s41598-025-21507-3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明",
+        "id": 3,
+        "journalKey": "scientific-reports"
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "logistic-regression",
@@ -144,7 +170,17 @@
         "venue": "Journal of the Royal Statistical Society: Series B, 20(2), 215–232",
         "url": "https://doi.org/10.1111/j.2517-6161.1958.tb00292.x",
         "pdfUrl": null,
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "jrss-b",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "STATISTICS & PROBABILITY",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6281&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       },
       {
         "id": 2,
@@ -159,7 +195,11 @@
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "ridge",
@@ -227,7 +267,17 @@
         "venue": "Technometrics, 12(1), 55–67",
         "url": "https://doi.org/10.1080/00401706.1970.10488634",
         "pdfUrl": "https://homepages.math.uic.edu/~lreyzin/papers/ridge.pdf",
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "technometrics",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "STATISTICS & PROBABILITY",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6281&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       },
       {
         "id": 2,
@@ -242,7 +292,11 @@
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "lasso",
@@ -310,12 +364,26 @@
         "venue": "Journal of the Royal Statistical Society: Series B, 58(1), 267–288",
         "url": "https://doi.org/10.1111/j.2517-6161.1996.tb02080.x",
         "pdfUrl": "https://www2.stat.duke.edu/courses/Spring06/sta395/tibshirani.pdf",
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "jrss-b",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "STATISTICS & PROBABILITY",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6281&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "elastic-net",
@@ -383,12 +451,26 @@
         "venue": "Journal of the Royal Statistical Society: Series B, 67(2), 301–320",
         "url": "https://doi.org/10.1111/j.1467-9868.2005.00503.x",
         "pdfUrl": null,
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "jrss-b",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "STATISTICS & PROBABILITY",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6281&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "svm",
@@ -403,8 +485,8 @@
     ],
     "level": "进阶",
     "summary": "寻找间隔较大的分类边界，核函数可以让边界变成非线性。",
-    "overview": "支持向量机在两类样本之间寻找具有较大间隔的分隔面，并通过软间隔允许一定违例。Cortes 与 Vapnik 的支持向量网络将这一思想用于不可完全分离的数据，借助核函数表达高维特征空间中的线性分类器。最终决策主要由一部分关键训练样本，即支持向量决定；核函数选择会影响得到的边界。[1]",
-    "mechanism": "先选择线性或非线性核，再在较大间隔与分类违例之间优化权衡。训练得到支持向量及其系数；预测时计算新样本与这些向量的核相似度并加权求和。惩罚参数和核尺度共同影响边界复杂度与泛化表现。[1]",
+    "overview": "支持向量机在两类样本之间寻找具有较大间隔的分隔面，并通过软间隔允许一定违例。Cortes 与 Vapnik 的支持向量网络将这一思想用于不可完全分离的数据，借助核函数表达高维特征空间中的线性分类器。最终决策主要由一部分关键训练样本，即支持向量决定；核函数选择会影响得到的边界。[1] Q1 综述提供 SVM 的间隔与核方法说明。[2]",
+    "mechanism": "先选择线性或非线性核，再在较大间隔与分类违例之间优化权衡。训练得到支持向量及其系数；预测时计算新样本与这些向量的核相似度并加权求和。惩罚参数和核尺度共同影响边界复杂度与泛化表现。[1] 软间隔目标权衡间隔与误分类惩罚，核函数支持非线性分类。[2]",
     "architecture": [
       {
         "name": "特征与核",
@@ -457,11 +539,65 @@
         "url": "https://doi.org/10.1007/BF00994018",
         "pdfUrl": null,
         "publicationType": "已发表"
+      },
+      {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "journal-of-big-data",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。"
       }
     ],
     "category": "ml",
-    "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figure": {
+      "src": "assets/figures/q1-ml-svm.png",
+      "caption": "SVM 支持向量、决策边界与间隔示意（Q1 期刊综述 Fig. 11）。",
+      "figureNumber": "Fig. 11",
+      "sourceFigure": "Fig. 11",
+      "paperTitle": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+      "sourceUrl": "https://link.springer.com/article/10.1186/s40537-025-01108-7/figures/11",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+      "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1186%2Fs40537-025-01108-7/MediaObjects/40537_2025_1108_Fig11_HTML.png",
+      "page": null,
+      "crop": null,
+      "sha256": "199669b29795008e3ea8670d9659059326006d65be71b2f6233d0592099e3ca0",
+      "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+        "verified": true
+      },
+      "scope": "review",
+      "note": "综述中的二维线性分隔示意；核化 SVM 的映射与优化步骤须结合正文理解，图不是模型首次发表论文。",
+      "sourceVersion": "出版社正式期刊网页的完整原图",
+      "verification": "已对照出版社图号、题注及下载原图进行肉眼检查；PDF 页码未核验。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "knn",
@@ -476,8 +612,8 @@
     ],
     "level": "入门",
     "summary": "找到最相似的已知样本，再用邻居的标签或数值完成预测。",
-    "overview": "近邻方法将已知样本保留下来，预测新样本时根据距离或相似性找到邻域。分类可由邻居投票决定，回归可采用邻居目标值的平均或加权平均。Cover 与 Hart 的经典论文分析了最近邻分类规则的性质；k 近邻是这一局部学习思想中广泛使用的形式，其效果取决于距离能否反映任务中的相似性。[1][2]",
-    "mechanism": "选取与任务匹配的特征尺度及距离度量，检索距离新输入最近的 k 个训练样本，再聚合结果。k 小时更贴近局部细节，k 大时预测通常更平滑。训练主要是存储数据或建立索引，计算负担往往集中在查询阶段。[2]",
+    "overview": "近邻方法将已知样本保留下来，预测新样本时根据距离或相似性找到邻域。分类可由邻居投票决定，回归可采用邻居目标值的平均或加权平均。Cover 与 Hart 的经典论文分析了最近邻分类规则的性质；k 近邻是这一局部学习思想中广泛使用的形式，其效果取决于距离能否反映任务中的相似性。[1][2] Q1 综述提供 KNN 的分类与回归说明。[3]",
+    "mechanism": "选取与任务匹配的特征尺度及距离度量，检索距离新输入最近的 k 个训练样本，再聚合结果。k 小时更贴近局部细节，k 大时预测通常更平滑。训练主要是存储数据或建立索引，计算负担往往集中在查询阶段。[2] 先按距离寻找邻居，再通过类别投票或数值平均预测。[3]",
     "architecture": [
       {
         "name": "样本存储",
@@ -540,11 +676,65 @@
         "url": "https://doi.org/10.1007/978-0-387-84858-7",
         "pdfUrl": "https://hastie.su.domains/ElemStatLearn/printings/ESLII_print12_toc.pdf",
         "publicationType": "专著"
+      },
+      {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 3,
+        "journalKey": "journal-of-big-data",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。"
       }
     ],
     "category": "ml",
-    "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figure": {
+      "src": "assets/figures/q1-ml-knn.png",
+      "caption": "KNN 邻域与待分类样本示意（Q1 期刊综述 Fig. 7）。",
+      "figureNumber": "Fig. 7",
+      "sourceFigure": "Fig. 7",
+      "paperTitle": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+      "sourceUrl": "https://link.springer.com/article/10.1186/s40537-025-01108-7/figures/7",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+      "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1186%2Fs40537-025-01108-7/MediaObjects/40537_2025_1108_Fig7_HTML.png",
+      "page": null,
+      "crop": null,
+      "sha256": "442f965c5406a500c33d3776376ab4a7407527724c0a38eac15427a5a574aa20",
+      "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+        "verified": true
+      },
+      "scope": "review",
+      "note": "综述中的邻域分类示意，以不同 K 值说明邻居选择；此图是机制示意，不是独立训练流程或模型首次发表论文。",
+      "sourceVersion": "出版社正式期刊网页的完整原图",
+      "verification": "已对照出版社图号、题注及下载原图进行肉眼检查；PDF 页码未核验。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "decision-tree",
@@ -559,8 +749,8 @@
     ],
     "level": "入门",
     "summary": "逐层判断特征是否超过阈值，把样本分到不同叶节点。",
-    "overview": "CART 用一系列二叉划分将输入空间分成局部区域。内部节点对某个特征进行判断，叶节点给出类别或连续数值预测。Breiman 等人的专著系统讨论了树的生长、剪枝及统计性质。单棵树既可以形成可读的规则，也可作为随机森林和梯度提升树的基础学习器；控制树的规模是防止过拟合的重要环节。[1]",
-    "mechanism": "从全部训练样本出发，选择能够降低分类不纯度或回归误差的分裂，再对子节点重复操作。达到深度、样本数等停止条件后形成叶节点，随后可剪去收益不足的分支。新样本沿着这些判断逐层到达叶节点并获得预测。[1]",
+    "overview": "CART 用一系列二叉划分将输入空间分成局部区域。内部节点对某个特征进行判断，叶节点给出类别或连续数值预测。Breiman 等人的专著系统讨论了树的生长、剪枝及统计性质。单棵树既可以形成可读的规则，也可作为随机森林和梯度提升树的基础学习器；控制树的规模是防止过拟合的重要环节。[1] Q1 综述提供决策树的算法说明。[2]",
+    "mechanism": "从全部训练样本出发，选择能够降低分类不纯度或回归误差的分裂，再对子节点重复操作。达到深度、样本数等停止条件后形成叶节点，随后可剪去收益不足的分支。新样本沿着这些判断逐层到达叶节点并获得预测。[1] 综述以熵、信息增益和 Gini 衡量划分，并沿条件节点到叶子进行预测。[2]",
     "architecture": [
       {
         "name": "根节点",
@@ -613,11 +803,65 @@
         "url": "https://www.routledge.com/Classification-and-Regression-Trees/Breiman-Friedman-OlshenStone/p/book/9780412048418",
         "pdfUrl": null,
         "publicationType": "专著"
+      },
+      {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "journal-of-big-data",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。"
       }
     ],
     "category": "ml",
-    "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figure": {
+      "src": "assets/figures/q1-ml-decision-tree.png",
+      "caption": "决策树节点与子树结构（Q1 期刊综述 Fig. 5）。",
+      "figureNumber": "Fig. 5",
+      "sourceFigure": "Fig. 5",
+      "paperTitle": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+      "sourceUrl": "https://link.springer.com/article/10.1186/s40537-025-01108-7/figures/5",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+      "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1186%2Fs40537-025-01108-7/MediaObjects/40537_2025_1108_Fig5_HTML.png",
+      "page": null,
+      "crop": null,
+      "sha256": "588eac073686c867aaba839d6f6585183cba8ca9bf24636f205c4afc1f61aa50",
+      "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+        "verified": true
+      },
+      "scope": "review",
+      "note": "期刊综述中的示例决策树，展示根节点、决策节点、叶节点与子树；不是算法首次发表论文。",
+      "sourceVersion": "出版社正式期刊网页的完整原图",
+      "verification": "已对照出版社图号、题注及下载原图进行肉眼检查；PDF 页码未核验。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "random-forest",
@@ -632,8 +876,8 @@
     ],
     "level": "入门",
     "summary": "让多棵带随机性的树共同预测，降低单棵树的波动。",
-    "overview": "随机森林把多棵决策树的结果汇总，每棵树在训练样本抽取和候选特征选择等环节引入随机性。Breiman 的论文从树之间的相关性与单树预测能力出发解释了集成的泛化行为，并讨论了袋外估计与变量重要性。它通过组合多个不同预测器提高稳定性，而不是要求某一棵树独自给出完美答案。[1]",
-    "mechanism": "常见构造对训练集进行自助采样，每次分裂只考察随机抽取的一部分特征。树长成后，分类任务汇总投票或概率，回归任务平均各树输出。没有被某棵树抽到的样本可用于袋外评估，但评估设计仍需符合真实部署的分组或时间关系。[1]",
+    "overview": "随机森林把多棵决策树的结果汇总，每棵树在训练样本抽取和候选特征选择等环节引入随机性。Breiman 的论文从树之间的相关性与单树预测能力出发解释了集成的泛化行为，并讨论了袋外估计与变量重要性。它通过组合多个不同预测器提高稳定性，而不是要求某一棵树独自给出完美答案。[1] Q1 综述给出随机森林的训练与集成流程。[2]",
+    "mechanism": "常见构造对训练集进行自助采样，每次分裂只考察随机抽取的一部分特征。树长成后，分类任务汇总投票或概率，回归任务平均各树输出。没有被某棵树抽到的样本可用于袋外评估，但评估设计仍需符合真实部署的分组或时间关系。[1] 使用自助采样和随机候选特征训练多棵树，再投票或平均。[2]",
     "architecture": [
       {
         "name": "样本随机化",
@@ -686,11 +930,87 @@
         "url": "https://doi.org/10.1023/A:1010933404324",
         "pdfUrl": null,
         "publicationType": "已发表"
+      },
+      {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "journal-of-big-data"
+      },
+      {
+        "title": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+        "authors": "Alireza Amjadi, Shahin Kord",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 37719",
+        "doi": "10.1038/s41598-025-21507-3",
+        "url": "https://doi.org/10.1038/s41598-025-21507-3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+        "id": 3,
+        "journalKey": "scientific-reports"
       }
     ],
     "category": "ml",
-    "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figure": {
+      "src": "assets/figures/q1-ml-random-forest.png",
+      "caption": "随机森林回归的采样、树预测与聚合（Q1 应用论文 Fig. 4）。",
+      "figureNumber": "Fig. 4",
+      "sourceFigure": "Fig. 4",
+      "paperTitle": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+      "sourceUrl": "https://www.nature.com/articles/s41598-025-21507-3/figures/4",
+      "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+      "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-025-21507-3/MediaObjects/41598_2025_21507_Fig4_HTML.png",
+      "page": null,
+      "crop": null,
+      "sha256": "ac70aacff70b3c9f739236aa1f8056a0fbb93b30d231fad420494e4cc2a9ac8a",
+      "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+        "verified": true
+      },
+      "scope": "application",
+      "note": "来自地下氢储存预测论文的方法图，展示多棵回归树及聚合；不是随机森林原始论文，不将该应用的数据处理步骤视为所有随机森林的必要部分。",
+      "sourceVersion": "出版社正式期刊网页的完整原图",
+      "verification": "已对照出版社图号、题注及下载原图进行肉眼检查；PDF 页码未核验。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "extra-trees",
@@ -705,8 +1025,8 @@
     ],
     "level": "进阶",
     "summary": "连分裂阈值也随机抽取，用更强随机性构造高效的树集成。",
-    "overview": "Extra Trees 在构造树节点时同时随机化候选特征和分裂阈值。Geurts 等人的论文研究了这种强随机化如何影响偏差、方差和计算效率。与只在样本或候选特征上随机化的森林相比，它进一步减少对每个候选阈值的精细搜索，再利用多棵树的聚合补偿单树的不稳定性。[1]",
-    "mechanism": "在节点处随机选择若干候选特征，并为各特征抽取分裂值，然后依据划分质量选择其中一个。重复形成多棵树，最终平均预测。原始方法通常使用完整训练集生长各树；是否自助采样属于具体实现的配置，应与随机森林的常见设置区分。[1]",
+    "overview": "Extra Trees 在构造树节点时同时随机化候选特征和分裂阈值。Geurts 等人的论文研究了这种强随机化如何影响偏差、方差和计算效率。与只在样本或候选特征上随机化的森林相比，它进一步减少对每个候选阈值的精细搜索，再利用多棵树的聚合补偿单树的不稳定性。[1] 该 Q1 应用论文解释 Extra Trees 的随机树集成。[2]",
+    "mechanism": "在节点处随机选择若干候选特征，并为各特征抽取分裂值，然后依据划分质量选择其中一个。重复形成多棵树，最终平均预测。原始方法通常使用完整训练集生长各树；是否自助采样属于具体实现的配置，应与随机森林的常见设置区分。[1] 分裂时增加随机性，多棵树的回归输出取平均。[2]",
     "architecture": [
       {
         "name": "随机候选特征",
@@ -759,11 +1079,37 @@
         "url": "https://doi.org/10.1007/s10994-006-6226-1",
         "pdfUrl": null,
         "publicationType": "已发表"
+      },
+      {
+        "title": "Evaluating machine learning algorithms for energy consumption prediction in electric vehicles: A comparative study",
+        "authors": "Izhar Hussain, Kok Boon Ching, Chessda Uttraphan, Kim Gaik Tay, Adil Noor",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 16124",
+        "doi": "10.1038/s41598-025-94946-7",
+        "url": "https://doi.org/10.1038/s41598-025-94946-7",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-94946-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明",
+        "id": 2,
+        "journalKey": "scientific-reports"
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "adaboost",
@@ -778,8 +1124,8 @@
     ],
     "level": "进阶",
     "summary": "反复关注前一轮分错的样本，把多个弱分类器组合起来。",
-    "overview": "AdaBoost 按顺序训练弱学习器，并根据当前错误调整样本权重，使后续学习器更加关注难以正确分类的样本。Freund 与 Schapire 的经典论文给出了这一提升方法及其理论分析。最终模型对各弱学习器进行加权组合；常见的浅树基学习器只是一个选择，提升本身是一套训练与组合策略。[1]",
-    "mechanism": "开始时给样本相同权重。每轮训练一个弱分类器，依据其加权错误确定组合系数，再提高被分错样本的相对权重。重复多轮后，以各学习器的加权投票形成最终分类器。基本算法要求弱学习器在当前加权任务上优于随机猜测。[1]",
+    "overview": "AdaBoost 按顺序训练弱学习器，并根据当前错误调整样本权重，使后续学习器更加关注难以正确分类的样本。Freund 与 Schapire 的经典论文给出了这一提升方法及其理论分析。最终模型对各弱学习器进行加权组合；常见的浅树基学习器只是一个选择，提升本身是一套训练与组合策略。[1] JMLR 期刊论文分析 AdaBoost 的集成机制。[2]",
+    "mechanism": "开始时给样本相同权重。每轮训练一个弱分类器，依据其加权错误确定组合系数，再提高被分错样本的相对权重。重复多轮后，以各学习器的加权投票形成最终分类器。基本算法要求弱学习器在当前加权任务上优于随机猜测。[1] 算法反复重加权样本、拟合分类器，再组合带权预测。[2]",
     "architecture": [
       {
         "name": "样本权重",
@@ -832,11 +1178,37 @@
         "url": "https://doi.org/10.1006/jcss.1997.1504",
         "pdfUrl": null,
         "publicationType": "已发表"
+      },
+      {
+        "title": "Explaining the Success of AdaBoost and Random Forests as Interpolating Classifiers",
+        "authors": "Abraham J. Wyner, Matthew Olson, Justin Bleich, David Mease",
+        "year": 2017,
+        "venue": "Journal of Machine Learning Research 18(48):1–33",
+        "doi": "",
+        "url": "https://jmlr.org/papers/v18/15-240.html",
+        "pdfUrl": "https://jmlr.org/papers/volume18/15-240/15-240.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 期刊理论分析补充",
+        "id": 2,
+        "journalKey": "jmlr"
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "gbdt",
@@ -904,12 +1276,26 @@
         "venue": "The Annals of Statistics, 29(5), 1189–1232",
         "url": "https://doi.org/10.1214/aos/1013203451",
         "pdfUrl": null,
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "annals-statistics",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "STATISTICS & PROBABILITY",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6281&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "xgboost",
@@ -924,8 +1310,8 @@
     ],
     "level": "进阶",
     "summary": "把正则化、二阶信息与高效树学习结合成通用的提升系统。",
-    "overview": "XGBoost 是一个可扩展的树提升系统。Chen 与 Guestrin 的论文描述了带复杂度惩罚的目标、用于近似分裂的加权分位数草图，以及面向稀疏输入的处理和系统优化。模型仍通过累加多棵树产生预测；论文中的树集成示意图直接展示了各棵树叶节点分数如何相加。[1]",
-    "mechanism": "每轮利用损失的一阶与二阶导数统计评估候选分裂，同时对叶节点数量和权重施加惩罚。稀疏特征可以学习默认分支，使缺失输入沿确定方向经过树。新增树经学习率缩放后加入现有预测，并可结合行、列抽样约束复杂度。[1]",
+    "overview": "XGBoost 是一个可扩展的树提升系统。Chen 与 Guestrin 的论文描述了带复杂度惩罚的目标、用于近似分裂的加权分位数草图，以及面向稀疏输入的处理和系统优化。模型仍通过累加多棵树产生预测；论文中的树集成示意图直接展示了各棵树叶节点分数如何相加。[1] 该 Q1 应用论文解释 XGBoost 的提升与正则化机制。[2]",
+    "mechanism": "每轮利用损失的一阶与二阶导数统计评估候选分裂，同时对叶节点数量和权重施加惩罚。稀疏特征可以学习默认分支，使缺失输入沿确定方向经过树。新增树经学习率缩放后加入现有预测，并可结合行、列抽样约束复杂度。[1] 迭代加入树以修正现有预测，并结合正则化和树剪枝。[2]",
     "architecture": [
       {
         "name": "梯度统计",
@@ -978,10 +1364,38 @@
         "url": "https://doi.org/10.1145/2939672.2939785",
         "pdfUrl": "https://www.kdd.org/kdd2016/papers/files/rfp0697-chenAemb.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Evaluating machine learning algorithms for energy consumption prediction in electric vehicles: A comparative study",
+        "authors": "Izhar Hussain, Kok Boon Ching, Chessda Uttraphan, Kim Gaik Tay, Adil Noor",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 16124",
+        "doi": "10.1038/s41598-025-94946-7",
+        "url": "https://doi.org/10.1038/s41598-025-94946-7",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-94946-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明",
+        "id": 2,
+        "journalKey": "scientific-reports"
       }
     ],
     "category": "ml",
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/ml-xgboost.png",
       "caption": "各棵树对样本给出的叶节点分数相加，构成最终预测。原论文 Fig. 1；从 PDF 第 2 页提取。",
       "figureNumber": "Figure 1",
@@ -991,8 +1405,7 @@
       "page": 2,
       "license": "© 2016 ACM；仅作学术解读，转载须核对权利条件",
       "verified": true
-    },
-    "figureNote": "仅截取论文原图，未修改图内内容。"
+    }
   },
   {
     "id": "lightgbm",
@@ -1007,8 +1420,8 @@
     ],
     "level": "进阶",
     "summary": "通过减少需处理的样本和特征，加快梯度提升树的学习。",
-    "overview": "LightGBM 的原论文提出基于梯度的单边采样 GOSS 与互斥特征捆绑 EFB，分别减少估计分裂增益所需的样本和特征数量。GOSS 保留大梯度样本并抽样小梯度样本，EFB 则合并较少同时取非零值的特征。它是梯度提升树的高效实现，不应把论文中的加速倍数推广到所有数据集。[1]",
-    "mechanism": "在原论文方案中，按梯度大小挑选样本并对抽样部分重新加权，同时对互斥稀疏特征进行捆绑，再进行基于直方图的分裂统计与树更新。最终预测是各轮树输出的叠加。GOSS 是否启用取决于所用实现和配置，不能仅凭库名默认它总在运行。[1]",
+    "overview": "LightGBM 的原论文提出基于梯度的单边采样 GOSS 与互斥特征捆绑 EFB，分别减少估计分裂增益所需的样本和特征数量。GOSS 保留大梯度样本并抽样小梯度样本，EFB 则合并较少同时取非零值的特征。它是梯度提升树的高效实现，不应把论文中的加速倍数推广到所有数据集。[1] 该 Q1 应用论文说明 LightGBM 的直方图训练。[2]",
+    "mechanism": "在原论文方案中，按梯度大小挑选样本并对抽样部分重新加权，同时对互斥稀疏特征进行捆绑，再进行基于直方图的分裂统计与树更新。最终预测是各轮树输出的叠加。GOSS 是否启用取决于所用实现和配置，不能仅凭库名默认它总在运行。[1] 连续特征先分箱，模型逐轮加入弱学习器。[2]",
     "architecture": [
       {
         "name": "梯度采样",
@@ -1061,11 +1474,37 @@
         "url": "https://papers.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html",
         "pdfUrl": "https://proceedings.neurips.cc/paper_files/paper/2017/file/6449f44a102fde848669bdd9eb6b76fa-Paper.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Evaluating machine learning algorithms for energy consumption prediction in electric vehicles: A comparative study",
+        "authors": "Izhar Hussain, Kok Boon Ching, Chessda Uttraphan, Kim Gaik Tay, Adil Noor",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 16124",
+        "doi": "10.1038/s41598-025-94946-7",
+        "url": "https://doi.org/10.1038/s41598-025-94946-7",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-94946-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明",
+        "id": 2,
+        "journalKey": "scientific-reports"
       }
     ],
     "figureNote": "已核对原始 NeurIPS 论文：其编号图主要是性能曲线，未将其冒充结构流程图；算法结构以文字说明并链接原文。",
     "category": "ml",
-    "figure": null
+    "figure": null,
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "catboost",
@@ -1080,8 +1519,8 @@
     ],
     "level": "进阶",
     "summary": "针对类别变量与目标泄漏问题，改进提升树的训练和编码。",
-    "overview": "CatBoost 的论文集中讨论有序提升与类别特征处理。若直接用某个样本自己的标签构造编码，训练和预测阶段的统计关系可能不一致；作者通过排列顺序约束可用信息来缓解这类预测偏移。它仍是树提升方法，关键贡献在于如何组织训练与类别统计，而非改成神经网络。[1]",
-    "mechanism": "为样本建立随机排列，计算某个样本的目标统计时只使用排列中位于它之前的数据。有序提升也采用相关思想构造更合适的训练残差信息，再顺序添加树。实际应用仍需要正确划分数据；算法内部设计并不能修复外部预处理造成的泄漏。[1]",
+    "overview": "CatBoost 的论文集中讨论有序提升与类别特征处理。若直接用某个样本自己的标签构造编码，训练和预测阶段的统计关系可能不一致；作者通过排列顺序约束可用信息来缓解这类预测偏移。它仍是树提升方法，关键贡献在于如何组织训练与类别统计，而非改成神经网络。[1] 该 Q1 应用论文说明 CatBoost 的类别特征与有序提升。[2]",
+    "mechanism": "为样本建立随机排列，计算某个样本的目标统计时只使用排列中位于它之前的数据。有序提升也采用相关思想构造更合适的训练残差信息，再顺序添加树。实际应用仍需要正确划分数据；算法内部设计并不能修复外部预处理造成的泄漏。[1] 利用数据排列构造有序学习过程，再逐轮加入树改进预测。[2]",
     "architecture": [
       {
         "name": "样本排列",
@@ -1134,11 +1573,37 @@
         "url": "https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html",
         "pdfUrl": "https://proceedings.neurips.cc/paper/2018/file/14491b756b3a51daac41c24863285549-Paper.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Evaluating machine learning algorithms for energy consumption prediction in electric vehicles: A comparative study",
+        "authors": "Izhar Hussain, Kok Boon Ching, Chessda Uttraphan, Kim Gaik Tay, Adil Noor",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 16124",
+        "doi": "10.1038/s41598-025-94946-7",
+        "url": "https://doi.org/10.1038/s41598-025-94946-7",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-94946-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明",
+        "id": 2,
+        "journalKey": "scientific-reports"
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "naive-bayes",
@@ -1153,8 +1618,8 @@
     ],
     "level": "入门",
     "summary": "在给定类别后把各特征近似独立处理，再比较类别概率。",
-    "overview": "朴素贝叶斯利用贝叶斯公式进行分类，并用“给定类别时各特征条件独立”的假设简化联合概率。Domingos 与 Pazzani 的论文分析了这种简单分类器在零一损失下的行为，解释了概率估计不完全准确时仍可能得到良好类别判断的原因。此处年份对应所引代表性分析论文，并非方法诞生年份。[1]",
-    "mechanism": "训练时估计类别先验，以及各特征在不同类别下的条件分布。预测时将先验与各特征似然相乘，或在对数域相加，再选择得分最大的类别。连续、计数和二值特征对应不同分布设定；平滑处理可避免未见取值导致零概率。[1]",
+    "overview": "朴素贝叶斯利用贝叶斯公式进行分类，并用“给定类别时各特征条件独立”的假设简化联合概率。Domingos 与 Pazzani 的论文分析了这种简单分类器在零一损失下的行为，解释了概率估计不完全准确时仍可能得到良好类别判断的原因。此处年份对应所引代表性分析论文，并非方法诞生年份。[1] Q1 综述说明朴素贝叶斯的概率建模方式。[2]",
+    "mechanism": "训练时估计类别先验，以及各特征在不同类别下的条件分布。预测时将先验与各特征似然相乘，或在对数域相加，再选择得分最大的类别。连续、计数和二值特征对应不同分布设定；平滑处理可避免未见取值导致零概率。[1] 给定类别后假设特征条件独立，再用贝叶斯规则比较类别。[2]",
     "architecture": [
       {
         "name": "类别先验",
@@ -1207,11 +1672,65 @@
         "url": "https://doi.org/10.1023/A:1007413511361",
         "pdfUrl": "https://ics.uci.edu/~pazzani/Publications/mlj97-pedro.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+        "authors": "Kamal Taha",
+        "year": 2025,
+        "venue": "Journal of Big Data 12, 61",
+        "doi": "10.1186/s40537-025-01108-7",
+        "url": "https://doi.org/10.1186/s40537-025-01108-7",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "journal-of-big-data",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。"
       }
     ],
     "category": "ml",
-    "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figure": {
+      "src": "assets/figures/q1-ml-naive-bayes.png",
+      "caption": "贝叶斯分类概率计算示意（Q1 期刊综述 Fig. 9）。",
+      "figureNumber": "Fig. 9",
+      "sourceFigure": "Fig. 9",
+      "paperTitle": "Machine learning in biomedical and health big data: a comprehensive survey with empirical and experimental insights",
+      "sourceUrl": "https://link.springer.com/article/10.1186/s40537-025-01108-7/figures/9",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-025-01108-7.pdf",
+      "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1186%2Fs40537-025-01108-7/MediaObjects/40537_2025_1108_Fig9_HTML.png",
+      "page": null,
+      "crop": null,
+      "sha256": "1f533e9c9d988db675079986a3068301eb771e6a79aa93aac867e7f198a6fae2",
+      "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+        "verified": true
+      },
+      "scope": "review",
+      "note": "综述朴素贝叶斯小节中的概念图，显示贝叶斯公式与分类输入输出；图中未展开条件独立分解，不能代替完整的朴素贝叶斯数学定义。",
+      "sourceVersion": "出版社正式期刊网页的完整原图",
+      "verification": "已对照出版社图号、题注及下载原图进行肉眼检查；PDF 页码未核验。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "kmeans",
@@ -1226,8 +1745,8 @@
     ],
     "level": "入门",
     "summary": "用 k 个中心概括数据，让每个样本靠近自己所属的中心。",
-    "overview": "K-means 用固定数量的中心代表数据分组，使同一组中的样本尽量接近对应中心。MacQueen 的经典论文讨论了这种分类与多变量分析方法。它不依赖人工标签，得到的是基于所选特征和距离的分组；这些分组不必然等同于现实中的真实类别，也不能直接视作发现了因果机制。[1]",
-    "mechanism": "先选择簇数和初始中心，然后把样本分配给距离较近的中心，并根据当前分组更新中心位置。重复分配与更新直至结果稳定。常用平方欧氏距离对应簇内平方和目标；初始化和输入尺度会影响最终找到的局部解。[1]",
+    "overview": "K-means 用固定数量的中心代表数据分组，使同一组中的样本尽量接近对应中心。MacQueen 的经典论文讨论了这种分类与多变量分析方法。它不依赖人工标签，得到的是基于所选特征和距离的分组；这些分组不必然等同于现实中的真实类别，也不能直接视作发现了因果机制。[1] ACM 期刊综述给出 K-means 的平方误差准则与迭代步骤。[2]",
+    "mechanism": "先选择簇数和初始中心，然后把样本分配给距离较近的中心，并根据当前分组更新中心位置。重复分配与更新直至结果稳定。常用平方欧氏距离对应簇内平方和目标；初始化和输入尺度会影响最终找到的局部解。[1] 在最近中心分配与按当前成员重算中心之间交替，直到满足收敛条件。[2]",
     "architecture": [
       {
         "name": "初始化中心",
@@ -1280,11 +1799,40 @@
         "url": "https://projecteuclid.org/download/pdf_1/euclid.bsmsp/1200512992",
         "pdfUrl": "https://projecteuclid.org/download/pdf_1/euclid.bsmsp/1200512992",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Data Clustering: A Review",
+        "authors": "Anil K. Jain, M. Narasimha Murty, Patrick J. Flynn",
+        "year": 1999,
+        "venue": "ACM Computing Surveys",
+        "volume": "31",
+        "issue": "3",
+        "pages": "264–323",
+        "doi": "10.1145/331499.331504",
+        "url": "https://doi.org/10.1145/331499.331504",
+        "pdfUrl": "https://www.ee.columbia.edu/~sfchang/course/svia/papers/jain99data-clustering-review.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "acm-computing-surveys"
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "clustering-reduction"
+    ],
+    "paradigms": []
   },
   {
     "id": "dbscan",
@@ -1299,8 +1847,8 @@
     ],
     "level": "进阶",
     "summary": "把密集且相互连通的区域看作一簇，并把孤立样本标成噪声。",
-    "overview": "DBSCAN 依据局部密度定义簇，使用邻域半径和最低邻域点数区分核心点、边界点与噪声。Ester 等人的论文提出从核心点沿密度可达关系扩展簇，可处理非凸形状并显式保留噪声标签。它不需要事先指定簇数，但需要选择合适的距离度量和密度参数。[1]",
-    "mechanism": "检查每个样本的邻域。若邻域内样本足够多，则将它作为核心点，并把密度可达的邻居不断加入同一簇；非核心但接近某个簇的点可成为边界点。未被任何簇吸收的样本保留为噪声，而不是强制分配到某个中心。[1]",
+    "overview": "DBSCAN 依据局部密度定义簇，使用邻域半径和最低邻域点数区分核心点、边界点与噪声。Ester 等人的论文提出从核心点沿密度可达关系扩展簇，可处理非凸形状并显式保留噪声标签。它不需要事先指定簇数，但需要选择合适的距离度量和密度参数。[1] 该 Q1 衍生论文在背景节解释原始 DBSCAN。[2]",
+    "mechanism": "检查每个样本的邻域。若邻域内样本足够多，则将它作为核心点，并把密度可达的邻居不断加入同一簇；非核心但接近某个簇的点可成为边界点。未被任何簇吸收的样本保留为噪声，而不是强制分配到某个中心。[1] 以邻域半径和最小点数定义核心点，区分边界点与噪声。[2]",
     "architecture": [
       {
         "name": "邻域查询",
@@ -1353,11 +1901,38 @@
         "url": "https://cdn.aaai.org/KDD/1996/KDD96-037.pdf",
         "pdfUrl": "https://cdn.aaai.org/KDD/1996/KDD96-037.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "KM-DBSCAN: an enhanced density and centroid based border detection framework for data reduction towards green AI",
+        "authors": "Mohamed Yasser AboElsaad, Mohamed Farouk, Hatem A. Khater",
+        "year": 2026,
+        "venue": "Scientific Reports 16, 10349",
+        "doi": "10.1038/s41598-026-40062-z",
+        "url": "https://doi.org/10.1038/s41598-026-40062-z",
+        "pdfUrl": "https://www.nature.com/articles/s41598-026-40062-z.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 衍生论文背景中的原方法说明",
+        "id": 2,
+        "journalKey": "scientific-reports"
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "anomaly-detection",
+      "clustering-reduction"
+    ],
+    "paradigms": []
   },
   {
     "id": "gmm",
@@ -1425,12 +2000,26 @@
         "venue": "Journal of the Royal Statistical Society: Series B, 39(1), 1–22",
         "url": "https://doi.org/10.1111/j.2517-6161.1977.tb01600.x",
         "pdfUrl": null,
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "jrss-b",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "STATISTICS & PROBABILITY",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6281&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "clustering-reduction"
+    ],
+    "paradigms": []
   },
   {
     "id": "pca",
@@ -1445,8 +2034,8 @@
     ],
     "level": "入门",
     "summary": "寻找数据变化最明显的方向，用更少坐标保留主要变化。",
-    "overview": "PCA 寻找一组相互正交的方向，并按数据在这些方向上的方差排列。Pearson 的早期工作从寻找最贴近点集的直线或平面出发；现代矩阵表述通常通过协方差特征分解或奇异值分解实现。它保留的是输入变化结构，而不是直接寻找对预测目标最有用的方向。[1][2]",
-    "mechanism": "先在训练数据上中心化，必要时标准化，再求出主方向并选取若干方向。将数据投影到这些方向上得到低维坐标，结合均值可近似重构原始数据。新样本必须使用训练集拟合出的同一变换，不能重新混入测试数据估计主成分。[2]",
+    "overview": "PCA 寻找一组相互正交的方向，并按数据在这些方向上的方差排列。Pearson 的早期工作从寻找最贴近点集的直线或平面出发；现代矩阵表述通常通过协方差特征分解或奇异值分解实现。它保留的是输入变化结构，而不是直接寻找对预测目标最有用的方向。[1][2] 该 Q1 论文的相关工作解释 PCA 的线性降维。[3]",
+    "mechanism": "先在训练数据上中心化，必要时标准化，再求出主方向并选取若干方向。将数据投影到这些方向上得到低维坐标，结合均值可近似重构原始数据。新样本必须使用训练集拟合出的同一变换，不能重新混入测试数据估计主成分。[2] 通过特征向量构造正交方向，以较大方差方向表示主要变化。[3]",
     "architecture": [
       {
         "name": "中心化",
@@ -1509,11 +2098,37 @@
         "url": "https://doi.org/10.1007/978-0-387-84858-7",
         "pdfUrl": "https://hastie.su.domains/ElemStatLearn/printings/ESLII_print12_toc.pdf",
         "publicationType": "专著"
+      },
+      {
+        "title": "A new hybrid model for improving outlier detection using combined autoencoder and variational autoencoder",
+        "authors": "Ahmed M. Daoud, Osama M. Elkomy, Walid I. Khedr, Khalid M. Hosny",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 43387",
+        "doi": "10.1038/s41598-025-28976-6",
+        "url": "https://doi.org/10.1038/s41598-025-28976-6",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-28976-6.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用论文相关工作中的机制说明",
+        "id": 3,
+        "journalKey": "scientific-reports"
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "clustering-reduction"
+    ],
+    "paradigms": []
   },
   {
     "id": "gaussian-process",
@@ -1528,8 +2143,8 @@
     ],
     "level": "进阶",
     "summary": "用核函数描述可能的函数，并同时预测数值与不确定程度。",
-    "overview": "高斯过程把学习对象看作函数上的概率分布，任意有限输入点对应的函数值服从联合高斯分布。核函数描述输入之间的相关关系；观察训练样本后得到后验预测分布。Rasmussen 与 Williams 的专著系统介绍了这一框架，本条年份对应该代表性专著，并不是高斯过程最早提出年份。[1]",
-    "mechanism": "先选均值函数、核函数与观测噪声模型，再构造训练样本的核矩阵。根据高斯分布的条件公式计算新输入的预测均值和方差，并可利用边际似然选择超参数。方差反映所选模型假设下的不确定性，不能保证覆盖未建模的分布变化。[1]",
+    "overview": "高斯过程把学习对象看作函数上的概率分布，任意有限输入点对应的函数值服从联合高斯分布。核函数描述输入之间的相关关系；观察训练样本后得到后验预测分布。Rasmussen 与 Williams 的专著系统介绍了这一框架，本条年份对应该代表性专著，并不是高斯过程最早提出年份。[1] 该 Q1 工程论文说明高斯过程回归的函数分布观点。[2]",
+    "mechanism": "先选均值函数、核函数与观测噪声模型，再构造训练样本的核矩阵。根据高斯分布的条件公式计算新输入的预测均值和方差，并可利用边际似然选择超参数。方差反映所选模型假设下的不确定性，不能保证覆盖未建模的分布变化。[1] 用均值与协方差描述函数先验，再对新输入计算预测分布。[2]",
     "architecture": [
       {
         "name": "先验函数",
@@ -1582,11 +2197,66 @@
         "url": "https://gaussianprocess.org/gpml/",
         "pdfUrl": "https://gaussianprocess.org/gpml/chapters/RW.pdf",
         "publicationType": "专著"
+      },
+      {
+        "title": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+        "authors": "Alireza Amjadi, Shahin Kord",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 37719",
+        "doi": "10.1038/s41598-025-21507-3",
+        "url": "https://doi.org/10.1038/s41598-025-21507-3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明",
+        "id": 2,
+        "journalKey": "scientific-reports",
+        "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。"
       }
     ],
     "category": "ml",
-    "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figure": {
+      "src": "assets/figures/q1-ml-gaussian-process.png",
+      "caption": "高斯过程回归的应用训练与测试流程（Q1 应用论文 Fig. 3）。",
+      "figureNumber": "Fig. 3",
+      "sourceFigure": "Fig. 3",
+      "paperTitle": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+      "sourceUrl": "https://www.nature.com/articles/s41598-025-21507-3/figures/3",
+      "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+      "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41598-025-21507-3/MediaObjects/41598_2025_21507_Fig3_HTML.png",
+      "page": null,
+      "crop": null,
+      "sha256": "ee669fc2d4f780302abb051636f8bb022a323362a7d5ad21c027f4eb4dc463d3",
+      "license": "CC BY-NC-ND 4.0（https://creativecommons.org/licenses/by-nc-nd/4.0/）；出版社完整原图，未裁剪、重绘或改动内容；保留作者、期刊和 DOI，按许可用于非商业知识库。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）",
+        "verified": true
+      },
+      "scope": "application",
+      "note": "这是地下氢储存预测应用的流程图，含该应用的 copula 状态变量、训练测试划分和评估循环；不是高斯过程统一内部结构，也不表示所有 GP 都需要 copula 预处理。",
+      "sourceVersion": "出版社正式期刊网页的完整原图",
+      "verification": "已对照出版社图号、题注及下载原图进行肉眼检查；PDF 页码未核验。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "tabular-learning",
+      "scientific-ml"
+    ],
+    "paradigms": []
   },
   {
     "id": "krr",
@@ -1601,8 +2271,8 @@
     ],
     "level": "进阶",
     "summary": "把岭回归放到核定义的特征空间，学习平滑的非线性关系。",
-    "overview": "核岭回归将岭回归的正则化思想与核函数结合。Saunders 等人的论文讨论了岭回归在对偶变量下的学习算法：模型可用训练样本间的核值表示，而不必显式构造高维特征。最终预测是新输入与训练样本核相似度的加权和，适合以较简洁的形式表达非线性映射。[1]",
-    "mechanism": "选择核函数后构造训练核矩阵 K，并求解加入正则项的线性系统得到对偶系数。新样本分别与训练样本计算核值，再与系数相乘求和。正则强度约束拟合程度，核尺度控制相似性范围，两者应在训练数据内部联合选择。[1]",
+    "overview": "核岭回归将岭回归的正则化思想与核函数结合。Saunders 等人的论文讨论了岭回归在对偶变量下的学习算法：模型可用训练样本间的核值表示，而不必显式构造高维特征。最终预测是新输入与训练样本核相似度的加权和，适合以较简洁的形式表达非线性映射。[1] 该 Q1 工程论文给出核岭回归的目标和求解形式。[2]",
+    "mechanism": "选择核函数后构造训练核矩阵 K，并求解加入正则项的线性系统得到对偶系数。新样本分别与训练样本计算核值，再与系数相乘求和。正则强度约束拟合程度，核尺度控制相似性范围，两者应在训练数据内部联合选择。[1] 在核对应的特征空间拟合平方误差，并用 L2 项约束系数。[2]",
     "architecture": [
       {
         "name": "输入与核",
@@ -1655,11 +2325,38 @@
         "url": "https://eprints.soton.ac.uk/258942/",
         "pdfUrl": "https://eprints.soton.ac.uk/258942/1/Dualrr_ICML98.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Analysis and prediction of hydrogen relative permeability in underground storage systems using machine learning",
+        "authors": "Alireza Amjadi, Shahin Kord",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 37719",
+        "doi": "10.1038/s41598-025-21507-3",
+        "url": "https://doi.org/10.1038/s41598-025-21507-3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-21507-3.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用论文中的机制说明",
+        "id": 2,
+        "journalKey": "scientific-reports"
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "tabular-learning",
+      "scientific-ml"
+    ],
+    "paradigms": []
   },
   {
     "id": "tabpfn",
@@ -1729,7 +2426,17 @@
         "venue": "Nature, 637, 319–326",
         "url": "https://www.nature.com/articles/s41586-024-08328-6",
         "pdfUrl": "https://www.nature.com/articles/s41586-024-08328-6.pdf",
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "nature",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       }
     ],
     "category": "ml",
@@ -1743,9 +2450,25 @@
       "page": 2,
       "license": "CC BY 4.0（原论文开放获取许可；保留作者、论文及许可出处）",
       "verified": true,
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "original",
+      "note": "已经与正式发表版本或出版商图页核对。"
     },
-    "figureNote": "仅截取论文原图，未修改图内内容。"
+    "figureNote": "仅截取论文原图，未修改图内内容。",
+    "capabilities": [
+      "few-shot",
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "tabm",
@@ -1818,7 +2541,13 @@
       }
     ],
     "category": "ml",
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/ml-tabm.png",
       "caption": "TabM 的共享参数与独立适配参数。原论文 Fig. 1；从 PDF 第 5 页提取，未重绘。",
       "figureNumber": "Figure 1",
@@ -1828,8 +2557,7 @@
       "page": 5,
       "license": "原论文版权；仅作学术解读，转载须核对权利条件",
       "verified": true
-    },
-    "figureNote": "仅截取论文原图，未修改图内内容。"
+    }
   },
   {
     "id": "tabpfn-3-5",
@@ -1903,7 +2631,12 @@
     ],
     "figureNote": "本条为 2026 年技术报告更新。未用 Nature 2025 的旧图冒充 3.5 架构；可从原文第 3 节核查结构与推理设计。",
     "category": "ml",
-    "figure": null
+    "figure": null,
+    "capabilities": [
+      "few-shot",
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "isolation-forest",
@@ -1918,8 +2651,8 @@
     ],
     "level": "进阶",
     "summary": "反复随机切分数据，较容易被单独隔离的样本获得更高异常分数。",
-    "overview": "孤立森林通过随机划分直接隔离样本，而不是先完整拟合“正常数据应该是什么样”。Liu、Ting 与 Zhou 的论文利用异常点往往较少且不同的特点，以多棵随机树中的平均路径长度构造异常分数。它不要求每个训练样本带异常标签，输出也首先是相对异常程度，而不是异常原因。[1]",
-    "mechanism": "对子样本反复随机选取特征和分裂值，直到样本被隔离或达到停止条件。在多棵树上记录待测样本经过的路径长度，并按照样本规模进行归一化。平均路径较短意味着更容易被隔离，通常对应更高异常分数；实际报警还需设定阈值。[1]",
+    "overview": "孤立森林通过随机划分直接隔离样本，而不是先完整拟合“正常数据应该是什么样”。Liu、Ting 与 Zhou 的论文利用异常点往往较少且不同的特点，以多棵随机树中的平均路径长度构造异常分数。它不要求每个训练样本带异常标签，输出也首先是相对异常程度，而不是异常原因。[1] 该 Q1 论文的相关工作解释孤立森林如何隔离观测。[2]",
+    "mechanism": "对子样本反复随机选取特征和分裂值，直到样本被隔离或达到停止条件。在多棵树上记录待测样本经过的路径长度，并按照样本规模进行归一化。平均路径较短意味着更容易被隔离，通常对应更高异常分数；实际报警还需设定阈值。[1] 随机选择特征和阈值构造分裂，以森林中的路径深度衡量隔离难度。[2]",
     "architecture": [
       {
         "name": "随机子采样",
@@ -1972,10 +2705,270 @@
         "url": "https://doi.org/10.1109/ICDM.2008.17",
         "pdfUrl": "https://cs.nju.edu.cn/zhouzh/zhouzh.files/publication/icdm08b.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A new hybrid model for improving outlier detection using combined autoencoder and variational autoencoder",
+        "authors": "Ahmed M. Daoud, Osama M. Elkomy, Walid I. Khedr, Khalid M. Hosny",
+        "year": 2025,
+        "venue": "Scientific Reports 15, 43387",
+        "doi": "10.1038/s41598-025-28976-6",
+        "url": "https://doi.org/10.1038/s41598-025-28976-6",
+        "pdfUrl": "https://www.nature.com/articles/s41598-025-28976-6.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用论文相关工作中的机制说明",
+        "id": 2,
+        "journalKey": "scientific-reports"
       }
     ],
     "category": "ml",
     "figure": null,
-    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。"
+    "figureNote": "本条暂未收录已核实的论文结构图。可从下方原文入口阅读；结构拆解为依据文献整理的文字说明。",
+    "capabilities": [
+      "anomaly-detection"
+    ],
+    "paradigms": []
+  },
+  {
+    "id": "dap-iap",
+    "name": "DAP / IAP",
+    "fullName": "Direct / Indirect Attribute Prediction",
+    "category": "ml",
+    "family": "零样本学习",
+    "year": 2014,
+    "tags": [
+      "零样本",
+      "迁移学习",
+      "属性学习",
+      "计算机视觉"
+    ],
+    "level": "进阶",
+    "summary": "通过可迁移的语义属性识别没有训练图片的新类别。",
+    "overview": "DAP 和 IAP 是属性驱动的零样本视觉分类方法。训练阶段学习已经见过的类别或属性；测试阶段只需新类别的属性描述，就能把图片映射到没有训练图像的目标类别。这里的“零样本”指目标类别缺少训练图片，仍然需要语义属性和其他类别的数据作为知识来源。[1]",
+    "mechanism": "DAP 直接学习图像到各个属性的预测器，再依据目标类别的属性签名组合预测。IAP 先预测已见类别的概率，通过已见类别与属性的关系间接得到属性概率，再推断目标类别。两种方式都把属性作为连接已见类别与未见类别的中间层。[1]",
+    "architecture": [
+      {
+        "name": "视觉特征",
+        "description": "从输入图片获得用于分类的固定长度表示。"
+      },
+      {
+        "name": "已见知识学习",
+        "description": "DAP 学习属性预测器；IAP 先学习已见类别预测器。"
+      },
+      {
+        "name": "语义属性层",
+        "description": "表示颜色、形状或部件等可跨类别共享的描述。"
+      },
+      {
+        "name": "未见类别解码",
+        "description": "将属性预测与新类别属性签名匹配。"
+      }
+    ],
+    "strengths": [
+      "不需要为每个目标类别采集训练图片",
+      "属性层让类别间迁移关系比较容易解释",
+      "将视觉表示与类别语义分开，便于替换特征来源"
+    ],
+    "limitations": [
+      "属性签名需要人工或外部知识支持",
+      "属性预测错误会传递到最终类别判断",
+      "属性独立性等建模假设可能无法描述复杂类别关系"
+    ],
+    "useCases": [
+      "有清晰属性定义但缺少图片的新物种识别研究",
+      "新类别频繁增加的属性检索与分类实验",
+      "零样本学习课程中的可解释基线"
+    ],
+    "inputs": "已见类别或属性训练样本，以及未见类别的属性签名",
+    "outputs": "未见类别预测和中间属性概率",
+    "complexity": "中",
+    "dataNeed": "已见类别标注；未见类别仅需属性描述",
+    "related": [
+      "ale",
+      "clip",
+      "prototype-completion"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "zero-shot",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Attribute-Based Classification for Zero-Shot Visual Object Categorization",
+        "authors": "Christoph H. Lampert, Hannes Nickisch, Stefan Harmeling",
+        "year": 2014,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 36(3):453–465",
+        "url": "https://doi.org/10.1109/TPAMI.2013.140",
+        "pdfUrl": "https://hannes.nickisch.org/papers/articles/lampert13attributes.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "onlineYear": 2013,
+        "journalKey": "tpami"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-learning-dap.png",
+      "caption": "TPAMI 期刊原图 2：传统多类分类、DAP 与 IAP 三种预测结构。",
+      "figureNumber": "Fig. 2",
+      "paperTitle": "Attribute-Based Classification for Zero-Shot Visual Object Categorization",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2013.140",
+      "pdfUrl": "https://hannes.nickisch.org/papers/articles/lampert13attributes.pdf",
+      "page": 3,
+      "license": "原作者及出版方保留权利；图像复用许可请参照论文，网站代码许可证不适用于此图。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "original",
+      "note": "正式排版 PDF 第 3 页（期刊第 455 页）；图中 (b) 为 DAP，(c) 为 IAP。图像保持论文原样。"
+    },
+    "figureNote": "",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "ale",
+    "name": "ALE",
+    "fullName": "Attribute Label Embedding",
+    "category": "ml",
+    "family": "零样本学习",
+    "year": 2016,
+    "tags": [
+      "零样本",
+      "小样本",
+      "迁移学习",
+      "语义嵌入",
+      "计算机视觉"
+    ],
+    "level": "进阶",
+    "summary": "学习图像特征与类别语义向量的兼容程度，让新类别也能参与分类。",
+    "overview": "ALE 用属性向量表示类别，并学习视觉特征与类别表示之间的兼容函数。这样，分类器的输出不再只是固定编号：只要能够提供新类别的语义向量，就能把它纳入候选集合。TPAMI 论文系统讨论了标签嵌入及其在零样本、少样本和常规图像分类中的使用。[1]",
+    "mechanism": "方法将图像编码为视觉向量，将类别编码为属性或其他标签嵌入，再通过可学习的双线性映射计算匹配分数。训练利用带标签图片调整映射，使正确类别获得更合适的排序。零样本时使用未见类别的语义嵌入直接预测；有少量新类别样本时还可以继续适应模型。[1]",
+    "architecture": [
+      {
+        "name": "图像表示",
+        "description": "使用视觉特征描述输入图片。"
+      },
+      {
+        "name": "类别嵌入",
+        "description": "把属性或其他语义知识转换为类别向量。"
+      },
+      {
+        "name": "兼容性映射",
+        "description": "学习视觉向量与类别向量之间的双线性匹配。"
+      },
+      {
+        "name": "排序与预测",
+        "description": "比较候选类别得分并输出最匹配类别。"
+      }
+    ],
+    "strengths": [
+      "新类别可以通过语义向量接入，不必重建固定输出层",
+      "视觉特征与类别表示可以分别改进",
+      "在零样本与少样本条件之间有自然的连接"
+    ],
+    "limitations": [
+      "语义向量能否区分类别会限制模型上限",
+      "图像特征与类别语义的偏差会导致迁移失效",
+      "通用属性描述不足以保证细粒度类别可分"
+    ],
+    "useCases": [
+      "有属性描述的新类别零样本识别",
+      "逐步获得少量标签后的类别增量适应研究",
+      "比较属性、文本等类别表示的视觉分类实验"
+    ],
+    "inputs": "图像特征、基础类别标签与目标类别的语义嵌入",
+    "outputs": "图像与各候选类别的兼容分数及类别预测",
+    "complexity": "中",
+    "dataNeed": "基础类别有标注；目标类别有语义描述，可附少量标注",
+    "related": [
+      "dap-iap",
+      "clip",
+      "prototype-completion"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "zero-shot",
+      "few-shot",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Label-Embedding for Image Classification",
+        "authors": "Zeynep Akata, Florent Perronnin, Zaid Harchaoui, Cordelia Schmid",
+        "year": 2016,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 38(7):1425–1438",
+        "url": "https://doi.org/10.1109/TPAMI.2015.2487986",
+        "pdfUrl": "https://www.mpi-inf.mpg.de/fileadmin/inf/d2/akata/TPAMI2487986.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "onlineYear": 2015,
+        "journalKey": "tpami"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-learning-ale.png",
+      "caption": "期刊论文作者公开稿图 1：图像表示与标签嵌入之间的兼容性学习。",
+      "figureNumber": "Fig. 1",
+      "paperTitle": "Label-Embedding for Image Classification",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2015.2487986",
+      "pdfUrl": "https://www.mpi-inf.mpg.de/fileadmin/inf/d2/akata/TPAMI2487986.pdf",
+      "page": 1,
+      "license": "原作者及出版方保留权利；图像复用许可请参照论文，网站代码许可证不适用于此图。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "original",
+      "note": "来自作者机构公开的 TPAMI 论文文件 TPAMI2487986.pdf，第 1 页；不是自绘图。"
+    },
+    "figureNote": "",
+    "collection": "q1-verified"
   }
 ]

@@ -14,7 +14,7 @@
     ],
     "level": "入门",
     "summary": "用多层全连接变换学习输入与输出之间的非线性关系。",
-    "overview": "MLP 将多个全连接层依次连接，在层与层之间加入非线性函数，让网络能够表达简单加权求和难以描述的关系。输入通常是一组固定长度的特征，输出可以是类别、一个数值或多个连续值。这里引用的 1986 年论文是反向传播训练多层网络的代表文献，并不把这一年当作所有多层感知机思想的起点。[1]",
+    "overview": "MLP 将多个全连接层依次连接，在层与层之间加入非线性函数，让网络能够表达简单加权求和难以描述的关系。输入通常是一组固定长度的特征，输出可以是类别、一个数值或多个连续值。这里引用的 1986 年论文是反向传播训练多层网络的代表文献，并不把这一年当作所有多层感知机思想的起点。[1] 该结构也由 Artificial Intelligence Review 的深度学习综述整理，并给出了相应网络单元或层次示意。[2]",
     "mechanism": "每一层先把前一层的数值按权重相加，再经过非线性激活。最后根据预测与目标之间的差距计算损失，利用反向传播逐层计算参数的影响并更新权重。隐藏层学到的是中间特征，其含义不一定与某个物理量一一对应。[1]",
     "architecture": [
       {
@@ -67,11 +67,67 @@
         "venue": "Nature",
         "url": "https://doi.org/10.1038/323533a0",
         "pdfUrl": "",
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "nature",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      },
+      {
+        "title": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+        "authors": "Shams Forruque Ahmed, Md. Sakib Bin Alam, Maruf Hassan, et al.",
+        "year": 2023,
+        "venue": "Artificial Intelligence Review 56:13521–13617",
+        "url": "https://doi.org/10.1007/s10462-023-10466-8",
+        "doi": "10.1007/s10462-023-10466-8",
+        "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "id": 2,
+        "journalKey": "artificial-intelligence-review"
       }
     ],
-    "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figure": {
+      "src": "assets/figures/q1-mlp-review.png",
+      "caption": "浅层与深层全连接网络的示意对照",
+      "figureNumber": "Fig. 2",
+      "paperTitle": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+      "sourceUrl": "https://doi.org/10.1007/s10462-023-10466-8",
+      "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+      "page": 7,
+      "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "review",
+      "note": "综述图 2，图注追溯到 Oka et al. (2021)；展示全连接层的组合，不代表某个唯一的 MLP 配置。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "tabular-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "cnn",
@@ -88,7 +144,7 @@
     ],
     "level": "入门",
     "summary": "让同一组小滤波器在不同位置寻找相似的局部特征。",
-    "overview": "卷积网络把局部连接与参数共享引入神经网络：一个滤波器可以在图像不同位置反复使用，从边缘、笔画等局部信息逐步构成更复杂的表示。LeNet-5 是这一思路在手写字符识别中的经典实例。1998 年论文系统介绍了卷积网络及其文档识别应用，本条以它说明 CNN 的基本结构。[1]",
+    "overview": "卷积网络把局部连接与参数共享引入神经网络：一个滤波器可以在图像不同位置反复使用，从边缘、笔画等局部信息逐步构成更复杂的表示。LeNet-5 是这一思路在手写字符识别中的经典实例。1998 年论文系统介绍了卷积网络及其文档识别应用，本条以它说明 CNN 的基本结构。[1] Journal of Big Data 的 Q1 综述整理了这一网络结构及其演进，并收录了对应结构图。[2]",
     "mechanism": "卷积层在局部窗口内计算特征，降采样层压缩空间分辨率，后续层整合更大范围的信息，最后通过输出层完成识别。LeNet-5 的具体激活与降采样设计具有历史特点，不能直接等同于今天所有使用 ReLU 和最大池化的 CNN。[1]",
     "architecture": [
       {
@@ -141,11 +197,86 @@
         "venue": "Proceedings of the IEEE",
         "url": "https://bottou.org/papers/lecun-98h",
         "pdfUrl": "https://leon.bottou.org/publications/pdf/ieee-1998.pdf",
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "proceedings-ieee",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "ENGINEERING, ELECTRICAL & ELECTRONIC",
+          "sourceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2025.pdf",
+          "sourceLabel": "IEEE 官方期刊指标表，2025 年 12 月版",
+          "secondarySourceUrl": "https://scholar2.pusan.ac.kr/journals/019f8e7a-ba19-7344-8b53-55b1ed3c0195",
+          "verified": true
+        }
+      },
+      {
+        "title": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+        "authors": "Laith Alzubaidi, Jinglan Zhang, Amjad J. Humaidi, Ayad Al-Dujaili, Ye Duan, Omran Al-Shamma, J. Santamaría, Mohammed A. Fadhel, Muthana Al-Amidie, Laith Farhan",
+        "year": 2021,
+        "venue": "Journal of Big Data",
+        "url": "https://doi.org/10.1186/s40537-021-00444-8",
+        "doi": "10.1186/s40537-021-00444-8",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "volume": "8",
+        "articleNumber": "53",
+        "id": 2,
+        "journalKey": "journal-of-big-data"
       }
     ],
-    "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figure": {
+      "src": "assets/figures/q1-review-cnn.png",
+      "caption": "CNN 图像分类流程（JCR Q1 综述 Fig. 7）。",
+      "figureNumber": "Fig. 7",
+      "sourceFigure": "Fig. 7",
+      "paperTitle": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "sourceUrl": "https://doi.org/10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "page": 14,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          118,
+          88,
+          479,
+          264
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "498792e3f62df273601dc0cad25cfb8a8ac508dc531762548a85e0e571510209",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "review",
+      "note": "这是期刊综述的 CNN 示例图，不表示某一网络家族只有这一种结构。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "computer-vision",
+      "image-classification"
+    ],
+    "paradigms": []
   },
   {
     "id": "alexnet",
@@ -161,7 +292,7 @@
     ],
     "level": "入门",
     "summary": "把深卷积、ReLU、GPU 训练和正则化结合到大规模图像分类。",
-    "overview": "AlexNet 是 2012 年 ImageNet 分类研究中的代表性深卷积网络。原论文网络包含五个卷积层和三个全连接层，使用 ReLU、数据增强与 dropout，并通过 GPU 进行训练。它展示了在较大训练集上联合学习多层视觉表示的效果，也成为理解后续卷积网络演进的常用起点。[1]",
+    "overview": "AlexNet 是 2012 年 ImageNet 分类研究中的代表性深卷积网络。原论文网络包含五个卷积层和三个全连接层，使用 ReLU、数据增强与 dropout，并通过 GPU 进行训练。它展示了在较大训练集上联合学习多层视觉表示的效果，也成为理解后续卷积网络演进的常用起点。[1] Journal of Big Data 的 Q1 综述整理了这一网络结构及其演进，并收录了对应结构图。[2]",
     "mechanism": "图像先经过卷积和池化形成多层视觉特征，再由全连接层进行分类。ReLU 提供非线性，数据增强增加训练输入的变化，dropout 用于减少全连接层对特定单元组合的依赖。原文的双 GPU 分组连接还受到当时显存条件影响。[1]",
     "architecture": [
       {
@@ -215,10 +346,77 @@
         "url": "https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
         "pdfUrl": "https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+        "authors": "Laith Alzubaidi, Jinglan Zhang, Amjad J. Humaidi, Ayad Al-Dujaili, Ye Duan, Omran Al-Shamma, J. Santamaría, Mohammed A. Fadhel, Muthana Al-Amidie, Laith Farhan",
+        "year": 2021,
+        "venue": "Journal of Big Data",
+        "url": "https://doi.org/10.1186/s40537-021-00444-8",
+        "doi": "10.1186/s40537-021-00444-8",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "volume": "8",
+        "articleNumber": "53",
+        "id": 2,
+        "journalKey": "journal-of-big-data"
       }
     ],
-    "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figure": {
+      "src": "assets/figures/q1-review-alexnet.png",
+      "caption": "AlexNet 架构（JCR Q1 综述 Fig. 15）。",
+      "figureNumber": "Fig. 15",
+      "sourceFigure": "Fig. 15",
+      "paperTitle": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "sourceUrl": "https://doi.org/10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "page": 28,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          118,
+          413,
+          479,
+          596
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "e13124536469db023a76a1b9d2532d6594b810088a09b3ffb416978a4d14080c",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "review",
+      "note": "图从 JCR Q1 期刊综述直接提取；综述作者的结构概括与原始 AlexNet 论文分别列出。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ]
   },
   {
     "id": "vgg",
@@ -234,7 +432,7 @@
     ],
     "level": "入门",
     "summary": "用重复的小卷积核堆叠，让更深的网络学习复杂视觉特征。",
-    "overview": "VGG 研究了卷积网络深度对大规模图像识别的影响。它大量使用 3×3 卷积核，以规则的结构堆叠到 16 或 19 个带权重层。小卷积层连续叠加能够逐步扩大观察范围，同时增加非线性变换。常见的 VGG-16 和 VGG-19 对应不同深度配置，原论文还讨论了特征向其他数据集的迁移。[1]",
+    "overview": "VGG 研究了卷积网络深度对大规模图像识别的影响。它大量使用 3×3 卷积核，以规则的结构堆叠到 16 或 19 个带权重层。小卷积层连续叠加能够逐步扩大观察范围，同时增加非线性变换。常见的 VGG-16 和 VGG-19 对应不同深度配置，原论文还讨论了特征向其他数据集的迁移。[1] Journal of Big Data 的 Q1 综述整理了这一网络结构及其演进，并收录了对应结构图。[2]",
     "mechanism": "同一阶段内多次执行小卷积，随后用池化降低分辨率，再进入通道数更多的下一阶段。网络末端使用全连接分类器。结构的关键是保持小滤波器的规则堆叠，并通过逐步加深网络研究表示能力变化。[1]",
     "architecture": [
       {
@@ -288,10 +486,77 @@
         "url": "https://arxiv.org/abs/1409.1556",
         "pdfUrl": "https://arxiv.org/pdf/1409.1556",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+        "authors": "Laith Alzubaidi, Jinglan Zhang, Amjad J. Humaidi, Ayad Al-Dujaili, Ye Duan, Omran Al-Shamma, J. Santamaría, Mohammed A. Fadhel, Muthana Al-Amidie, Laith Farhan",
+        "year": 2021,
+        "venue": "Journal of Big Data",
+        "url": "https://doi.org/10.1186/s40537-021-00444-8",
+        "doi": "10.1186/s40537-021-00444-8",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "volume": "8",
+        "articleNumber": "53",
+        "id": 2,
+        "journalKey": "journal-of-big-data"
       }
     ],
-    "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figure": {
+      "src": "assets/figures/q1-review-vgg.png",
+      "caption": "VGG 架构概览（JCR Q1 综述 Fig. 18）。",
+      "figureNumber": "Fig. 18",
+      "sourceFigure": "Fig. 18",
+      "paperTitle": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "sourceUrl": "https://doi.org/10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "page": 31,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          118,
+          88,
+          479,
+          213
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "c14e628302f566677a61b1c59ff7c13c6061db86069211aa2674409e653c776c",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "review",
+      "note": "这是简化的 VGG 架构概览，重复部分以省略号表示，不把它标为逐层完整的 VGG-16 图。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ]
   },
   {
     "id": "resnet",
@@ -307,7 +572,7 @@
     ],
     "level": "入门",
     "summary": "让网络学习在原有表示上增加多少修正，从而训练更深的模型。",
-    "overview": "ResNet 用残差连接改善深层网络的优化：一个模块的输出由输入本身与新学到的变换相加得到。原论文关注的是网络加深后训练误差反而上升的退化问题，并将普通映射改写为残差映射。ResNet-18、34、50 等配置具有不同深度与模块设计，其中较深版本通常采用瓶颈结构。[1]",
+    "overview": "ResNet 用残差连接改善深层网络的优化：一个模块的输出由输入本身与新学到的变换相加得到。原论文关注的是网络加深后训练误差反而上升的退化问题，并将普通映射改写为残差映射。ResNet-18、34、50 等配置具有不同深度与模块设计，其中较深版本通常采用瓶颈结构。[1] Journal of Big Data 的 Q1 综述整理了这一网络结构及其演进，并收录了对应结构图。[2]",
     "mechanism": "输入沿两条路径传播：主分支经过卷积等变换，捷径分支直接保留输入或进行维度投影。两路结果相加形成输出。这个结构允许模块在需要时接近恒等变换，也为跨层的信息和梯度传播提供更直接的路径。[1]",
     "architecture": [
       {
@@ -361,9 +626,78 @@
         "url": "https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html",
         "pdfUrl": "https://arxiv.org/pdf/1512.03385",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+        "authors": "Laith Alzubaidi, Jinglan Zhang, Amjad J. Humaidi, Ayad Al-Dujaili, Ye Duan, Omran Al-Shamma, J. Santamaría, Mohammed A. Fadhel, Muthana Al-Amidie, Laith Farhan",
+        "year": 2021,
+        "venue": "Journal of Big Data",
+        "url": "https://doi.org/10.1186/s40537-021-00444-8",
+        "doi": "10.1186/s40537-021-00444-8",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "volume": "8",
+        "articleNumber": "53",
+        "id": 2,
+        "journalKey": "journal-of-big-data"
       }
     ],
     "figure": {
+      "src": "assets/figures/q1-review-resnet.png",
+      "caption": "ResNet 残差模块（JCR Q1 综述 Fig. 20）。",
+      "figureNumber": "Fig. 20",
+      "sourceFigure": "Fig. 20",
+      "paperTitle": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "sourceUrl": "https://doi.org/10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "page": 33,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          118,
+          88,
+          479,
+          444
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "283a916620705e578ed0d15f62ac9c0463fe2eac8706441fecf4c24b8c8949f9",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "review",
+      "note": "本图解释残差连接；它不是 ResNet-50 或 ResNet-101 的完整网络。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "originalFigureSource": {
       "src": "assets/figures/dl-resnet.png",
       "caption": "原论文残差学习模块：残差分支与恒等捷径相加",
       "figureNumber": "Figure 2",
@@ -373,8 +707,7 @@
       "pdfUrl": "https://arxiv.org/pdf/1512.03385",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "densenet",
@@ -390,7 +723,7 @@
     ],
     "level": "进阶",
     "summary": "把前面各层的特征保留下来，拼接后交给后续层继续使用。",
-    "overview": "DenseNet 在一个密集块内部，把每一层的输出连接到其后所有层。它与 ResNet 的主要差别是合并方式：DenseNet 拼接特征通道，ResNet 通常逐元素相加。原论文借此促进特征复用和信息传播，并通过较小的新增通道数控制每层生成的新特征数量。[1]",
+    "overview": "DenseNet 在一个密集块内部，把每一层的输出连接到其后所有层。它与 ResNet 的主要差别是合并方式：DenseNet 拼接特征通道，ResNet 通常逐元素相加。原论文借此促进特征复用和信息传播，并通过较小的新增通道数控制每层生成的新特征数量。[1] Journal of Big Data 的 Q1 综述整理了这一网络结构及其演进，并收录了对应结构图。[2]",
     "mechanism": "某一层接收该密集块内所有先前层的特征拼接，再生成少量新通道。块与块之间通过过渡层压缩通道并降低分辨率。随着块内层数增加，保留的特征越来越多，因此参数数量较少并不等于中间激活占用也少。[1]",
     "architecture": [
       {
@@ -444,10 +777,77 @@
         "url": "https://arxiv.org/abs/1608.06993",
         "pdfUrl": "https://arxiv.org/pdf/1608.06993",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+        "authors": "Laith Alzubaidi, Jinglan Zhang, Amjad J. Humaidi, Ayad Al-Dujaili, Ye Duan, Omran Al-Shamma, J. Santamaría, Mohammed A. Fadhel, Muthana Al-Amidie, Laith Farhan",
+        "year": 2021,
+        "venue": "Journal of Big Data",
+        "url": "https://doi.org/10.1186/s40537-021-00444-8",
+        "doi": "10.1186/s40537-021-00444-8",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "verified": true,
+          "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "volume": "8",
+        "articleNumber": "53",
+        "id": 2,
+        "journalKey": "journal-of-big-data"
       }
     ],
-    "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figure": {
+      "src": "assets/figures/q1-review-densenet.png",
+      "caption": "DenseNet 密集连接（JCR Q1 综述 Fig. 22）。",
+      "figureNumber": "Fig. 22",
+      "sourceFigure": "Fig. 22",
+      "paperTitle": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions",
+      "sourceUrl": "https://doi.org/10.1186/s40537-021-00444-8",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "downloadUrl": "https://link.springer.com/content/pdf/10.1186/s40537-021-00444-8.pdf",
+      "page": 35,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          118,
+          459,
+          479,
+          725
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "2914417cfe8d21ddfd3f91de20110d91e045e1de54349cf2947cccdc8074620c",
+      "license": "综述文章为 CC BY 4.0；Fig.22 注明 adopted from [112]，保留原始出处。第三方原图的权利仍依其来源标注。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, THEORY & METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "review",
+      "note": "保留原图中 adopted from [112] 的来源标注；综述参考文献 [112] 指向 Huang 等的 DenseNet 原始工作。图是在 Q1 综述中刊载的转载图，不把原始会议论文称为 JCR Q1。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ]
   },
   {
     "id": "efficientnet",
@@ -463,8 +863,8 @@
     ],
     "level": "进阶",
     "summary": "协调网络深度、宽度和输入分辨率，而不是只扩大其中一项。",
-    "overview": "EfficientNet 系统研究了如何扩大卷积网络。原论文提出复合缩放：在给定资源增加幅度时，按相互协调的比例增加深度、宽度和分辨率。作者先获得基础网络 EfficientNet-B0，再使用复合缩放形成多个规模版本。它同时涉及骨干设计和模型缩放方法，不能仅理解为把网络层数加多。[1]",
-    "mechanism": "基础网络使用移动倒置瓶颈类模块等组件，在扩展时由统一的缩放系数协调层数、通道和图像尺寸。三者共同决定表达能力和计算量；比较不同版本时，需要同时考虑输入分辨率和实际硬件运行时间。[1]",
+    "overview": "EfficientNet 系统研究了如何扩大卷积网络。原论文提出复合缩放：在给定资源增加幅度时，按相互协调的比例增加深度、宽度和分辨率。作者先获得基础网络 EfficientNet-B0，再使用复合缩放形成多个规模版本。它同时涉及骨干设计和模型缩放方法，不能仅理解为把网络层数加多。[1] Q1 综述在 EfficientNet 专节讨论了 B0 至 B7 的模型系列，以及模型规模、计算需求与任务表现之间的取舍。[2]",
+    "mechanism": "基础网络使用移动倒置瓶颈类模块等组件，在扩展时由统一的缩放系数协调层数、通道和图像尺寸。三者共同决定表达能力和计算量；比较不同版本时，需要同时考虑输入分辨率和实际硬件运行时间。[1] EfficientNetV1 的复合缩放同时调整网络宽度、深度与输入分辨率，依据统一的缩放方式形成不同预算的模型，而非只单独增加某一个维度。[2]",
     "architecture": [
       {
         "name": "基础骨干",
@@ -517,10 +917,39 @@
         "url": "https://proceedings.mlr.press/v97/tan19a.html",
         "pdfUrl": "https://arxiv.org/pdf/1905.11946",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Edge deep learning in computer vision and medical diagnostics: a comprehensive survey",
+        "authors": "Yiwen Xu, Tariq M. Khan, Yang Song, Erik Meijering",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review 58:93",
+        "url": "https://doi.org/10.1007/s10462-024-11033-5",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-024-11033-5.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "artificial-intelligence-review"
       }
     ],
     "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。",
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ]
   },
   {
     "id": "mobilenet",
@@ -536,8 +965,8 @@
     ],
     "level": "入门",
     "summary": "把空间滤波和通道混合分开，以减少普通卷积的计算。",
-    "overview": "MobileNet 面向移动和嵌入式视觉应用。初代模型采用深度可分离卷积：先对每个通道独立进行空间卷积，再用 1×1 卷积混合通道。原论文还通过宽度倍率和分辨率倍率调整成本。本条讲解 MobileNet V1；V2 的倒置残差等后续设计应作为不同版本理解，不能混在初代结构中。[1]",
-    "mechanism": "标准卷积同时处理空间邻域和通道组合，MobileNet V1 将这两件事拆成两步。深度卷积关注各通道内部的局部模式，逐点卷积整合通道信息。减小通道数和输入尺寸可以降低成本，同时也会限制可保留的信息。[1]",
+    "overview": "MobileNet 面向移动和嵌入式视觉应用。初代模型采用深度可分离卷积：先对每个通道独立进行空间卷积，再用 1×1 卷积混合通道。原论文还通过宽度倍率和分辨率倍率调整成本。本条讲解 MobileNet V1；V2 的倒置残差等后续设计应作为不同版本理解，不能混在初代结构中。[1] Q1 边缘深度学习综述设有 MobileNet 专节，介绍其面向移动与嵌入式设备的设计，以及 V1、V2、V3 的结构演进。[2]",
+    "mechanism": "标准卷积同时处理空间邻域和通道组合，MobileNet V1 将这两件事拆成两步。深度卷积关注各通道内部的局部模式，逐点卷积整合通道信息。减小通道数和输入尺寸可以降低成本，同时也会限制可保留的信息。[1] 该节说明 MobileNetV1 使用深度可分离卷积，V2 引入倒置残差块和线性瓶颈，V3 进一步采用包括 h-swish 在内的优化。不同版本的模块需分别理解。[2]",
     "architecture": [
       {
         "name": "深度卷积",
@@ -590,17 +1019,46 @@
         "url": "https://arxiv.org/abs/1704.04861",
         "pdfUrl": "https://arxiv.org/pdf/1704.04861",
         "publicationType": "预印本"
+      },
+      {
+        "title": "Edge deep learning in computer vision and medical diagnostics: a comprehensive survey",
+        "authors": "Yiwen Xu, Tariq M. Khan, Yang Song, Erik Meijering",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review 58:93",
+        "url": "https://doi.org/10.1007/s10462-024-11033-5",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-024-11033-5.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "artificial-intelligence-review"
       }
     ],
     "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。",
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ]
   },
   {
     "id": "unet",
     "name": "U-Net",
     "fullName": "U-Net",
     "category": "dl",
-    "family": "卷积网络",
+    "family": "图像分割",
     "year": 2015,
     "tags": [
       "图像分割",
@@ -609,8 +1067,8 @@
     ],
     "level": "入门",
     "summary": "先概括整张图，再把细节接回来，给每个像素分配标签。",
-    "overview": "U-Net 最初面向生物医学图像分割。它由收缩路径和扩张路径组成：前者逐步提取范围更大的上下文，后者恢复空间分辨率。对应尺度之间的跳跃连接把较早保留的细节传给解码端，使网络既能判断某处属于什么，又能更准确地定位边界。原文还强调利用数据增强提高有限标注图像的使用效率。[1]",
-    "mechanism": "编码器通过卷积和下采样形成多尺度特征；解码器逐级上采样，并与同尺度的编码特征拼接。最终的卷积把每个位置映射为分割输出。原版使用有效卷积和裁剪拼接，现代实现可能采用填充卷积等变体。[1]",
+    "overview": "U-Net 最初面向生物医学图像分割。它由收缩路径和扩张路径组成：前者逐步提取范围更大的上下文，后者恢复空间分辨率。对应尺度之间的跳跃连接把较早保留的细节传给解码端，使网络既能判断某处属于什么，又能更准确地定位边界。原文还强调利用数据增强提高有限标注图像的使用效率。[1] Q1 医学图像综述明确讨论 U-Net：它把收缩路径与恢复空间分辨率的扩张路径组合，用于像素级预测。[2]",
+    "mechanism": "编码器通过卷积和下采样形成多尺度特征；解码器逐级上采样，并与同尺度的编码特征拼接。最终的卷积把每个位置映射为分割输出。原版使用有效卷积和裁剪拼接，现代实现可能采用填充卷积等变体。[1] 正文说明 U-Net 使用上卷积逐步恢复图像尺寸，并通过跳跃连接直接连接相对位置的收缩层和扩张层，使深层语义信息与较细的空间信息结合。[2]",
     "architecture": [
       {
         "name": "收缩路径",
@@ -663,9 +1121,58 @@
         "url": "https://arxiv.org/abs/1505.04597",
         "pdfUrl": "https://arxiv.org/pdf/1505.04597",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A survey on deep learning in medical image analysis",
+        "authors": "Geert Litjens, Thijs Kooi, Babak Ehteshami Bejnordi, Arnaud Arindra Adiyoso Setio, Francesco Ciompi, Mohsen Ghafoorian, Jeroen A. W. M. van der Laak, Bram van Ginneken, Clara I. Sánchez",
+        "year": 2017,
+        "venue": "Medical Image Analysis 42:60–88",
+        "url": "https://doi.org/10.1016/j.media.2017.07.005",
+        "pdfUrl": "https://geertlitjens.nl/publication/litj-17/litj-17.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "medical-image-analysis"
       }
     ],
     "figure": {
+      "src": "assets/figures/q1-dl-extra-unet.png",
+      "caption": "U-Net 的简化一维节点示意图：仅展示一次下采样、一次上采样与跨层拼接。来自 Medical Image Analysis 综述 Fig. 2(f)，并非完整原版二维 U-Net 架构图。",
+      "figureNumber": "Fig. 2(f)",
+      "paperTitle": "A survey on deep learning in medical image analysis",
+      "sourceUrl": "https://doi.org/10.1016/j.media.2017.07.005",
+      "pdfUrl": "https://geertlitjens.nl/publication/litj-17/litj-17.pdf",
+      "page": 4,
+      "license": "© 2017 Elsevier B.V. All rights reserved.",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "review",
+      "note": "正式出版 PDF 第 4 页（期刊页码 63）Fig. 2 的 (f) 子图；直接裁取单个面板，未改动连线与节点。原文说明为 1D representation with a single downsampling stage。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/dl-unet.png",
       "caption": "原论文 U-Net 收缩路径、扩张路径与跳跃连接",
       "figureNumber": "Fig. 1",
@@ -675,8 +1182,7 @@
       "pdfUrl": "https://arxiv.org/pdf/1505.04597",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "rnn",
@@ -692,7 +1198,7 @@
     ],
     "level": "入门",
     "summary": "把上一时刻的内部状态带到下一时刻，逐步处理序列。",
-    "overview": "循环神经网络在处理当前输入时，同时使用上一时刻保留下来的隐藏状态，因此能把历史信息带入后续计算。Elman 的简单循环网络是这一思想的经典实例：隐藏层状态被复制到上下文单元，再参与下一步计算。本条以这一代表模型说明 RNN，而不是把所有循环网络都归结为同一具体结构。[1]",
+    "overview": "循环神经网络在处理当前输入时，同时使用上一时刻保留下来的隐藏状态，因此能把历史信息带入后续计算。Elman 的简单循环网络是这一思想的经典实例：隐藏层状态被复制到上下文单元，再参与下一步计算。本条以这一代表模型说明 RNN，而不是把所有循环网络都归结为同一具体结构。[1] 该结构也由 Artificial Intelligence Review 的深度学习综述整理，并给出了相应网络单元或层次示意。[2]",
     "mechanism": "每个时间步复用同一组参数，将当前观测与旧状态合并生成新状态。输出可以在每一步给出，也可以只读取最终状态。训练时需要沿展开的时间链传播误差信号，较长链条会使梯度和有效记忆的学习更困难。[1]",
     "architecture": [
       {
@@ -746,10 +1252,56 @@
         "url": "https://doi.org/10.1207/s15516709cog1402_1",
         "pdfUrl": "",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+        "authors": "Shams Forruque Ahmed, Md. Sakib Bin Alam, Maruf Hassan, et al.",
+        "year": 2023,
+        "venue": "Artificial Intelligence Review 56:13521–13617",
+        "url": "https://doi.org/10.1007/s10462-023-10466-8",
+        "doi": "10.1007/s10462-023-10466-8",
+        "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "id": 2,
+        "journalKey": "artificial-intelligence-review"
       }
     ],
-    "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figure": {
+      "src": "assets/figures/q1-rnn-review.png",
+      "caption": "沿时间维展开的循环神经网络",
+      "figureNumber": "Fig. 8",
+      "paperTitle": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+      "sourceUrl": "https://doi.org/10.1007/s10462-023-10466-8",
+      "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+      "page": 18,
+      "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "review",
+      "note": "综述图 8，原图注注明 LeCun et al. (2015)。用于解释共享循环权重与时间展开，不是该综述首次提出 RNN。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "time-series"
+    ],
+    "paradigms": []
   },
   {
     "id": "lstm",
@@ -765,7 +1317,7 @@
     ],
     "level": "入门",
     "summary": "用受控的记忆单元决定哪些信息继续保留、更新或输出。",
-    "overview": "LSTM 为循环网络引入记忆单元和门控机制，以改善长时间跨度上的学习。1997 年论文提出核心记忆机制，随后关于遗忘门的工作完善了常见形式。今天常用的 LSTM 通常具有输入门、遗忘门和输出门，因此解释现代结构时需要同时区分原始论文与后续扩展。[1][2]",
+    "overview": "LSTM 为循环网络引入记忆单元和门控机制，以改善长时间跨度上的学习。1997 年论文提出核心记忆机制，随后关于遗忘门的工作完善了常见形式。今天常用的 LSTM 通常具有输入门、遗忘门和输出门，因此解释现代结构时需要同时区分原始论文与后续扩展。[1][2] 该结构也由 Artificial Intelligence Review 的深度学习综述整理，并给出了相应网络单元或层次示意。[3]",
     "mechanism": "每个时间步先根据当前输入和旧隐藏状态计算各个门。遗忘门调节旧记忆的保留程度，输入门控制新内容写入，输出门决定从记忆中读出多少作为隐藏状态。记忆更新采用加法路径，但这不代表任意长度的信息都能无损保存。[1][2]",
     "architecture": [
       {
@@ -829,10 +1381,56 @@
         "url": "https://doi.org/10.1162/089976600300015015",
         "pdfUrl": "",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+        "authors": "Shams Forruque Ahmed, Md. Sakib Bin Alam, Maruf Hassan, et al.",
+        "year": 2023,
+        "venue": "Artificial Intelligence Review 56:13521–13617",
+        "url": "https://doi.org/10.1007/s10462-023-10466-8",
+        "doi": "10.1007/s10462-023-10466-8",
+        "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "id": 3,
+        "journalKey": "artificial-intelligence-review"
       }
     ],
-    "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figure": {
+      "src": "assets/figures/q1-lstm-review.png",
+      "caption": "具有遗忘门、输入门和输出门的 LSTM 单元",
+      "figureNumber": "Fig. 9",
+      "paperTitle": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+      "sourceUrl": "https://doi.org/10.1007/s10462-023-10466-8",
+      "pdfUrl": "https://opus.lib.uts.edu.au/bitstream/10453/177428/2/s10462-023-10466-8.pdf",
+      "page": 18,
+      "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "review",
+      "note": "综述图 9，原图注注明 Jenkins et al. (2018)；只提取原图，没有重新绘制网络。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "time-series"
+    ],
+    "paradigms": []
   },
   {
     "id": "gru",
@@ -848,8 +1446,8 @@
     ],
     "level": "入门",
     "summary": "用更新门和重置门控制状态变化，结构比常见 LSTM 更紧凑。",
-    "overview": "GRU 出自关于 RNN 编码器—解码器的机器翻译研究。它把门控机制引入循环单元，以更新门调节新旧状态的混合，并用重置门控制旧信息如何参与候选状态的计算。GRU 通常只维护一组隐藏状态，不像常见 LSTM 那样区分记忆状态和隐藏输出。[1]",
-    "mechanism": "重置门先决定计算候选状态时使用多少旧状态，更新门再控制最终结果中旧状态与新候选的比例。每个位置重复这一过程，编码器可以将输入序列压缩成表示，解码器据此生成另一条序列。[1]",
+    "overview": "GRU 出自关于 RNN 编码器—解码器的机器翻译研究。它把门控机制引入循环单元，以更新门调节新旧状态的混合，并用重置门控制旧信息如何参与候选状态的计算。GRU 通常只维护一组隐藏状态，不像常见 LSTM 那样区分记忆状态和隐藏输出。[1] 一项发表在 Scientific Reports 的隧道边坡位移研究采用了 GRU，并在基础概念部分给出标准 GRU 单元图；其完整 WD-IPSO-GRU 预测系统包含额外的分解与优化步骤。[2]",
+    "mechanism": "重置门先决定计算候选状态时使用多少旧状态，更新门再控制最终结果中旧状态与新候选的比例。每个位置重复这一过程，编码器可以将输入序列压缩成表示，解码器据此生成另一条序列。[1] 此处仅选取该应用论文图 1 中的 GRU 单元：重置门影响候选状态，更新门组合历史状态与候选状态；未把论文的外层优化流程当作 GRU 本身。[2]",
     "architecture": [
       {
         "name": "输入与旧状态",
@@ -902,10 +1500,56 @@
         "url": "https://aclanthology.org/D14-1179/",
         "pdfUrl": "https://arxiv.org/pdf/1406.1078",
         "publicationType": "已发表"
+      },
+      {
+        "title": "The forecasting of surface displacement for tunnel slopes utilizing the WD-IPSO-GRU model",
+        "authors": "Guoqing Ma, Xiaopeng Zang, Shitong Chen, Momo Zhi, Xiaoming Huang",
+        "year": 2024,
+        "venue": "Scientific Reports 14:20717",
+        "url": "https://doi.org/10.1038/s41598-024-71742-3",
+        "doi": "10.1038/s41598-024-71742-3",
+        "pdfUrl": "https://www.nature.com/articles/s41598-024-71742-3.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "id": 2,
+        "journalKey": "scientific-reports"
       }
     ],
-    "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figure": {
+      "src": "assets/figures/q1-gru-application.png",
+      "caption": "应用论文基础部分中的标准 GRU 单元",
+      "figureNumber": "Fig. 1",
+      "paperTitle": "The forecasting of surface displacement for tunnel slopes utilizing the WD-IPSO-GRU model",
+      "sourceUrl": "https://doi.org/10.1038/s41598-024-71742-3",
+      "pdfUrl": "https://www.nature.com/articles/s41598-024-71742-3.pdf",
+      "page": 4,
+      "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "application",
+      "note": "Scientific Reports 正式 PDF 第 4 页，图注为 GRU Core Structure。截取的是基础单元，未包含该文 WD、IPSO 等额外模块。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "time-series"
+    ],
+    "paradigms": []
   },
   {
     "id": "tcn",
@@ -921,8 +1565,8 @@
     ],
     "level": "进阶",
     "summary": "用因果卷积与逐渐扩大的间隔，在不读取未来数据的情况下整合历史。",
-    "overview": "本条 TCN 指 Bai 等人评估的通用时序卷积结构。它结合因果卷积、膨胀卷积和残差模块，保持输入输出在时间上的对应关系。因果限制保证当前位置不使用未来输入，膨胀设计使感受野随层数迅速扩大。TCN 是序列建模架构的一类常用实现，并非所有时间卷积方法的统一名称。[1]",
-    "mechanism": "卷积核以一定间隔读取历史位置，不同层扩大间隔，从而覆盖更长时间窗口。残差连接帮助多个卷积模块组合。模型能利用的历史范围由核大小、膨胀率和层数决定，因此必须检查该范围是否覆盖任务需要的依赖。[1]",
+    "overview": "本条 TCN 指 Bai 等人评估的通用时序卷积结构。它结合因果卷积、膨胀卷积和残差模块，保持输入输出在时间上的对应关系。因果限制保证当前位置不使用未来输入，膨胀设计使感受野随层数迅速扩大。TCN 是序列建模架构的一类常用实现，并非所有时间卷积方法的统一名称。[1] Q1 时间序列综述第 3.2.3 节把 TCN 作为卷积方法处理序列的代表，讨论其在长序列建模中的作用。[2]",
+    "mechanism": "卷积核以一定间隔读取历史位置，不同层扩大间隔，从而覆盖更长时间窗口。残差连接帮助多个卷积模块组合。模型能利用的历史范围由核大小、膨胀率和层数决定，因此必须检查该范围是否覆盖任务需要的依赖。[1] 该节指出 TCN 由多层一维卷积构成，并利用扩张卷积扩大感受野，使输出能覆盖更长的历史范围。[2]",
     "architecture": [
       {
         "name": "因果输入",
@@ -975,10 +1619,38 @@
         "url": "https://arxiv.org/abs/1803.01271",
         "pdfUrl": "https://arxiv.org/pdf/1803.01271",
         "publicationType": "预印本"
+      },
+      {
+        "title": "A comprehensive survey of deep learning for time series forecasting: architectural diversity and open challenges",
+        "authors": "Jongseon Kim, Hyungjoon Kim, HyunGi Kim, Dongjun Lee, Sungroh Yoon",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review",
+        "volume": "58",
+        "article": "216",
+        "doi": "10.1007/s10462-025-11223-9",
+        "url": "https://doi.org/10.1007/s10462-025-11223-9",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11223-9.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "artificial-intelligence-review"
       }
     ],
     "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。",
+    "capabilities": [
+      "time-series"
+    ],
+    "paradigms": []
   },
   {
     "id": "transformer",
@@ -994,8 +1666,8 @@
     ],
     "level": "进阶",
     "summary": "让每个位置直接参考其他位置，再根据相关程度汇总信息。",
-    "overview": "Transformer 在原始机器翻译任务中主要依靠注意力而非循环结构处理序列。模型由编码器和解码器组成，每层包含注意力、逐位置前馈网络、残差连接和归一化。位置编码提供顺序信息。后续的仅编码器与仅解码器模型来自这一结构家族，不能把原始完整架构与所有变体混为一谈。[1]",
-    "mechanism": "注意力把输入映射为查询、键和值，用查询与键的匹配程度决定如何汇总值向量。多个注意力头并行学习不同关系。解码器采用因果掩码避免读取未来词，并通过交叉注意力参考编码器输出，逐步生成目标序列。[1]",
+    "overview": "Transformer 在原始机器翻译任务中主要依靠注意力而非循环结构处理序列。模型由编码器和解码器组成，每层包含注意力、逐位置前馈网络、残差连接和归一化。位置编码提供顺序信息。后续的仅编码器与仅解码器模型来自这一结构家族，不能把原始完整架构与所有变体混为一谈。[1] Q1 期刊综述把 Transformer 解释为以自注意力为核心的网络，并梳理它从序列建模迁移到视觉任务的过程。[2]",
+    "mechanism": "注意力把输入映射为查询、键和值，用查询与键的匹配程度决定如何汇总值向量。多个注意力头并行学习不同关系。解码器采用因果掩码避免读取未来词，并通过交叉注意力参考编码器输出，逐步生成目标序列。[1] 综述的基础部分说明了查询、键和值构成的注意力计算、多头投影与位置编码；编码器—解码器注意力使用解码器查询读取编码器输出。[2]",
     "architecture": [
       {
         "name": "嵌入与位置",
@@ -1049,9 +1721,59 @@
         "url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html",
         "pdfUrl": "https://arxiv.org/pdf/1706.03762",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Survey on Vision Transformer",
+        "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+        "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "onlineYear": 2022,
+        "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。",
+        "id": 2,
+        "journalKey": "tpami"
       }
     ],
     "figure": {
+      "src": "assets/figures/q1-dl-extra-transformer.png",
+      "caption": "Transformer 编码器—解码器结构。图取自 TPAMI 综述 Fig. 2，综述注明该图原始出处为 Vaswani 等的 Transformer 论文。",
+      "figureNumber": "Fig. 2",
+      "paperTitle": "A Survey on Vision Transformer",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2022.3152247",
+      "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+      "page": 2,
+      "license": "© 综述作者 / IEEE；原图另见综述引用 [9] Vaswani et al.。未将作者可读版本视为开放许可。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "review",
+      "note": "固定使用作者 2022-02-23 的 TPAMI 接收版 v5，第 2 页 Fig. 2；保留原图内容，裁除正文和图注。综述转载原始 Transformer 图，并非综述新提出的模型。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "time-series"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/dl-transformer.png",
       "caption": "原论文 Transformer 编码器与解码器结构",
       "figureNumber": "Figure 1",
@@ -1061,8 +1783,7 @@
       "pdfUrl": "https://arxiv.org/pdf/1706.03762",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "bert",
@@ -1078,8 +1799,8 @@
     ],
     "level": "进阶",
     "summary": "同时参考词语前后的上下文，学习用于语言理解的表示。",
-    "overview": "BERT 使用多层 Transformer 编码器进行语言预训练。原论文通过掩码语言模型与下一句预测任务学习双向上下文表示，再在下游任务上微调。它主要提供对输入文本的表示，而不是按原始训练方式逐词生成长文本。文本分类、词元标注和抽取式问答可以使用不同的输出头。[1]",
-    "mechanism": "输入由词元、位置和句段嵌入构成，编码器中的自注意力允许每个词元参考左右上下文。掩码任务要求模型根据其余内容恢复被遮盖的词。微调时保留预训练主体，并根据任务读取句级或词元级表示。[1]",
+    "overview": "BERT 使用多层 Transformer 编码器进行语言预训练。原论文通过掩码语言模型与下一句预测任务学习双向上下文表示，再在下游任务上微调。它主要提供对输入文本的表示，而不是按原始训练方式逐词生成长文本。文本分类、词元标注和抽取式问答可以使用不同的输出头。[1] Q1 视觉 Transformer 综述在背景中明确介绍 BERT：它在无标签文本上预训练 Transformer，并通过双向上下文建立语言表示。[2]",
+    "mechanism": "输入由词元、位置和句段嵌入构成，编码器中的自注意力允许每个词元参考左右上下文。掩码任务要求模型根据其余内容恢复被遮盖的词。微调时保留预训练主体，并根据任务读取句级或词元级表示。[1] 综述在讨论 BERT 目标时，说明通过可见元素预测被遮蔽元素的学习形式；其视觉扩展示例 iGPT 将同类掩码目标用于图像序列，须与原始文本 BERT 区分。[2]",
     "architecture": [
       {
         "name": "输入表示",
@@ -1131,9 +1852,42 @@
         "url": "https://aclanthology.org/N19-1423/",
         "pdfUrl": "https://arxiv.org/pdf/1810.04805",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Survey on Vision Transformer",
+        "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+        "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "onlineYear": 2022,
+        "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。",
+        "id": 2,
+        "journalKey": "tpami"
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "transfer-learning",
+      "self-supervised"
+    ],
+    "paradigms": [
+      "transfer-learning",
+      "self-supervised"
+    ],
+    "originalFigureSource": {
       "src": "assets/figures/dl-bert.png",
       "caption": "原论文 BERT 预训练与微调流程",
       "figureNumber": "Figure 1",
@@ -1143,8 +1897,7 @@
       "pdfUrl": "https://arxiv.org/pdf/1810.04805",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "gpt",
@@ -1160,8 +1913,8 @@
     ],
     "level": "进阶",
     "summary": "只根据已有上下文预测下一个词元，连续重复形成文本。",
-    "overview": "GPT 路线使用带因果掩码的 Transformer 解码器进行生成式预训练。早期报告研究先预测文本中的下一词元，再针对具体任务微调；后续 GPT-3 论文进一步研究用提示中的任务说明和示例进行少样本学习。本条介绍公开论文中的结构与训练思想，不推断后续未公开产品的内部配置。[1][2]",
-    "mechanism": "模型将已经出现的词元映射为表示，每层通过因果自注意力和前馈网络更新它们。当前位置只能读取自身及之前的内容，最后投影为下一词元的概率分布。生成时选出词元、追加到上下文，再继续预测，形成自回归过程。[1][2]",
+    "overview": "GPT 路线使用带因果掩码的 Transformer 解码器进行生成式预训练。早期报告研究先预测文本中的下一词元，再针对具体任务微调；后续 GPT-3 论文进一步研究用提示中的任务说明和示例进行少样本学习。本条介绍公开论文中的结构与训练思想，不推断后续未公开产品的内部配置。[1][2] Q1 综述在 Transformer 发展背景中讨论 GPT-3 的大规模语言预训练与不更新参数即可进行的任务适应；这一补充对应 GPT 家族中的 GPT-3，不泛指后续所有版本。[3]",
+    "mechanism": "模型将已经出现的词元映射为表示，每层通过因果自注意力和前馈网络更新它们。当前位置只能读取自身及之前的内容，最后投影为下一词元的概率分布。生成时选出词元、追加到上下文，再继续预测，形成自回归过程。[1][2] 综述还在 iGPT 示例中解释了 GPT-2 式解码器块及用于自回归条件化的注意力掩码，展示语言模型结构向图像序列建模的迁移。[3]",
     "architecture": [
       {
         "name": "词元输入",
@@ -1224,10 +1977,44 @@
         "url": "https://arxiv.org/abs/2005.14165",
         "pdfUrl": "https://arxiv.org/pdf/2005.14165",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Survey on Vision Transformer",
+        "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+        "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "onlineYear": 2022,
+        "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。",
+        "id": 3,
+        "journalKey": "tpami"
       }
     ],
     "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。",
+    "capabilities": [
+      "few-shot",
+      "zero-shot",
+      "transfer-learning",
+      "self-supervised",
+      "generative-modeling"
+    ],
+    "paradigms": [
+      "transfer-learning",
+      "self-supervised"
+    ]
   },
   {
     "id": "vit",
@@ -1243,8 +2030,8 @@
     ],
     "level": "进阶",
     "summary": "把图像切成小块，将这些图像块当成一段序列来理解。",
-    "overview": "ViT 将图像划分为固定大小的小块，把每块映射为向量，加入位置信息后送入 Transformer 编码器。原论文表明，在大规模预训练及迁移设置下，直接使用图像块序列也能获得有效的视觉表示。它减少了传统卷积结构中的局部先验，因此训练数据规模和预训练策略非常关键。[1]",
-    "mechanism": "每个图像块先展平并线性投影，序列中可加入用于分类的可学习词元。多层自注意力在图像块之间交换信息，前馈层更新各位置表示，最后读取分类表示。块大小决定序列长度，也影响细节保留与计算成本。[1]",
+    "overview": "ViT 将图像划分为固定大小的小块，把每块映射为向量，加入位置信息后送入 Transformer 编码器。原论文表明，在大规模预训练及迁移设置下，直接使用图像块序列也能获得有效的视觉表示。它减少了传统卷积结构中的局部先验，因此训练数据规模和预训练策略非常关键。[1] Q1 综述将 ViT 列为使用纯 Transformer 处理图像分类的代表方法：把图像切成块，将图块序列交给 Transformer 学习整幅图像的表示。[2]",
+    "mechanism": "每个图像块先展平并线性投影，序列中可加入用于分类的可学习词元。多层自注意力在图像块之间交换信息，前馈层更新各位置表示，最后读取分类表示。块大小决定序列长度，也影响细节保留与计算成本。[1] 综述的骨干网络部分讨论 ViT 的图块表示、Transformer 块堆叠及预训练规模与视觉归纳偏置之间的关系。[2]",
     "architecture": [
       {
         "name": "图像分块",
@@ -1297,9 +2084,63 @@
         "url": "https://arxiv.org/abs/2010.11929",
         "pdfUrl": "https://arxiv.org/pdf/2010.11929",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Survey on Vision Transformer",
+        "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+        "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "onlineYear": 2022,
+        "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。",
+        "id": 2,
+        "journalKey": "tpami"
       }
     ],
     "figure": {
+      "src": "assets/figures/q1-dl-extra-vit.png",
+      "caption": "ViT 的图像分块、线性映射与 Transformer 编码器。图取自 TPAMI 综述 Fig. 5，综述注明原图来源为 Dosovitskiy 等。",
+      "figureNumber": "Fig. 5",
+      "paperTitle": "A Survey on Vision Transformer",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2022.3152247",
+      "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+      "page": 5,
+      "license": "© 综述作者 / IEEE；原图另见综述引用 [15] Dosovitskiy et al.。未将作者可读版本视为开放许可。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "review",
+      "note": "固定使用作者 2022-02-23 的 TPAMI 接收版 v5，第 5 页 Fig. 5；直接裁取原图，未重绘。图中包括分类 token、位置嵌入与编码器。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "originalFigureSource": {
       "src": "assets/figures/dl-vit.png",
       "caption": "原论文 ViT 图像分块与 Transformer 编码器结构",
       "figureNumber": "Figure 1",
@@ -1309,8 +2150,7 @@
       "pdfUrl": "https://arxiv.org/pdf/2010.11929",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "swin",
@@ -1326,8 +2166,8 @@
     ],
     "level": "进阶",
     "summary": "先在局部窗口里计算注意力，再移动窗口让区域之间交换信息。",
-    "overview": "Swin Transformer 是具有层次结构的视觉 Transformer。它限制注意力主要在局部窗口内计算，并在相邻模块中移动窗口边界，让原本不同窗口中的图像块发生联系。随网络深入，图像块合并形成多尺度特征，使该结构更容易作为检测、分割等视觉任务的通用骨干。[1]",
-    "mechanism": "图像先变成图像块嵌入；一个模块在固定窗口内执行注意力，下一个模块使用移位窗口连接邻近区域。阶段间通过图像块合并降低空间分辨率并增加特征宽度。在固定窗口大小下，局部注意力避免了整图全注意力的平方成本。[1]",
+    "overview": "Swin Transformer 是具有层次结构的视觉 Transformer。它限制注意力主要在局部窗口内计算，并在相邻模块中移动窗口边界，让原本不同窗口中的图像块发生联系。随网络深入，图像块合并形成多尺度特征，使该结构更容易作为检测、分割等视觉任务的通用骨干。[1] Q1 视觉 Transformer 综述将 Swin 作为引入局部信息及分层视觉表示的代表网络，并与标准 ViT 作比较。[2]",
+    "mechanism": "图像先变成图像块嵌入；一个模块在固定窗口内执行注意力，下一个模块使用移位窗口连接邻近区域。阶段间通过图像块合并降低空间分辨率并增加特征宽度。在固定窗口大小下，局部注意力避免了整图全注意力的平方成本。[1] Swin 在局部窗口中计算注意力，通过移位窗口建立跨窗口连接；综述还把它列入采用金字塔式层级结构的视觉 Transformer。[2]",
     "architecture": [
       {
         "name": "图像块嵌入",
@@ -1380,10 +2220,41 @@
         "url": "https://arxiv.org/abs/2103.14030",
         "pdfUrl": "https://arxiv.org/pdf/2103.14030",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Survey on Vision Transformer",
+        "authors": "Kai Han, Yunhe Wang, Hanting Chen, Xinghao Chen, Jianyuan Guo, Zhenhua Liu, Yehui Tang, An Xiao, Chunjing Xu, Yixing Xu, Zhaohui Yang, Yiman Zhang, Dacheng Tao",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(1):87–110",
+        "url": "https://doi.org/10.1109/TPAMI.2022.3152247",
+        "pdfUrl": "https://arxiv.org/pdf/2012.12556v5",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "onlineYear": 2022,
+        "pdfVersion": "作者于 2022-02-23 发布的 TPAMI 接收版本 v5；正式期刊卷期为 2023 年。固定该版本，避免后续 v6 新增内容与正式刊期混用。",
+        "id": 2,
+        "journalKey": "tpami"
       }
     ],
     "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。",
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ]
   },
   {
     "id": "gcn",
@@ -1399,8 +2270,8 @@
     ],
     "level": "进阶",
     "summary": "把一个节点及其邻居的信息合并，学习带连接关系的表示。",
-    "overview": "GCN 将卷积思想用于由节点和边组成的数据。Kipf 与 Welling 的模型使用局部一阶近似构造传播规则，将节点特征与归一化的图邻接关系结合。多层网络使节点逐步接收更远邻居的信息，原论文主要研究图上的半监督节点分类，即只有部分节点拥有训练标签。[1]",
-    "mechanism": "先给图加入节点自身的连接，再根据节点度对邻接矩阵归一化。每层用该传播矩阵汇总邻居特征，经过可学习线性变换与非线性函数。损失只在有标签节点上计算，而无标签节点也可通过图结构参与信息传播。[1]",
+    "overview": "GCN 将卷积思想用于由节点和边组成的数据。Kipf 与 Welling 的模型使用局部一阶近似构造传播规则，将节点特征与归一化的图邻接关系结合。多层网络使节点逐步接收更远邻居的信息，原论文主要研究图上的半监督节点分类，即只有部分节点拥有训练标签。[1] Q1 期刊综述从谱方法和邻域聚合两种角度解释 GCN，并将其与注意力加权的图网络区分。[2]",
+    "mechanism": "先给图加入节点自身的连接，再根据节点度对邻接矩阵归一化。每层用该传播矩阵汇总邻居特征，经过可学习线性变换与非线性函数。损失只在有标签节点上计算，而无标签节点也可通过图结构参与信息传播。[1] 综述第 V-A 节给出加入自环后的邻接矩阵及对称度归一化，再对邻居特征进行加权聚合和线性变换。[2]",
     "architecture": [
       {
         "name": "图与特征",
@@ -1453,10 +2324,40 @@
         "url": "https://arxiv.org/abs/1609.02907",
         "pdfUrl": "https://arxiv.org/pdf/1609.02907",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Comprehensive Survey on Graph Neural Networks",
+        "authors": "Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, Philip S. Yu",
+        "year": 2021,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "32",
+        "issue": "1",
+        "pages": "4–24",
+        "doi": "10.1109/TNNLS.2020.2978386",
+        "url": "https://doi.org/10.1109/TNNLS.2020.2978386",
+        "pdfUrl": "https://research-repository.griffith.edu.au/server/api/core/bitstreams/7023780a-73fc-4eb2-9130-454761377669/content",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "出版信息对应 IEEE TNNLS 正式期刊论文；全文链接是 Griffith Research Online 收录的作者接收稿，含机构封面。",
+        "id": 2,
+        "journalKey": "tnnls"
       }
     ],
     "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。",
+    "capabilities": [
+      "graph-learning"
+    ],
+    "paradigms": []
   },
   {
     "id": "gat",
@@ -1472,8 +2373,8 @@
     ],
     "level": "进阶",
     "summary": "让节点根据当前特征决定各个邻居应该占多大权重。",
-    "overview": "GAT 在图的邻域传播中引入注意力。节点不再只按预设的归一化规则汇总邻居，而是通过可学习的注意力函数为不同邻居计算权重。原论文使用多头图注意力，并讨论了已知图上的传导学习以及未见图上的归纳学习。注意力仍限制在图给出的邻接关系中。[1]",
-    "mechanism": "节点特征先做线性投影，目标节点与各邻居的表示共同得到注意力分数，再在邻域内归一化。加权求和产生新节点表示，多头结果可以拼接或平均。权重表达模型的聚合选择，但不能直接证明真实因果重要性。[1]",
+    "overview": "GAT 在图的邻域传播中引入注意力。节点不再只按预设的归一化规则汇总邻居，而是通过可学习的注意力函数为不同邻居计算权重。原论文使用多头图注意力，并讨论了已知图上的传导学习以及未见图上的归纳学习。注意力仍限制在图给出的邻接关系中。[1] Q1 期刊综述将 GAT 归入图卷积相关的空间方法，说明邻居的相对贡献由可学习注意力决定。[2]",
+    "mechanism": "节点特征先做线性投影，目标节点与各邻居的表示共同得到注意力分数，再在邻域内归一化。加权求和产生新节点表示，多头结果可以拼接或平均。权重表达模型的聚合选择，但不能直接证明真实因果重要性。[1] 综述第 V-B 节描述了对相连节点计算注意力分数、在邻域内用 softmax 归一化，并结合多个注意力头的过程。[2]",
     "architecture": [
       {
         "name": "节点投影",
@@ -1525,9 +2426,41 @@
         "url": "https://arxiv.org/abs/1710.10903",
         "pdfUrl": "https://arxiv.org/pdf/1710.10903",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Comprehensive Survey on Graph Neural Networks",
+        "authors": "Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, Philip S. Yu",
+        "year": 2021,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "32",
+        "issue": "1",
+        "pages": "4–24",
+        "doi": "10.1109/TNNLS.2020.2978386",
+        "url": "https://doi.org/10.1109/TNNLS.2020.2978386",
+        "pdfUrl": "https://research-repository.griffith.edu.au/server/api/core/bitstreams/7023780a-73fc-4eb2-9130-454761377669/content",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "出版信息对应 IEEE TNNLS 正式期刊论文；全文链接是 Griffith Research Online 收录的作者接收稿，含机构封面。",
+        "id": 2,
+        "journalKey": "tnnls"
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "graph-learning"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/dl-gat.png",
       "caption": "原论文图注意力计算与多头邻域聚合",
       "figureNumber": "Figure 1",
@@ -1537,8 +2470,7 @@
       "pdfUrl": "https://arxiv.org/pdf/1710.10903",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "autoencoder",
@@ -1607,11 +2539,29 @@
         "venue": "Science",
         "url": "https://doi.org/10.1126/science.1127647",
         "pdfUrl": "",
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "science",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       }
     ],
     "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。",
+    "capabilities": [
+      "self-supervised",
+      "anomaly-detection",
+      "clustering-reduction"
+    ],
+    "paradigms": [
+      "self-supervised"
+    ]
   },
   {
     "id": "vae",
@@ -1627,8 +2577,8 @@
     ],
     "level": "进阶",
     "summary": "学习一个可采样的潜在分布，再用解码器把样本变回数据。",
-    "overview": "VAE 为连续潜变量生成模型提供可扩展的变分学习方法。编码网络近似给定数据后的潜变量分布，解码网络描述从潜变量生成数据的过程。与普通自编码器相比，它不仅要求重构，还约束近似后验与先验之间的关系。原论文通过重参数化让随机采样过程可以有效参与梯度优化。[1]",
-    "mechanism": "编码器输出潜变量分布的参数，如高斯分布的均值与尺度。通过固定噪声与可学习变换产生潜变量，再经解码器重构。训练优化证据下界，其中同时包含数据拟合项和分布正则项；生成时可以直接从先验采样。[1]",
+    "overview": "VAE 为连续潜变量生成模型提供可扩展的变分学习方法。编码网络近似给定数据后的潜变量分布，解码网络描述从潜变量生成数据的过程。与普通自编码器相比，它不仅要求重构，还约束近似后验与先验之间的关系。原论文通过重参数化让随机采样过程可以有效参与梯度优化。[1] Q1 扩散综述将 VAE 与扩散模型放在同一生成建模框架下比较：二者都涉及潜在表示及基于似然下界的学习，但 VAE 的编码映射可学习，并通常采用较低维潜空间。[2]",
+    "mechanism": "编码器输出潜变量分布的参数，如高斯分布的均值与尺度。通过固定噪声与可学习变换产生潜变量，再经解码器重构。训练优化证据下界，其中同时包含数据拟合项和分布正则项；生成时可以直接从先验采样。[1] 综述第 2.4 节指出，VAE 从学习到的潜在表示生成数据，这与标准像素空间扩散通过固定加噪过程破坏数据的做法存在区别。[2]",
     "architecture": [
       {
         "name": "概率编码",
@@ -1681,10 +2631,39 @@
         "url": "https://arxiv.org/abs/1312.6114",
         "pdfUrl": "https://arxiv.org/pdf/1312.6114",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Diffusion Models in Vision: A Survey",
+        "authors": "Florinel-Alin Croitoru, Vlad Hondru, Radu Tudor Ionescu, Mubarak Shah",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(9):10850–10869",
+        "url": "https://doi.org/10.1109/TPAMI.2023.3261988",
+        "pdfUrl": "https://arxiv.org/pdf/2209.04747",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "tpami"
       }
     ],
     "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。",
+    "capabilities": [
+      "data-augmentation",
+      "self-supervised",
+      "generative-modeling"
+    ],
+    "paradigms": [
+      "self-supervised"
+    ]
   },
   {
     "id": "gan",
@@ -1700,8 +2679,8 @@
     ],
     "level": "进阶",
     "summary": "让生成器制造样本、判别器区分真假，在相互竞争中改进。",
-    "overview": "GAN 同时训练生成器与判别器。生成器将随机噪声变成候选样本，判别器区分真实数据和生成数据，两者通过对抗目标更新。原论文把这一过程写成极小极大博弈，并分析理想条件下生成分布与数据分布一致的情形。实际有限网络和有限优化并不自动满足这一理想结果。[1]",
-    "mechanism": "训练时先用真实样本和生成样本更新判别器，再利用判别器提供的梯度更新生成器。生成器不需要逐像素对应的重构目标，而是学习让样本更像数据分布。推理时一般只需保留生成器，从噪声直接产生样本。[1]",
+    "overview": "GAN 同时训练生成器与判别器。生成器将随机噪声变成候选样本，判别器区分真实数据和生成数据，两者通过对抗目标更新。原论文把这一过程写成极小极大博弈，并分析理想条件下生成分布与数据分布一致的情形。实际有限网络和有限优化并不自动满足这一理想结果。[1] Q1 视觉扩散综述在第 2.4 节比较了 GAN 与扩散模型，涉及对抗目标、潜空间及采样过程的差异。[2]",
+    "mechanism": "训练时先用真实样本和生成样本更新判别器，再利用判别器提供的梯度更新生成器。生成器不需要逐像素对应的重构目标，而是学习让样本更像数据分布。推理时一般只需保留生成器，从噪声直接产生样本。[1] 该综述讨论了 GAN 潜空间中的语义方向：改变特定潜在表示可能改变生成图像的视觉属性，这也是研究潜空间编辑和生成式增强的一条基础思路。[2]",
     "architecture": [
       {
         "name": "随机输入",
@@ -1754,10 +2733,37 @@
         "url": "https://arxiv.org/abs/1406.2661",
         "pdfUrl": "https://arxiv.org/pdf/1406.2661",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Diffusion Models in Vision: A Survey",
+        "authors": "Florinel-Alin Croitoru, Vlad Hondru, Radu Tudor Ionescu, Mubarak Shah",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(9):10850–10869",
+        "url": "https://doi.org/10.1109/TPAMI.2023.3261988",
+        "pdfUrl": "https://arxiv.org/pdf/2209.04747",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "tpami"
       }
     ],
     "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。",
+    "capabilities": [
+      "computer-vision",
+      "data-augmentation",
+      "generative-modeling"
+    ],
+    "paradigms": []
   },
   {
     "id": "ddpm",
@@ -1773,8 +2779,8 @@
     ],
     "level": "进阶",
     "summary": "先学习如何去掉不同强度的噪声，再从噪声一步步生成样本。",
-    "overview": "DDPM 将生成过程写成反向的逐步去噪。前向过程不断向真实数据加入高斯噪声，使其逐渐接近简单噪声分布；反向过程由神经网络学习。原论文研究了变分目标和去噪得分匹配之间的联系，并通过简化训练目标学习噪声预测，实现高质量图像生成。[1]",
-    "mechanism": "训练时随机选择一个噪声时间步，根据已知公式给数据加噪，让网络预测噪声或等价的去噪信息。生成时从随机噪声开始，按反向转移逐步更新。经典 DDPM 需要多次网络计算，训练时间步与实际采样步数应明确区分。[1]",
+    "overview": "DDPM 将生成过程写成反向的逐步去噪。前向过程不断向真实数据加入高斯噪声，使其逐渐接近简单噪声分布；反向过程由神经网络学习。原论文研究了变分目标和去噪得分匹配之间的联系，并通过简化训练目标学习噪声预测，实现高质量图像生成。[1] Q1 视觉扩散综述将 DDPM 列为扩散建模的主要框架之一，并梳理其图像生成、条件生成和图像转换应用。[2]",
+    "mechanism": "训练时随机选择一个噪声时间步，根据已知公式给数据加噪，让网络预测噪声或等价的去噪信息。生成时从随机噪声开始，按反向转移逐步更新。经典 DDPM 需要多次网络计算，训练时间步与实际采样步数应明确区分。[1] 综述第 2.1 节解释了逐步加噪的前向过程与学习得到的反向去噪过程；第 3.1.1 节讨论 Ho 等人的噪声预测训练形式。[2]",
     "architecture": [
       {
         "name": "前向加噪",
@@ -1827,9 +2833,38 @@
         "url": "https://proceedings.neurips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html",
         "pdfUrl": "https://arxiv.org/pdf/2006.11239",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Diffusion Models in Vision: A Survey",
+        "authors": "Florinel-Alin Croitoru, Vlad Hondru, Radu Tudor Ionescu, Mubarak Shah",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(9):10850–10869",
+        "url": "https://doi.org/10.1109/TPAMI.2023.3261988",
+        "pdfUrl": "https://arxiv.org/pdf/2209.04747",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "tpami"
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "computer-vision",
+      "data-augmentation",
+      "generative-modeling"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/dl-ddpm.png",
       "caption": "原论文扩散模型的前向加噪与反向去噪过程",
       "figureNumber": "Figure 2",
@@ -1839,8 +2874,7 @@
       "pdfUrl": "https://arxiv.org/pdf/2006.11239",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "latent-diffusion",
@@ -1856,8 +2890,8 @@
     ],
     "level": "进阶",
     "summary": "先把图像压缩，再在较小的潜空间里完成扩散生成。",
-    "overview": "潜扩散模型先训练自编码器，将图像映射到较低维的潜在表示，再在这个空间中训练扩散模型。它旨在降低直接处理高分辨率像素的成本，同时保留重要视觉内容。原论文还通过交叉注意力注入文本等条件，使同一个生成框架能够支持多种条件图像合成任务。[1]",
-    "mechanism": "编码器负责压缩真实图像，去噪网络在潜空间中预测噪声，条件编码通过交叉注意力影响生成过程。采样完成后，解码器将去噪后的潜变量恢复成图像。整体质量同时取决于压缩器和扩散模型，两者的误差都会影响最终结果。[1]",
+    "overview": "潜扩散模型先训练自编码器，将图像映射到较低维的潜在表示，再在这个空间中训练扩散模型。它旨在降低直接处理高分辨率像素的成本，同时保留重要视觉内容。原论文还通过交叉注意力注入文本等条件，使同一个生成框架能够支持多种条件图像合成任务。[1] Q1 视觉扩散综述把 Latent Diffusion Models 纳入视觉扩散方法，并讨论在压缩表示中执行扩散、再映射回图像的思路。[2]",
+    "mechanism": "编码器负责压缩真实图像，去噪网络在潜空间中预测噪声，条件编码通过交叉注意力影响生成过程。采样完成后，解码器将去噪后的潜变量恢复成图像。整体质量同时取决于压缩器和扩散模型，两者的误差都会影响最终结果。[1] 潜空间扩散将生成过程的一部分放入编码器得到的低维表示中，最后经解码恢复图像；综述把这类方法与像素空间扩散作了对照。[2]",
     "architecture": [
       {
         "name": "感知压缩",
@@ -1910,9 +2944,38 @@
         "url": "https://arxiv.org/abs/2112.10752",
         "pdfUrl": "https://arxiv.org/pdf/2112.10752",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Diffusion Models in Vision: A Survey",
+        "authors": "Florinel-Alin Croitoru, Vlad Hondru, Radu Tudor Ionescu, Mubarak Shah",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(9):10850–10869",
+        "url": "https://doi.org/10.1109/TPAMI.2023.3261988",
+        "pdfUrl": "https://arxiv.org/pdf/2209.04747",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "tpami"
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "computer-vision",
+      "data-augmentation",
+      "generative-modeling"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/dl-latent-diffusion.png",
       "caption": "原论文潜空间扩散及交叉注意力条件注入结构",
       "figureNumber": "Figure 3",
@@ -1922,8 +2985,7 @@
       "pdfUrl": "https://arxiv.org/pdf/2112.10752",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "mamba",
@@ -1939,8 +3001,8 @@
     ],
     "level": "前沿",
     "summary": "根据当前输入决定哪些历史信息值得继续保存在状态中。",
-    "overview": "Mamba 将选择机制引入结构化状态空间模型，使部分状态更新参数随输入变化。模型通过有限维状态传递历史信息，并结合适合硬件的扫描算法处理长序列。论文于 2023 年公开预印本并发表于 COLM 2024；本条年份采用正式发表年份。其块结构结合局部卷积、选择性状态空间运算与门控。[1]",
-    "mechanism": "输入经过投影和局部卷积后，参与决定状态空间层的选择性参数。状态沿序列更新，把对任务有用的信息传下去；另一路门控调节输出。它避免标准全注意力逐对比较所有位置，但历史信息仍需压缩进有限大小的状态。[1]",
+    "overview": "Mamba 将选择机制引入结构化状态空间模型，使部分状态更新参数随输入变化。模型通过有限维状态传递历史信息，并结合适合硬件的扫描算法处理长序列。论文于 2023 年公开预印本并发表于 COLM 2024；本条年份采用正式发表年份。其块结构结合局部卷积、选择性状态空间运算与门控。[1] Q1 时间序列综述将基础 Mamba 与后续时间序列变体分开讨论，并用结构图比较 H3、门控 MLP 和 Mamba 模块。[2]",
+    "mechanism": "输入经过投影和局部卷积后，参与决定状态空间层的选择性参数。状态沿序列更新，把对任务有用的信息传下去；另一路门控调节输出。它避免标准全注意力逐对比较所有位置，但历史信息仍需压缩进有限大小的状态。[1] 综述第 4.5.2 节说明，Mamba 让部分状态空间参数依赖输入，并通过 GPU 扫描等实现方式处理选择性状态更新。[2]",
     "architecture": [
       {
         "name": "输入投影",
@@ -1993,9 +3055,69 @@
         "url": "https://proceedings.colm.cc/paper_files/paper/2024/hash/12564fe3900e4e2cefb52d4b4ad40625-Abstract-Conference.html",
         "pdfUrl": "https://arxiv.org/pdf/2312.00752",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A comprehensive survey of deep learning for time series forecasting: architectural diversity and open challenges",
+        "authors": "Jongseon Kim, Hyungjoon Kim, HyunGi Kim, Dongjun Lee, Sungroh Yoon",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review",
+        "volume": "58",
+        "article": "216",
+        "doi": "10.1007/s10462-025-11223-9",
+        "url": "https://doi.org/10.1007/s10462-025-11223-9",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11223-9.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "artificial-intelligence-review"
       }
     ],
     "figure": {
+      "src": "assets/figures/q1-audit-mamba-review.png",
+      "caption": "Q1 综述图 14：H3、门控 MLP 与 Mamba 模块的结构关系。",
+      "figureNumber": "Fig. 14",
+      "paperTitle": "A comprehensive survey of deep learning for time series forecasting: architectural diversity and open challenges",
+      "sourceUrl": "https://doi.org/10.1007/s10462-025-11223-9",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11223-9.pdf",
+      "page": 56,
+      "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/。论文未在该图图注注明另外的权利限制。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "review",
+      "note": "直接提取自 Springer 正式期刊 PDF 第 56 页的嵌入图像，保留完整 Fig. 14，未重绘。左、中两部分是 H3 和门控 MLP 的比较，右侧才是 Mamba 模块；这是综述对基础 Mamba 的结构说明，不是某个时间序列应用变体，也不是 Mamba 原始论文发表图。",
+      "extraction": {
+        "pdfPage": 56,
+        "xref": 3050,
+        "pixels": [
+          1418,
+          602
+        ],
+        "method": "Embedded image extraction; converted to PNG without drawing or content changes"
+      }
+    },
+    "figureNote": "",
+    "capabilities": [
+      "time-series"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/dl-mamba.png",
       "caption": "原论文 H3、门控 MLP 与 Mamba 模块对比",
       "figureNumber": "Figure 3",
@@ -2005,8 +3127,7 @@
       "pdfUrl": "https://arxiv.org/pdf/2312.00752",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "mamba2",
@@ -2022,8 +3143,8 @@
     ],
     "level": "前沿",
     "summary": "通过状态空间与特定注意力形式的联系，改进 Mamba 的计算结构。",
-    "overview": "Mamba-2 来自关于状态空间对偶性的研究。论文用结构化矩阵联系状态空间模型和特定形式的注意力，并据此设计更适合高效计算的 SSD 层与 Mamba-2 模块。这里的联系具有特定数学条件，不能简化为所有 Transformer 都与所有状态空间模型完全相同。[1]",
-    "mechanism": "核心 SSD 运算采用更受约束的状态结构，把序列计算组织为可高效执行的分块操作。模块在输入投影时并行产生多个所需分量，减少原先顺序依赖，并加入归一化等设计。最终仍通过状态或等价的矩阵计算实现序列信息混合。[1]",
+    "overview": "Mamba-2 来自关于状态空间对偶性的研究。论文用结构化矩阵联系状态空间模型和特定形式的注意力，并据此设计更适合高效计算的 SSD 层与 Mamba-2 模块。这里的联系具有特定数学条件，不能简化为所有 Transformer 都与所有状态空间模型完全相同。[1] Q1 期刊综述在 Mamba-2 专节中介绍状态空间对偶（SSD），用它建立结构化状态空间模型与某些注意力计算之间的联系。[2]",
+    "mechanism": "核心 SSD 运算采用更受约束的状态结构，把序列计算组织为可高效执行的分块操作。模块在输入投影时并行产生多个所需分量，减少原先顺序依赖，并加入归一化等设计。最终仍通过状态或等价的矩阵计算实现序列信息混合。[1] 该节用半可分矩阵表示状态空间序列变换，并说明 Mamba-2 如何通过分块矩阵乘法组织计算，使已有的硬件优化更容易用于状态空间模型。[2]",
     "architecture": [
       {
         "name": "并行投影",
@@ -2075,9 +3196,38 @@
         "url": "https://proceedings.mlr.press/v235/dao24a.html",
         "pdfUrl": "https://arxiv.org/pdf/2405.21060",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Survey of Mamba",
+        "authors": "Haohao Qu, Liangbo Ning, Rui An, Wenqi Fan, Tyler Derr, Hui Liu, Xin Xu, Qing Li",
+        "year": 2026,
+        "venue": "ACM Transactions on Intelligent Systems and Technology 17(5), Article 116:1–43",
+        "url": "https://doi.org/10.1145/3819582",
+        "pdfUrl": "https://dl.acm.org/doi/pdf/10.1145/3819582",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "scope": "review",
+        "publishedDate": "2026-07-23",
+        "id": 2,
+        "journalKey": "acm-tist"
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "time-series"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/dl-mamba2.png",
       "caption": "原论文 Mamba 与 Mamba-2 并行模块对比",
       "figureNumber": "Figure 6",
@@ -2087,8 +3237,7 @@
       "pdfUrl": "https://arxiv.org/pdf/2405.21060",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "fno",
@@ -2105,8 +3254,8 @@
     ],
     "level": "前沿",
     "summary": "在频域里学习场与场之间的关系，用于一类方程的快速预测。",
-    "overview": "FNO 学习的是函数到函数的映射，例如由初始条件或材料参数场预测解场。它在 Fourier 空间参数化积分核，使网络可以通过全局频率分量交换信息。原论文研究 Burgers 方程、Darcy 流和 Navier–Stokes 方程。模型的目标是学习一族问题的映射，不能仅理解为给一个离散点预测一个数值。[1]",
-    "mechanism": "输入先提升到较高通道维度，随后多次执行 Fourier 变换、保留并学习部分频率模式、逆变换以及局部分支组合。最后将特征投影到解场。跨分辨率使用的能力需要在兼容的区域、离散表示和数据分布条件下验证。[1]",
+    "overview": "FNO 学习的是函数到函数的映射，例如由初始条件或材料参数场预测解场。它在 Fourier 空间参数化积分核，使网络可以通过全局频率分量交换信息。原论文研究 Burgers 方程、Darcy 流和 Navier–Stokes 方程。模型的目标是学习一族问题的映射，不能仅理解为给一个离散点预测一个数值。[1] JMLR 的 Q1 期刊论文将 FNO 作为神经算子的具体参数化方式，讨论学习函数空间之间的映射及偏微分方程求解算子的代理建模。[2]",
+    "mechanism": "输入先提升到较高通道维度，随后多次执行 Fourier 变换、保留并学习部分频率模式、逆变换以及局部分支组合。最后将特征投影到解场。跨分辨率使用的能力需要在兼容的区域、离散表示和数据分布条件下验证。[1] 论文第 4.4 节把积分核放到傅里叶空间中参数化：先对输入函数作傅里叶变换，在频域使用可学习的系数变换，再通过逆变换回到原空间，并与网络其他运算组合。[2]",
     "architecture": [
       {
         "name": "特征提升",
@@ -2159,9 +3308,58 @@
         "url": "https://openreview.net/forum?id=c8P9NQVtmnO",
         "pdfUrl": "https://arxiv.org/pdf/2010.08895",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Neural Operator: Learning Maps Between Function Spaces With Applications to PDEs",
+        "authors": "Nikola Kovachki, Zongyi Li, Burigede Liu, Kamyar Azizzadenesheli, Kaushik Bhattacharya, Andrew Stuart, Anima Anandkumar",
+        "year": 2023,
+        "venue": "Journal of Machine Learning Research 24(89):1–97",
+        "url": "https://jmlr.org/papers/v24/21-1524.html",
+        "pdfUrl": "https://jmlr.org/papers/volume24/21-1524/21-1524.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 期刊理论与方法扩展",
+        "scope": "variant",
+        "id": 2,
+        "journalKey": "jmlr"
       }
     ],
     "figure": {
+      "src": "assets/figures/q1-dl-extra-fno.png",
+      "caption": "FNO 的整体映射与 Fourier 层：输入提升 P、多层频域积分变换、输出投影 Q；下图展开 Fourier 变换、频域权重 R、逆变换及局部分支 W。",
+      "figureNumber": "Fig. 5",
+      "paperTitle": "Neural Operator: Learning Maps Between Function Spaces With Applications to PDEs",
+      "sourceUrl": "https://jmlr.org/papers/v24/21-1524.html",
+      "pdfUrl": "https://jmlr.org/papers/volume24/21-1524/21-1524.pdf",
+      "page": 22,
+      "license": "CC BY 4.0；© 2023 Nikola Kovachki et al.；https://creativecommons.org/licenses/by/4.0/",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "variant",
+      "note": "JMLR 正式期刊 PDF 第 22 页 Fig. 5，包含 (a)(b) 两个原图面板。来源为 Neural Operator 的期刊理论与方法扩展，明确标为扩展版本，未冒称 ICLR 原稿图。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "scientific-ml"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/dl-fno.png",
       "caption": "原论文神经算子总体结构与 Fourier 层",
       "figureNumber": "Figure 2",
@@ -2171,8 +3369,7 @@
       "pdfUrl": "https://arxiv.org/pdf/2010.08895",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "deeponet",
@@ -2242,10 +3439,26 @@
         "venue": "Nature Machine Intelligence",
         "url": "https://www.nature.com/articles/s42256-021-00302-5",
         "pdfUrl": "https://arxiv.org/pdf/1910.03193",
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "nature-machine-intelligence",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "scientific-ml"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/dl-deeponet.png",
       "caption": "原论文 DeepONet 输入、训练数据与分支/主干结构",
       "figureNumber": "Figure 1",
@@ -2255,8 +3468,7 @@
       "pdfUrl": "https://arxiv.org/pdf/1910.03193",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "pinn",
@@ -2326,11 +3538,25 @@
         "venue": "Journal of Computational Physics",
         "url": "https://doi.org/10.1016/j.jcp.2018.10.045",
         "pdfUrl": "",
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "jcp",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "PHYSICS, MATHEMATICAL",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6254&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       }
     ],
     "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。",
+    "capabilities": [
+      "scientific-ml"
+    ],
+    "paradigms": []
   },
   {
     "id": "maml",
@@ -2346,8 +3572,8 @@
     ],
     "level": "前沿",
     "summary": "在许多相关任务上学习一个容易微调的共同起点。",
-    "overview": "MAML 是训练方法，可以配合能够通过梯度优化的多种网络，而不是一套固定神经网络结构。它在多个训练任务上学习参数初始化，使模型在新任务上只需少量样本和少数梯度更新，就有机会获得较好的泛化。原论文涵盖小样本分类、回归以及强化学习实验。[1]",
-    "mechanism": "每个任务先从共同初始化出发，在支持数据上进行内层更新；再使用该任务的另一部分数据评价更新后的模型。外层优化让初始参数朝着“更新后表现更好”的方向变化。完整 MAML 需要对内层更新求导，训练开销因此增加。[1]",
+    "overview": "MAML 是训练方法，可以配合能够通过梯度优化的多种网络，而不是一套固定神经网络结构。它在多个训练任务上学习参数初始化，使模型在新任务上只需少量样本和少数梯度更新，就有机会获得较好的泛化。原论文涵盖小样本分类、回归以及强化学习实验。[1] Q1 期刊综述将 MAML 归为基于优化的元学习：它跨多个任务学习初始化，使新任务能通过少量梯度更新适应。[2]",
+    "mechanism": "每个任务先从共同初始化出发，在支持数据上进行内层更新；再使用该任务的另一部分数据评价更新后的模型。外层优化让初始参数朝着“更新后表现更好”的方向变化。完整 MAML 需要对内层更新求导，训练开销因此增加。[1] 综述第 5.5 节具体区分了任务内的参数更新与跨任务的元目标，并说明完整 MAML 需要对内部更新继续求导。[2]",
     "architecture": [
       {
         "name": "任务采样",
@@ -2400,10 +3626,59 @@
         "url": "https://proceedings.mlr.press/v70/finn17a.html",
         "pdfUrl": "https://proceedings.mlr.press/v70/finn17a/finn17a.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A survey of deep meta-learning",
+        "authors": "Mike Huisman, Jan N. van Rijn, Aske Plaat",
+        "year": 2021,
+        "venue": "Artificial Intelligence Review 54:4483–4541",
+        "url": "https://doi.org/10.1007/s10462-021-10004-4",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-021-10004-4.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "artificial-intelligence-review"
       }
     ],
-    "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figure": {
+      "src": "assets/figures/q1-learning-maml-review.png",
+      "caption": "Q1 综述图 24：MAML 学习一个能快速适应多个任务的初始化。",
+      "figureNumber": "Fig. 24",
+      "paperTitle": "A survey of deep meta-learning",
+      "sourceUrl": "https://doi.org/10.1007/s10462-021-10004-4",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-021-10004-4.pdf",
+      "page": 37,
+      "license": "综述文章采用 CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；第三方原图权利以图注与原文说明为准。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "review",
+      "note": "提取自 Springer 正式期刊 PDF，第 37 页（期刊第 4519 页）。这是综述收录的 MAML 学习示意图，原图注明来源 Finn et al. (2017)；不是该综述首次提出 MAML，也不是网络结构图。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "few-shot",
+      "meta-learning"
+    ],
+    "paradigms": [
+      "meta-learning"
+    ]
   },
   {
     "id": "reptile",
@@ -2419,8 +3694,8 @@
     ],
     "level": "前沿",
     "summary": "反复在一个任务上训练几步，再让共同起点靠近训练后的参数。",
-    "overview": "Reptile 是一阶元学习算法，可与 MLP、CNN、Transformer 等可训练网络结合。它反复采样任务，在任务内执行若干优化步骤，然后把共享初始化向任务训练后的参数移动。论文同时分析一阶 MAML 与 Reptile，因此本条把它作为学习策略收录，不将其误称为新的网络骨干。[1]",
-    "mechanism": "先复制当前初始化，在一个任务的数据上进行多步训练，得到任务特定参数。外层利用训练前后参数的差值更新共享起点。多步内层更新及不同小批次的关系是其元学习行为的重要部分；它也不意味着完全不需要任务划分和目标域验证。[1]",
+    "overview": "Reptile 是一阶元学习算法，可与 MLP、CNN、Transformer 等可训练网络结合。它反复采样任务，在任务内执行若干优化步骤，然后把共享初始化向任务训练后的参数移动。论文同时分析一阶 MAML 与 Reptile，因此本条把它作为学习策略收录，不将其误称为新的网络骨干。[1] Q1 期刊综述第 5.8 节将 Reptile 归为寻找良好初始化的优化式元学习方法：反复抽取任务、执行任务训练，再把初始化向训练后的参数移动。[2]",
+    "mechanism": "先复制当前初始化，在一个任务的数据上进行多步训练，得到任务特定参数。外层利用训练前后参数的差值更新共享起点。多步内层更新及不同小批次的关系是其元学习行为的重要部分；它也不意味着完全不需要任务划分和目标域验证。[1] Reptile 的外层更新依赖任务适应前后的参数差，不需要像完整 MAML 那样对整个内部优化轨迹求导；批量任务时可平均这些更新方向。[2]",
     "architecture": [
       {
         "name": "任务选择",
@@ -2473,10 +3748,59 @@
         "url": "https://arxiv.org/abs/1803.02999",
         "pdfUrl": "https://arxiv.org/pdf/1803.02999",
         "publicationType": "预印本"
+      },
+      {
+        "title": "A survey of deep meta-learning",
+        "authors": "Mike Huisman, Jan N. van Rijn, Aske Plaat",
+        "year": 2021,
+        "venue": "Artificial Intelligence Review 54:4483–4541",
+        "url": "https://doi.org/10.1007/s10462-021-10004-4",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-021-10004-4.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "artificial-intelligence-review"
       }
     ],
-    "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figure": {
+      "src": "assets/figures/q1-learning-reptile-review.png",
+      "caption": "Q1 综述图 26：Reptile 初始化在不同任务的最优参数之间逐步移动。",
+      "figureNumber": "Fig. 26",
+      "paperTitle": "A survey of deep meta-learning",
+      "sourceUrl": "https://doi.org/10.1007/s10462-021-10004-4",
+      "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-021-10004-4.pdf",
+      "page": 42,
+      "license": "综述文章采用 CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；第三方原图权利以图注与原文说明为准。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "review",
+      "note": "提取自 Springer 正式期刊 PDF，第 42 页（期刊第 4524 页）。图注注明改编自 Nichol et al. (2018)；scope=review，作为综述中的学习过程示意图，未冒充 Reptile 原始论文架构。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "few-shot",
+      "meta-learning"
+    ],
+    "paradigms": [
+      "meta-learning"
+    ]
   },
   {
     "id": "clip",
@@ -2492,8 +3816,8 @@
     ],
     "level": "进阶",
     "summary": "把图片与文字映射到同一表示空间，比较它们是否描述同一内容。",
-    "overview": "CLIP 使用成对的图像与文本进行对比学习，同时训练图像编码器和文本编码器。模型通过匹配正确配对、区分不匹配内容，学习可迁移的视觉与语言表示。原论文还把类别名称写成文本提示，用图文相似度实现零样本分类。它提供的是匹配表示，并不是直接生成文字的图像描述模型。[1]",
-    "mechanism": "一个批次中的图像和文本分别经过各自编码器，得到归一化特征。训练提高真实图文配对的相似度，降低其他组合的相似度。推理时可以用文本检索图片，或把候选类别写成描述，与图片表示逐一比较。[1]",
+    "overview": "CLIP 使用成对的图像与文本进行对比学习，同时训练图像编码器和文本编码器。模型通过匹配正确配对、区分不匹配内容，学习可迁移的视觉与语言表示。原论文还把类别名称写成文本提示，用图文相似度实现零样本分类。它提供的是匹配表示，并不是直接生成文字的图像描述模型。[1] Q1 视觉语言综述把 CLIP 作为图像—文本预训练与零样本视觉预测的重要代表，描述了利用自然语言类别描述连接预训练知识与新任务的方式。[2]",
+    "mechanism": "一个批次中的图像和文本分别经过各自编码器，得到归一化特征。训练提高真实图文配对的相似度，降低其他组合的相似度。推理时可以用文本检索图片，或把候选类别写成描述，与图片表示逐一比较。[1] CLIP 的图像和文本编码器通过对比目标学习匹配的表示；零样本分类比较输入图像与各类别文本描述的嵌入相似度。该综述也区分零样本直接使用与后续提示调优、特征适配等迁移方法。[2]",
     "architecture": [
       {
         "name": "图像编码",
@@ -2546,9 +3870,42 @@
         "url": "https://proceedings.mlr.press/v139/radford21a.html",
         "pdfUrl": "https://arxiv.org/pdf/2103.00020",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Vision-Language Models for Vision Tasks: A Survey",
+        "authors": "Jingyi Zhang, Jiaxing Huang, Sheng Jin, Shijian Lu",
+        "year": 2024,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 46(8):5625–5644",
+        "url": "https://doi.org/10.1109/TPAMI.2024.3369699",
+        "pdfUrl": "https://arxiv.org/pdf/2304.00685",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "tpami"
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "zero-shot",
+      "transfer-learning",
+      "multimodal-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "originalFigureSource": {
       "src": "assets/figures/dl-clip.png",
       "caption": "原论文 CLIP 对比预训练与零样本图文分类流程",
       "figureNumber": "Figure 1",
@@ -2558,8 +3915,7 @@
       "pdfUrl": "https://arxiv.org/pdf/2103.00020",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "yolo",
@@ -2575,8 +3931,8 @@
     ],
     "level": "入门",
     "summary": "用一个网络从整张图同时预测物体的位置和类别。",
-    "overview": "原始 YOLO 将目标检测写成统一的回归问题，用一次网络计算预测图像中的边界框和类别。图像被划分为网格，各网格根据目标中心位置承担预测责任。这里专门介绍 CVPR 2016 的 YOLOv1；后续以 YOLO 命名的版本来自不同作者与实现，其骨干、损失和检测头需要单独核对。[1]",
-    "mechanism": "卷积网络从整图提取特征，输出每个网格的框位置、置信度与类别信息。训练同时优化定位和分类相关目标，推理阶段结合置信度与非极大值抑制筛选预测框。单次网络计算简化了检测流程，但网格责任分配也带来表达限制。[1]",
+    "overview": "原始 YOLO 将目标检测写成统一的回归问题，用一次网络计算预测图像中的边界框和类别。图像被划分为网格，各网格根据目标中心位置承担预测责任。这里专门介绍 CVPR 2016 的 YOLOv1；后续以 YOLO 命名的版本来自不同作者与实现，其骨干、损失和检测头需要单独核对。[1] Q1 目标检测综述将初代 YOLO 描述为把检测统一成从图像到边界框及类别概率的回归问题，并介绍后续 YOLOv2 / YOLO9000。[2]",
+    "mechanism": "卷积网络从整图提取特征，输出每个网格的框位置、置信度与类别信息。训练同时优化定位和分类相关目标，推理阶段结合置信度与非极大值抑制筛选预测框。单次网络计算简化了检测流程，但网格责任分配也带来表达限制。[1] 综述的 YOLO 小节说明初代模型将图像划分为网格，每个网格预测类别概率、边界框与置信度，省去单独生成候选区域的阶段；后续版本的具体结构需分别查看其论文。[2]",
     "architecture": [
       {
         "name": "整图输入",
@@ -2629,9 +3985,37 @@
         "url": "https://openaccess.thecvf.com/content_cvpr_2016/html/Redmon_You_Only_Look_CVPR_2016_paper.html",
         "pdfUrl": "https://arxiv.org/pdf/1506.02640",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Deep Learning for Generic Object Detection: A Survey",
+        "authors": "Li Liu, Wanli Ouyang, Xiaogang Wang, Paul Fieguth, Jie Chen, Xinwang Liu, Matti Pietikäinen",
+        "year": 2020,
+        "venue": "International Journal of Computer Vision 128:261–318",
+        "url": "https://doi.org/10.1007/s11263-019-01247-4",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s11263-019-01247-4.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "id": 2,
+        "journalKey": "ijcv"
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "computer-vision",
+      "object-detection"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/dl-yolo.png",
       "caption": "原论文 YOLOv1 卷积检测网络结构",
       "figureNumber": "Figure 3",
@@ -2641,8 +4025,7 @@
       "pdfUrl": "https://arxiv.org/pdf/1506.02640",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "sam",
@@ -2658,8 +4041,8 @@
     ],
     "level": "进阶",
     "summary": "根据点、框等提示，从图像中生成对应目标的分割掩码。",
-    "overview": "SAM 面向可提示的图像分割：用户给出点、框或已有掩码等提示，模型产生与之相符的分割结果。原论文提出提示式任务、分割模型和数据采集流程，并构建大规模分割数据。本条限定为 2023 年的 SAM，不把后续面向视频的版本结构混入初代模型。[1]",
-    "mechanism": "图像编码器先计算整张图的表示，提示编码器把点、框或掩码变成提示特征，轻量掩码解码器融合两者生成结果。同一图像表示可以被多个提示复用。对于含义不明确的提示，模型可以返回多个候选掩码及质量估计。[1]",
+    "overview": "SAM 面向可提示的图像分割：用户给出点、框或已有掩码等提示，模型产生与之相符的分割结果。原论文提出提示式任务、分割模型和数据采集流程，并构建大规模分割数据。本条限定为 2023 年的 SAM，不把后续面向视频的版本结构混入初代模型。[1] Nature Communications 的 Q1 医学应用论文明确介绍 SAM 是可由点或边界框指定目标的提示式分割方法，并说明直接应用到医学图像时需要考虑领域差异。[2]",
+    "mechanism": "图像编码器先计算整张图的表示，提示编码器把点、框或掩码变成提示特征，轻量掩码解码器融合两者生成结果。同一图像表示可以被多个提示复用。对于含义不明确的提示，模型可以返回多个候选掩码及质量估计。[1] MedSAM 论文明确说明它沿用 SAM 的图像编码器、提示编码器和掩码解码器三部分结构，再对医学数据进行适配；这一来源用于解释共享架构，不把 MedSAM 的训练设置当成原始 SAM 的设置。[2]",
     "architecture": [
       {
         "name": "图像编码器",
@@ -2712,9 +4095,41 @@
         "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html",
         "pdfUrl": "https://arxiv.org/pdf/2304.02643",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Segment anything in medical images",
+        "authors": "Jun Ma, Yuting He, Feifei Li, Lin Han, Chenyu You, Bo Wang",
+        "year": 2024,
+        "venue": "Nature Communications 15:654",
+        "url": "https://doi.org/10.1038/s41467-024-44824-z",
+        "pdfUrl": "https://www.nature.com/articles/s41467-024-44824-z.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用与衍生方法来源：MedSAM",
+        "scope": "application",
+        "id": 2,
+        "journalKey": "nature-communications"
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "originalFigureSource": {
       "src": "assets/figures/dl-sam.png",
       "caption": "原论文提示式分割任务、SAM 模型与数据流程",
       "figureNumber": "Figure 1",
@@ -2724,8 +4139,7 @@
       "pdfUrl": "https://arxiv.org/pdf/2304.02643",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "dit",
@@ -2741,8 +4155,8 @@
     ],
     "level": "前沿",
     "summary": "用 Transformer 处理带噪潜变量中的图像块，替换常见的 U-Net 去噪骨干。",
-    "overview": "DiT 研究以 Transformer 作为扩散模型的去噪网络。原论文在潜空间扩散框架中，将带噪图像潜变量分块，送入 Transformer，并比较不同条件注入方式及模型规模。它保留扩散的生成过程，改变的是负责预测去噪信息的网络骨干，不是完全替代扩散机制。[1]",
-    "mechanism": "带噪潜变量被切成图像块并嵌入为序列，Transformer 模块结合时间步和类别等条件更新表示，再把输出还原为潜空间中的噪声或相关预测。论文重点研究了自适应归一化等条件设计，以及宽度、深度和词元数量的扩展。[1]",
+    "overview": "DiT 研究以 Transformer 作为扩散模型的去噪网络。原论文在潜空间扩散框架中，将带噪图像潜变量分块，送入 Transformer，并比较不同条件注入方式及模型规模。它保留扩散的生成过程，改变的是负责预测去噪信息的网络骨干，不是完全替代扩散机制。[1] Q1 扩散增强综述设有 DiT 专节，将它描述为用 Transformer 块构建去噪网络的扩散模型架构，并讨论图块序列处理方式。[2]",
+    "mechanism": "带噪潜变量被切成图像块并嵌入为序列，Transformer 模块结合时间步和类别等条件更新表示，再把输出还原为潜空间中的噪声或相关预测。论文重点研究了自适应归一化等条件设计，以及宽度、深度和词元数量的扩展。[1] 该节说明 DiT 将空间输入切成图块并线性嵌入，使用含自注意力的 Transformer 块处理序列，结合扩散时间步与条件信息，再通过输出层恢复空间布局。[2]",
     "architecture": [
       {
         "name": "潜变量分块",
@@ -2795,9 +4209,39 @@
         "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Peebles_Scalable_Diffusion_Models_with_Transformers_ICCV_2023_paper.html",
         "pdfUrl": "https://arxiv.org/pdf/2212.09748",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Advances in diffusion models for image data augmentation: a review of methods, models, evaluation metrics and future research directions",
+        "authors": "Panagiotis Alimisis, Ioannis Mademlis, Panagiotis Radoglou-Grammatikis, Panagiotis Sarigiannidis, Georgios Th. Papadopoulos",
+        "year": 2025,
+        "venue": "Artificial Intelligence Review 58:112",
+        "url": "https://doi.org/10.1007/s10462-025-11116-x",
+        "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-025-11116-x.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "scope": "review",
+        "id": 2,
+        "journalKey": "artificial-intelligence-review"
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "computer-vision",
+      "data-augmentation",
+      "generative-modeling"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/dl-dit.png",
       "caption": "原论文 DiT 潜空间去噪结构与条件模块",
       "figureNumber": "Figure 3",
@@ -2807,8 +4251,7 @@
       "pdfUrl": "https://arxiv.org/pdf/2212.09748",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "graphsage",
@@ -2824,8 +4267,8 @@
     ],
     "level": "进阶",
     "summary": "学习如何采样和汇总邻居，让新节点也能获得表示。",
-    "overview": "GraphSAGE 学习一个从节点属性及其局部邻域生成表示的函数，而不是只为训练图中的每个节点单独保存一个向量。它通过邻域采样与可学习聚合器，在训练后为未见节点或新图生成嵌入。原论文比较了多种聚合方式，并在归纳节点分类等任务中检验这一框架。[1]",
-    "mechanism": "对目标节点逐层采样固定数量的邻居，先计算外层节点表示，再逐层向目标聚合。每层把邻居信息与节点自身表示结合，再做变换和归一化。采样控制了一次计算涉及的图规模，但也会引入随机性并丢失部分邻域信息。[1]",
+    "overview": "GraphSAGE 学习一个从节点属性及其局部邻域生成表示的函数，而不是只为训练图中的每个节点单独保存一个向量。它通过邻域采样与可学习聚合器，在训练后为未见节点或新图生成嵌入。原论文比较了多种聚合方式，并在归纳节点分类等任务中检验这一框架。[1] Q1 期刊综述指出，GraphSAGE 通过采样固定数量的邻居，控制邻域聚合时的计算规模。[2]",
+    "mechanism": "对目标节点逐层采样固定数量的邻居，先计算外层节点表示，再逐层向目标聚合。每层把邻居信息与节点自身表示结合，再做变换和归一化。采样控制了一次计算涉及的图规模，但也会引入随机性并丢失部分邻域信息。[1] 综述第 V-B 节用采样邻域与聚合函数表示 GraphSAGE 的更新，并讨论均值、求和或最大值等聚合形式。[2]",
     "architecture": [
       {
         "name": "邻域采样",
@@ -2877,9 +4320,41 @@
         "url": "https://arxiv.org/abs/1706.02216",
         "pdfUrl": "https://arxiv.org/pdf/1706.02216",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Comprehensive Survey on Graph Neural Networks",
+        "authors": "Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, Philip S. Yu",
+        "year": 2021,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "32",
+        "issue": "1",
+        "pages": "4–24",
+        "doi": "10.1109/TNNLS.2020.2978386",
+        "url": "https://doi.org/10.1109/TNNLS.2020.2978386",
+        "pdfUrl": "https://research-repository.griffith.edu.au/server/api/core/bitstreams/7023780a-73fc-4eb2-9130-454761377669/content",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "出版信息对应 IEEE TNNLS 正式期刊论文；全文链接是 Griffith Research Online 收录的作者接收稿，含机构封面。",
+        "id": 2,
+        "journalKey": "tnnls"
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "graph-learning"
+    ],
+    "paradigms": [],
+    "originalFigureSource": {
       "src": "assets/figures/dl-graphsage.png",
       "caption": "原论文 GraphSAGE 邻域采样与聚合流程",
       "figureNumber": "Figure 1",
@@ -2889,8 +4364,7 @@
       "pdfUrl": "https://arxiv.org/pdf/1706.02216",
       "license": "原图版权归作者或出版方；用于论文结构的学术解读",
       "verified": true
-    },
-    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+    }
   },
   {
     "id": "kan",
@@ -2906,8 +4380,8 @@
     ],
     "level": "前沿",
     "summary": "让连接边学习一元函数，再把这些函数的输出相加组合。",
-    "overview": "KAN 受 Kolmogorov–Arnold 表示定理启发，用可学习的一元函数构造网络。在论文的主要实现中，边上的函数通过样条参数化，节点对输入函数值求和，与常见 MLP 中固定激活函数和线性权重的组织方式不同。论文于 2024 年公开，并发表于 ICLR 2025；理论动机不等于任何任务上都优于 MLP。[1]",
-    "mechanism": "一层 KAN 对每条输入输出连接学习一个一元函数，将同一输出节点收到的函数值相加。多层组合获得更复杂映射，网格细化可以增加样条表示能力。训练后还可研究剪枝和符号化近似，但获得简洁表达式需要额外检验。[1]",
+    "overview": "KAN 受 Kolmogorov–Arnold 表示定理启发，用可学习的一元函数构造网络。在论文的主要实现中，边上的函数通过样条参数化，节点对输入函数值求和，与常见 MLP 中固定激活函数和线性权重的组织方式不同。论文于 2024 年公开，并发表于 ICLR 2025；理论动机不等于任何任务上都优于 MLP。[1] Nature Machine Intelligence 的 Q1 衍生研究在理论背景中明确介绍 KAN：它在连接边上设置可学习的一元函数，并通过组合这些函数表达多变量关系。[2]",
+    "mechanism": "一层 KAN 对每条输入输出连接学习一个一元函数，将同一输出节点收到的函数值相加。多层组合获得更复杂映射，网格细化可以增加样条表示能力。训练后还可研究剪枝和符号化近似，但获得简洁表达式需要额外检验。[1] 该文的 KAN 小节说明下一层节点由各条输入边的一元函数输出求和得到，并指出原始 KAN 使用 B 样条参数化。论文自身提出的 KA-GNN 进一步研究傅里叶基函数；二者在这里明确区分。[2]",
     "architecture": [
       {
         "name": "边函数",
@@ -2960,10 +4434,37 @@
         "url": "https://arxiv.org/abs/2404.19756",
         "pdfUrl": "https://arxiv.org/pdf/2404.19756",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Kolmogorov–Arnold graph neural networks for molecular property prediction",
+        "authors": "Longlong Li, Yipeng Zhang, Guanghui Wang, Kelin Xia",
+        "year": 2025,
+        "venue": "Nature Machine Intelligence 7:1346–1354",
+        "url": "https://doi.org/10.1038/s42256-025-01087-7",
+        "pdfUrl": "https://www.nature.com/articles/s42256-025-01087-7.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 衍生模型来源：KA-GNN；含原始 KAN 理论介绍",
+        "scope": "variant",
+        "id": 2,
+        "journalKey": "nature-machine-intelligence"
       }
     ],
     "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。",
+    "capabilities": [
+      "tabular-learning",
+      "scientific-ml"
+    ],
+    "paradigms": []
   },
   {
     "id": "moe",
@@ -2979,8 +4480,8 @@
     ],
     "level": "前沿",
     "summary": "准备多个专家网络，每次只激活其中少数几个来处理输入。",
-    "overview": "稀疏 MoE 层由多个专家子网络和一个路由器组成。路由器为每个输入选择少量专家，使总参数容量与每次实际参与的计算不必同步增加。2017 年论文研究可训练稀疏门控；DeepSeek-V3 技术报告则给出了结合 MoE 与其他结构的大模型实例，二者的路由与负载平衡细节不能直接等同。[1][2]",
-    "mechanism": "路由器从输入表示得到专家分数，选择少量专家计算结果，再按权重组合。训练还需避免负载过分集中，并处理专家之间的数据通信。现代语言模型常把 MoE 放入部分前馈模块；总参数量、激活参数量和实际推理成本是不同概念。[1][2]",
+    "overview": "稀疏 MoE 层由多个专家子网络和一个路由器组成。路由器为每个输入选择少量专家，使总参数容量与每次实际参与的计算不必同步增加。2017 年论文研究可训练稀疏门控；DeepSeek-V3 技术报告则给出了结合 MoE 与其他结构的大模型实例，二者的路由与负载平衡细节不能直接等同。[1][2] JMLR 的 Q1 期刊论文以 Switch Transformer 研究稀疏 MoE：不同输入经路由选择不同专家参数，从而区分模型总参数规模与每个输入实际使用的计算。[3]",
+    "mechanism": "路由器从输入表示得到专家分数，选择少量专家计算结果，再按权重组合。训练还需避免负载过分集中，并处理专家之间的数据通信。现代语言模型常把 MoE 放入部分前馈模块；总参数量、激活参数量和实际推理成本是不同概念。[1][2] 论文先给出按路由分数组合所选专家输出的 MoE 形式，再介绍 Switch 的单专家路由。单专家选择是这一具体变体的设计，不代表所有 MoE 都只能选择一个专家。[3]",
     "architecture": [
       {
         "name": "路由评分",
@@ -3043,10 +4544,55 @@
         "url": "https://arxiv.org/abs/2412.19437",
         "pdfUrl": "https://arxiv.org/pdf/2412.19437",
         "publicationType": "预印本"
+      },
+      {
+        "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+        "authors": "William Fedus, Barret Zoph, Noam Shazeer",
+        "year": 2022,
+        "venue": "Journal of Machine Learning Research 23(120):1–39",
+        "url": "https://jmlr.org/papers/v23/21-0998.html",
+        "pdfUrl": "https://jmlr.org/papers/volume23/21-0998/21-0998.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 稀疏 MoE 方法来源：Switch Transformer",
+        "scope": "variant",
+        "id": 3,
+        "journalKey": "jmlr"
       }
     ],
-    "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figure": {
+      "src": "assets/figures/q1-dl-extra-moe.png",
+      "caption": "Switch Transformer 的稀疏专家编码器块：路由器为每个 token 选取一个前馈专家，并用路由权重缩放输出。该图表示 top-1 Switch 变体。",
+      "figureNumber": "Fig. 2",
+      "paperTitle": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+      "sourceUrl": "https://jmlr.org/papers/v23/21-0998.html",
+      "pdfUrl": "https://jmlr.org/papers/volume23/21-0998/21-0998.pdf",
+      "page": 4,
+      "license": "CC BY 4.0；© 2022 William Fedus, Barret Zoph and Noam Shazeer；https://creativecommons.org/licenses/by/4.0/",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "variant",
+      "note": "JMLR 正式期刊 PDF 第 4 页 Fig. 2。图中展示四个前馈专家与两个示例 token 的独立路由；top-1 是 Switch 的选择，不应推广为所有 MoE 的定义。"
+    },
+    "figureNote": "",
+    "capabilities": [],
+    "paradigms": []
   },
   {
     "id": "dinov2",
@@ -3062,8 +4608,8 @@
     ],
     "level": "前沿",
     "summary": "通过大规模自监督训练，获得可迁移到多种视觉任务的图像表示。",
-    "overview": "DINOv2 研究在经过整理的大规模图像数据上学习通用视觉特征。它结合自监督训练目标、稳定训练技术与知识蒸馏，训练 ViT 并得到不同规模的模型。这里的“无监督”主要指不依赖人工语义标签的预训练目标，不表示数据收集、筛选和训练流程不需要设计。[1]",
-    "mechanism": "教师和学生网络从图像的不同视图学习一致表示，训练同时关注图像级及图像块级信息。教师参数按训练过程更新，所得大模型还可以蒸馏到较小网络。下游可以冻结特征并训练简单预测头，也可以针对任务进行适配。[1]",
+    "overview": "DINOv2 研究在经过整理的大规模图像数据上学习通用视觉特征。它结合自监督训练目标、稳定训练技术与知识蒸馏，训练 ViT 并得到不同规模的模型。这里的“无监督”主要指不依赖人工语义标签的预训练目标，不表示数据收集、筛选和训练流程不需要设计。[1] Nature Methods 的 Q1 应用研究把 DINOv2 用于无标签细胞图像的形态学表征学习，并把它作为结合不同自监督目标的方法进行训练与比较。[2]",
+    "mechanism": "教师和学生网络从图像的不同视图学习一致表示，训练同时关注图像级及图像块级信息。教师参数按训练过程更新，所得大模型还可以蒸馏到较小网络。下游可以冻结特征并训练简单预测头，也可以针对任务进行适配。[1] 论文明确说明 DINOv2 结合 DINO 的知识蒸馏思路与 iBOT 的掩码学习机制，并在方法部分报告教师网络动量、温度等训练设置；这些是细胞图像应用的设置，不替代 DINOv2 原始预训练配置。[2]",
     "architecture": [
       {
         "name": "多视图输入",
@@ -3116,9 +4662,1962 @@
         "url": "https://openreview.net/forum?id=a68SUt6zFt",
         "pdfUrl": "https://arxiv.org/pdf/2304.07193",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Advancing morphological profiling with self-supervised learning through comparative insights into representation learning of cellular perturbations",
+        "authors": "Walid M. Abdelmoula, Tomé Albuquerque, Steffen Jaensch, Pushpak Pati, Michiel Van Dyck, Samantha J. Allen, Litao Zhang, Tommaso Mansi, Rui Liao",
+        "year": 2026,
+        "venue": "Nature Methods 23:2181–2194",
+        "url": "https://doi.org/10.1038/s41592-026-03270-z",
+        "pdfUrl": "https://www.nature.com/articles/s41592-026-03270-z.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 应用与比较研究来源：细胞形态学表征",
+        "scope": "application",
+        "publishedDate": "2026-10-29",
+        "id": 2,
+        "journalKey": "nature-methods"
       }
     ],
     "figure": null,
-    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。",
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "transfer-learning",
+      "self-supervised"
+    ],
+    "paradigms": [
+      "transfer-learning",
+      "self-supervised"
+    ]
+  },
+  {
+    "id": "dann",
+    "name": "DANN",
+    "fullName": "Domain-Adversarial Neural Network",
+    "category": "dl",
+    "family": "领域适应",
+    "year": 2016,
+    "tags": [
+      "迁移学习",
+      "无监督领域适应",
+      "对抗训练",
+      "计算机视觉"
+    ],
+    "level": "进阶",
+    "summary": "让特征保留分类信息，同时弱化源域与目标域之间的差异。",
+    "overview": "DANN 面向源域有标签、目标域没有标签的领域适应：例如训练图片与实际采集图片来自不同环境，但任务的类别体系相同。它把分类学习和领域对抗放入同一个网络，寻找既能区分类别、又不容易暴露数据来源的表示。这里收录的是 2016 年 JMLR 期刊论文。[1]",
+    "mechanism": "特征提取器同时连接标签预测器和领域判别器。标签预测器使用源域标签学习任务；领域判别器判断特征来自源域还是目标域。梯度反转层在前向传播时保持输入不变，反向传播时把领域梯度乘以负系数，使特征提取器与领域判别器形成对抗，联合优化分类能力与领域不变性。[1]",
+    "architecture": [
+      {
+        "name": "共享特征提取器",
+        "description": "把源域和目标域输入映射到同一特征空间。"
+      },
+      {
+        "name": "标签预测器",
+        "description": "依靠有标签的源域样本学习目标任务。"
+      },
+      {
+        "name": "领域判别器",
+        "description": "接收两个域的特征，预测样本来自哪个域。"
+      },
+      {
+        "name": "梯度反转层",
+        "description": "把领域判别梯度反向传给特征提取器，形成对抗训练。"
+      }
+    ],
+    "strengths": [
+      "只需要源域任务标签，能利用目标域无标签样本",
+      "领域适应模块可以接入常见神经网络",
+      "任务损失与领域损失在同一训练流程中优化"
+    ],
+    "limitations": [
+      "通常要求源域与目标域共享类别体系",
+      "只对齐整体分布时，可能把不同类别错误混合",
+      "需要目标域数据参与训练，不能直接等同于域泛化"
+    ],
+    "useCases": [
+      "不同成像环境之间的图像分类适应",
+      "源设备有标注、目标设备标注不足的识别任务",
+      "同类别跨数据集迁移的领域适应基线"
+    ],
+    "inputs": "带类别标签的源域样本，以及无类别标签的目标域样本",
+    "outputs": "适应目标域的特征表示与类别预测",
+    "complexity": "中",
+    "dataNeed": "源域有标签；目标域有无标签数据",
+    "related": [
+      "cnn",
+      "resnet",
+      "meta-transfer-hard"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Domain-Adversarial Training of Neural Networks",
+        "authors": "Yaroslav Ganin, Evgeniya Ustinova, Hana Ajakan, Pascal Germain, Hugo Larochelle, François Laviolette, Mario Marchand, Victor Lempitsky",
+        "year": 2016,
+        "venue": "Journal of Machine Learning Research 17(59):1–35",
+        "url": "https://jmlr.org/papers/v17/15-239.html",
+        "pdfUrl": "https://jmlr.org/papers/volume17/15-239/15-239.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "journalKey": "jmlr"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-learning-dann.png",
+      "caption": "DANN 原论文图 1：共享特征、标签预测器、领域判别器与梯度反转层。",
+      "figureNumber": "Fig. 1",
+      "paperTitle": "Domain-Adversarial Training of Neural Networks",
+      "sourceUrl": "https://jmlr.org/papers/v17/15-239.html",
+      "pdfUrl": "https://jmlr.org/papers/volume17/15-239/15-239.pdf",
+      "page": 12,
+      "license": "原作者及出版方保留权利；图像复用许可请参照论文，网站代码许可证不适用于此图。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "original",
+      "note": "来自 JMLR 正式论文 PDF，第 12 页；裁切图区域，未重绘。"
+    },
+    "figureNote": "",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "meta-transfer-hard",
+    "name": "MTL · Hard Tasks",
+    "fullName": "Meta-Transfer Learning Through Hard Tasks",
+    "category": "dl",
+    "family": "元学习方法",
+    "year": 2022,
+    "tags": [
+      "元学习",
+      "迁移学习",
+      "小样本",
+      "课程学习",
+      "计算机视觉"
+    ],
+    "level": "高级",
+    "summary": "在预训练网络上学习缩放和平移参数，再用困难任务训练快速适应能力。",
+    "overview": "Meta-Transfer Learning 将大规模预训练的深层视觉表示与小样本元学习结合起来。目标是在只有少量标注的新类别上完成分类，同时避免直接用少量样本更新整个深层网络。TPAMI 期刊版通过困难任务构建元训练批次，把更多学习机会分配给容易混淆的类别组合。[1]",
+    "mechanism": "网络先在基础类别上预训练，随后固定主体权重，学习作用于权重和偏置的 scaling / shifting 参数。元训练使用多个小样本任务，内部步骤适应任务分类器，外部步骤更新可迁移参数；hard-task 元批次根据任务中的困难类别组织后续训练，测试时再用新任务的支持集适应分类器。[1]",
+    "architecture": [
+      {
+        "name": "大规模预训练骨干",
+        "description": "从基础类别学习可迁移的深层视觉特征。"
+      },
+      {
+        "name": "缩放与平移模块",
+        "description": "在固定主体权重上学习轻量的任务适应参数。"
+      },
+      {
+        "name": "任务分类器",
+        "description": "根据每个任务的少量支持样本调整决策边界。"
+      },
+      {
+        "name": "困难任务元批次",
+        "description": "聚焦容易混淆的类别组合，驱动元训练。"
+      }
+    ],
+    "strengths": [
+      "利用已有深层特征，降低从零进行小样本训练的难度",
+      "减少需要适应的主体参数，有助于控制过拟合",
+      "困难任务采样让训练关注当前薄弱的类别组合"
+    ],
+    "limitations": [
+      "仍需要足够的基础类别和预训练数据",
+      "困难任务的定义与采样策略增加训练设计成本",
+      "预训练域与目标域差异大时，固定骨干可能限制适应"
+    ],
+    "useCases": [
+      "每类只有少量图片的新类别识别",
+      "已有视觉预训练网络的小样本任务扩展",
+      "比较元学习、微调和迁移学习的实验基线"
+    ],
+    "inputs": "基础类别训练集，以及按任务组织的少量支持样本与查询样本",
+    "outputs": "适合新任务的分类器与类别预测",
+    "complexity": "高",
+    "dataNeed": "基础类别较多；目标类别标注很少",
+    "related": [
+      "maml",
+      "reptile",
+      "resnet",
+      "prototype-completion"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "few-shot",
+      "meta-learning",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "meta-learning",
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Meta-Transfer Learning Through Hard Tasks",
+        "authors": "Qianru Sun, Yaoyao Liu, Zhaozheng Chen, Tat-Seng Chua, Bernt Schiele",
+        "year": 2022,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 44(3):1443–1456",
+        "url": "https://doi.org/10.1109/TPAMI.2020.3018506",
+        "pdfUrl": "https://lyy.mpi-inf.mpg.de/preprints/Meta_Transfer_Learning_through_Hard_Tasks.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "onlineYear": 2020,
+        "journalKey": "tpami"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-learning-mtl-hard.png",
+      "caption": "期刊论文作者公开稿图 1：预训练、元迁移训练和元测试的三个阶段。",
+      "figureNumber": "Fig. 1",
+      "paperTitle": "Meta-Transfer Learning Through Hard Tasks",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2020.3018506",
+      "pdfUrl": "https://lyy.mpi-inf.mpg.de/preprints/Meta_Transfer_Learning_through_Hard_Tasks.pdf",
+      "page": 3,
+      "license": "原作者及出版方保留权利；图像复用许可请参照论文，网站代码许可证不适用于此图。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "original",
+      "note": "图来自与 TPAMI 期刊论文同题的作者公开稿，PDF 第 3 页；此页码不是期刊印刷页码。保留期刊正式 DOI，未将早期会议论文标为 Q1。"
+    },
+    "figureNote": "",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "prototype-completion",
+    "name": "ProtoComNet",
+    "fullName": "Prototype Completion for Few-Shot Learning",
+    "category": "dl",
+    "family": "元学习方法",
+    "year": 2023,
+    "tags": [
+      "小样本",
+      "元学习",
+      "原型补全",
+      "属性先验",
+      "计算机视觉"
+    ],
+    "level": "高级",
+    "summary": "用部件和属性知识补全少量样本形成的类别原型。",
+    "overview": "ProtoComNet 关注小样本分类中的原型估计问题：少量支持样本的平均特征可能偏离一个类别真正具有代表性的中心。该方法引入类别级部件或属性知识，学习补足支持样本没有体现的信息，再用更完整的原型区分新类别。期刊论文同时研究归纳式和转导式小样本设置。[1]",
+    "mechanism": "方法先从基础类别提取属性或部件的代表性特征，并用属性迁移网络为未见属性推断先验。原型补全网络结合这些先验和支持集的均值原型，预测更完整的类别表示；为降低补全误差，论文还提出利用无标签样本的高斯原型融合策略，把均值原型与补全原型结合后进行分类。[1]",
+    "architecture": [
+      {
+        "name": "预训练特征提取器",
+        "description": "将图像编码到适合类别比较的特征空间。"
+      },
+      {
+        "name": "属性与部件先验",
+        "description": "保存已见属性的代表性特征，并推断未见属性先验。"
+      },
+      {
+        "name": "原型补全网络",
+        "description": "结合支持集原型与先验，补足类别表示。"
+      },
+      {
+        "name": "原型融合与分类",
+        "description": "按具体设置融合原型，再比较查询样本与类别表示。"
+      }
+    ],
+    "strengths": [
+      "直接改善少量样本估计类别中心时的信息不足",
+      "能把已有部件或属性知识用于新类别",
+      "归纳式与转导式设置有清晰的研究入口"
+    ],
+    "limitations": [
+      "需要可用且质量合适的类别属性或部件信息",
+      "错误先验可能使补全原型偏离真实类别",
+      "融合与无标签样本使用方式必须和实验设置匹配"
+    ],
+    "useCases": [
+      "有类别属性描述的细粒度小样本识别",
+      "支持样本难以覆盖类内变化的新类别分类",
+      "研究知识先验如何帮助原型学习"
+    ],
+    "inputs": "少量带标签支持图像、类别部件或属性知识；部分设置另含无标签样本",
+    "outputs": "补全后的类别原型与查询图像类别",
+    "complexity": "高",
+    "dataNeed": "基础类别数据与属性先验；目标类别少量标注",
+    "related": [
+      "meta-transfer-hard",
+      "maml",
+      "ale",
+      "trpn-d"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "few-shot",
+      "meta-learning"
+    ],
+    "paradigms": [
+      "meta-learning",
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Prototype Completion for Few-Shot Learning",
+        "authors": "Baoquan Zhang, Xutao Li, Yunming Ye, Shanshan Feng",
+        "year": 2023,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 45(10):12250–12268",
+        "url": "https://doi.org/10.1109/TPAMI.2023.3277881",
+        "pdfUrl": "https://arxiv.org/pdf/2108.05010",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "pdfVersion": "早期作者预印本；正式出版信息以 DOI 为准",
+        "journalKey": "tpami"
+      }
+    ],
+    "figure": null,
+    "figureNote": "正式 TPAMI 论文与 DOI 已核验；目前取得的公开 PDF 是早期作者预印本，尚未完成与期刊正式图的一致性核验，暂不展示该图。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "trpn-d",
+    "name": "TRPN-D",
+    "fullName": "Transductive Relation-Propagation With Decoupling Training",
+    "category": "dl",
+    "family": "元学习方法",
+    "year": 2022,
+    "tags": [
+      "小样本",
+      "元学习",
+      "转导学习",
+      "图神经网络",
+      "计算机视觉"
+    ],
+    "level": "高级",
+    "summary": "把支持样本与查询样本之间的关系放入图中传播，并分开训练特征和小样本模块。",
+    "overview": "TRPN-D 是转导式小样本分类方法，它在预测时联合利用一批无标签查询样本。方法把支持—查询样本对之间的关系作为建模对象，通过图上的关系传播获得更有区分力的匹配表示，并将特征提取和小样本关系学习解耦训练。[1]",
+    "mechanism": "图中的节点表示支持—查询样本对的关系。网络利用支持样本之间已知的同类与异类关系传播信息，生成关系嵌入并预测查询类别。解耦训练用不同任务训练特征嵌入网络和小样本图模块，以减少两者只适应同一组训练类别的问题；模型因此具有明确的批量查询假设。[1]",
+    "architecture": [
+      {
+        "name": "图像嵌入网络",
+        "description": "提取支持样本和查询样本的视觉表示。"
+      },
+      {
+        "name": "关系节点构建",
+        "description": "以支持—查询样本对为单位构造关系节点。"
+      },
+      {
+        "name": "关系传播图",
+        "description": "根据同类共性和异类差异更新节点表示。"
+      },
+      {
+        "name": "解耦训练与预测",
+        "description": "分开学习特征和小样本模块，再给查询样本分类。"
+      }
+    ],
+    "strengths": [
+      "显式利用样本对关系而非仅比较孤立特征",
+      "能够使用整批查询样本的结构信息",
+      "解耦训练提供了控制特征学习与任务学习关系的途径"
+    ],
+    "limitations": [
+      "转导设置要求联合访问查询批次，部署条件更严格",
+      "构图和关系传播带来额外计算与显存开销",
+      "查询集合类别分布变化可能影响关系传播效果"
+    ],
+    "useCases": [
+      "一次拿到一批无标签新类别图片的小样本分类",
+      "支持样本极少但查询样本之间存在结构的任务",
+      "研究关系网络与图传播在视觉元学习中的作用"
+    ],
+    "inputs": "每类少量带标签支持图像，以及联合处理的无标签查询图像批次",
+    "outputs": "查询样本类别和支持—查询关系表示",
+    "complexity": "高",
+    "dataNeed": "基础类别任务集；目标类别少量支持样本",
+    "related": [
+      "prototype-completion",
+      "maml",
+      "gcn",
+      "meta-transfer-hard"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "few-shot",
+      "meta-learning"
+    ],
+    "paradigms": [
+      "meta-learning",
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Transductive Relation-Propagation With Decoupling Training for Few-Shot Learning",
+        "authors": "Yuqing Ma, Shihao Bai, Wei Liu, Shuo Wang, Yue Yu, Xiao Bai, Xianglong Liu, Meng Wang",
+        "year": 2022,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems 33(11):6652–6664",
+        "url": "https://doi.org/10.1109/TNNLS.2021.3082928",
+        "pdfUrl": "https://vaynelau.github.io/assets/pdf_files/TRPN-D.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "onlineYear": 2021,
+        "journalKey": "tnnls"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-learning-trpn-d.png",
+      "caption": "TRPN-D 期刊原图 2：特征嵌入与小样本图模块的解耦训练流程。",
+      "figureNumber": "Fig. 2",
+      "paperTitle": "Transductive Relation-Propagation With Decoupling Training for Few-Shot Learning",
+      "sourceUrl": "https://doi.org/10.1109/TNNLS.2021.3082928",
+      "pdfUrl": "https://vaynelau.github.io/assets/pdf_files/TRPN-D.pdf",
+      "page": 4,
+      "license": "原作者及出版方保留权利；图像复用许可请参照论文，网站代码许可证不适用于此图。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "original",
+      "note": "作者网站提供的 IEEE 正式排版版本，PDF 第 4 页（期刊第 6655 页）；仅裁切原图区域。"
+    },
+    "figureNote": "",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "latentaugment",
+    "name": "LatentAugment",
+    "fullName": "Data Augmentation via Guided Manipulation of GAN’s Latent Space",
+    "category": "dl",
+    "family": "生成式数据增强",
+    "year": 2025,
+    "tags": [
+      "数据增强",
+      "GAN",
+      "潜空间",
+      "医学影像",
+      "计算机视觉"
+    ],
+    "level": "高级",
+    "summary": "从真实图像出发，在 GAN 潜空间中生成兼顾保真度与差异性的增强样本。",
+    "overview": "LatentAugment 是一种生成式数据增强方法，重点是控制合成样本与真实数据之间的关系。它不只随机抽取 GAN 样本，而是以真实图像为起点，在潜空间中寻找既保持合理内容、又能增加训练数据差异性的方向。TPAMI 正式期刊论文研究了医学图像转换等下游任务。[1]",
+    "mechanism": "方法先将真实图像反演到 StyleGAN2 的潜空间，再通过引导损失优化潜向量。引导项兼顾生成样本的保真度与多样性，在图像、感知或潜在表示等层面控制变化；生成器把调整后的潜码变成增强图像，随后与真实数据共同用于下游训练。[1]",
+    "architecture": [
+      {
+        "name": "GAN 与图像反演",
+        "description": "获得真实图像在生成器潜空间中的起始表示。"
+      },
+      {
+        "name": "潜空间引导",
+        "description": "通过多样性与保真度目标优化潜码。"
+      },
+      {
+        "name": "增强样本生成",
+        "description": "将调整后的潜向量解码为合成训练图像。"
+      },
+      {
+        "name": "下游任务训练",
+        "description": "将增强样本用于后续图像转换等任务。"
+      }
+    ],
+    "strengths": [
+      "以真实图像为锚点，有机会减少完全随机采样的无关变化",
+      "能够显式调节保真度与多样性之间的平衡",
+      "把增强过程与下游网络训练分开，便于比较增强策略"
+    ],
+    "limitations": [
+      "需要质量足够的 GAN 及图像反演过程",
+      "潜空间优化会增加生成训练样本的成本",
+      "合成变化不必然保持所有任务标签，需按具体任务检查"
+    ],
+    "useCases": [
+      "训练数据有限的医学图像转换研究",
+      "比较几何增强与生成式增强的效果",
+      "需要控制合成样本变化范围的视觉训练集扩充"
+    ],
+    "inputs": "真实训练图像、预训练或专门训练的 GAN，以及增强优化目标",
+    "outputs": "用于下游训练的合成增强图像",
+    "complexity": "高",
+    "dataNeed": "足以学习生成分布的真实数据；下游标注视任务而定",
+    "related": [
+      "gan",
+      "vae",
+      "ddpm",
+      "models-genesis"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "data-augmentation",
+      "generative-modeling"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "LatentAugment: Data Augmentation via Guided Manipulation of GAN’s Latent Space",
+        "authors": "Lorenzo Tronchin, Minh H. Vu, Paolo Soda, Tommy Löfstedt",
+        "year": 2025,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 47(12):11519–11533",
+        "url": "https://doi.org/10.1109/TPAMI.2025.3598866",
+        "pdfUrl": "https://arxiv.org/pdf/2307.11375",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "pdfVersion": "早期作者预印本；正式出版信息以 DOI 为准",
+        "journalKey": "tpami"
+      }
+    ],
+    "figure": null,
+    "figureNote": "TPAMI 2025 年正式出版及 DOI 已核验；公开获取到的是 2023 年早期作者预印本，尚未核对期刊正式图，暂不以该预印本图替代 Q1 期刊图。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "models-genesis",
+    "name": "Models Genesis",
+    "fullName": "Generic Autodidactic Models for 3D Medical Imaging",
+    "category": "dl",
+    "family": "自监督预训练",
+    "year": 2021,
+    "tags": [
+      "自监督",
+      "迁移学习",
+      "三维图像",
+      "医学影像",
+      "分割"
+    ],
+    "level": "进阶",
+    "summary": "先学习修复被扰动的三维图像，再把表示迁移到分类与分割。",
+    "overview": "Models Genesis 通过无标签三维医学图像建立可迁移的预训练模型。它把图像恢复作为学习任务：模型看到经过扰动的体积块，并尝试恢复原始内容，从而学习三维解剖结构和图像特征。期刊论文将这些表示用于多个三维分类与分割任务。[1]",
+    "mechanism": "训练首先从无标签 CT 中裁出三维子体积，施加非线性强度变化、局部像素打乱、内部遮挡或外部遮挡等变换；带跳跃连接的编码器—解码器学习恢复原始子体积。迁移到分类任务时使用编码器，迁移到分割任务时可使用整个编码器—解码器，并在目标任务标签上微调。[1]",
+    "architecture": [
+      {
+        "name": "三维子体积采样",
+        "description": "从无标签影像中抽取局部三维训练输入。"
+      },
+      {
+        "name": "组合图像扰动",
+        "description": "生成强度、局部结构和遮挡等恢复任务。"
+      },
+      {
+        "name": "编码器—解码器",
+        "description": "利用跳跃连接和重建目标学习通用三维表示。"
+      },
+      {
+        "name": "下游迁移",
+        "description": "分类使用编码器，分割使用编码器—解码器并微调。"
+      }
+    ],
+    "strengths": [
+      "预训练阶段不需要人工逐体素标注",
+      "保持三维空间信息，适合体积影像表示学习",
+      "同一预训练过程可以服务分类和分割任务"
+    ],
+    "limitations": [
+      "三维训练对显存、数据预处理和计算资源要求较高",
+      "恢复任务学到的特征未必与每个下游目标一致",
+      "跨模态或跨采集协议迁移仍需要独立验证"
+    ],
+    "useCases": [
+      "标注有限的三维影像分类研究",
+      "三维器官或结构分割的预训练初始化",
+      "比较自监督三维预训练与二维自然图像迁移"
+    ],
+    "inputs": "无标签三维影像用于预训练，目标任务标签用于后续微调",
+    "outputs": "三维预训练表示，以及微调后的分类或分割结果",
+    "complexity": "高",
+    "dataNeed": "大量无标签三维数据；较少目标任务标签",
+    "related": [
+      "unet",
+      "autoencoder",
+      "resnet",
+      "dinov2"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "image-segmentation",
+      "self-supervised",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "self-supervised",
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Models Genesis",
+        "authors": "Zongwei Zhou, Vatsal Sodha, Jiaxuan Pang, Michael B. Gotway, Jianming Liang",
+        "year": 2021,
+        "venue": "Medical Image Analysis 67:101840",
+        "url": "https://doi.org/10.1016/j.media.2020.101840",
+        "pdfUrl": "https://arxiv.org/pdf/2004.07882",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "onlineYear": 2020,
+        "pdfVersion": "作者公开的期刊论文稿；正式出版年份以 DOI 记录的 2021 年为准",
+        "journalKey": "medical-image-analysis"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-learning-models-genesis.png",
+      "caption": "Models Genesis 期刊论文作者公开稿图 1：三维体积扰动、恢复预训练及下游迁移。",
+      "figureNumber": "Fig. 1",
+      "paperTitle": "Models Genesis",
+      "sourceUrl": "https://doi.org/10.1016/j.media.2020.101840",
+      "pdfUrl": "https://arxiv.org/pdf/2004.07882",
+      "page": 3,
+      "license": "原作者及出版方保留权利；图像复用许可请参照论文，网站代码许可证不适用于此图。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "马泰·贝尔大学图书馆公开的 Clarivate JCR 导出（2025-06-18 更新，2024 JIF / JIF Quartile）"
+      },
+      "scope": "original",
+      "note": "作者项目将该 PDF 链接为 Medical Image Analysis 期刊论文；图为 PDF 第 3 页。公开稿排版年份与正式卷期不同，条目采用 DOI 的 2021 年正式出版年份。"
+    },
+    "figureNote": "",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "hrnet",
+    "name": "HRNet",
+    "fullName": "High-Resolution Network",
+    "category": "dl",
+    "family": "卷积网络",
+    "year": 2021,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "高分辨率",
+      "姿态估计",
+      "语义分割",
+      "迁移学习"
+    ],
+    "level": "进阶",
+    "summary": "始终保留高分辨率特征，并让不同分辨率分支持续交换信息。",
+    "overview": "HRNet 在网络内部保留高分辨率分支，逐步加入较低分辨率分支，避免只在末端恢复空间细节。TPAMI 期刊版讨论了人体姿态、语义分割、目标检测等任务中的高分辨率表示，并区分 HRNetV1、V2 和 V2p 的输出形式。[1]",
+    "mechanism": "不同分辨率的卷积分支并行计算；重复的信息交换把高分辨率的定位线索与低分辨率的语义线索融合。任务头可以使用高分辨率表示、拼接后的多分辨率表示，或构造特征金字塔。[1]",
+    "architecture": [
+      {
+        "name": "并行分支",
+        "description": "保留高分辨率分支，并按阶段增加较低分辨率分支。"
+      },
+      {
+        "name": "跨尺度融合",
+        "description": "用上采样和步幅卷积对齐各分支后交换特征。"
+      },
+      {
+        "name": "任务输出",
+        "description": "根据姿态、分割或检测任务选择对应表示和预测头。"
+      }
+    ],
+    "strengths": [
+      "适合对位置和边缘细节敏感的任务",
+      "同一骨干可接入多种视觉预测头",
+      "多尺度信息在整个网络中反复融合"
+    ],
+    "limitations": [
+      "高分辨率分支持续占用显存和计算量",
+      "并行融合设计比单链骨干复杂",
+      "整体效果仍依赖训练数据和任务头"
+    ],
+    "useCases": [
+      "人体关键点与姿态估计",
+      "精细语义分割",
+      "需要精确定位的检测骨干"
+    ],
+    "inputs": "二维图像",
+    "outputs": "高分辨率特征、关键点热图、类别掩膜或检测结果",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "resnet",
+      "unet",
+      "deeplab",
+      "swin"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-classification",
+      "image-segmentation",
+      "object-detection"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Deep High-Resolution Representation Learning for Visual Recognition",
+        "authors": "Jingdong Wang, Ke Sun, Tianheng Cheng, Borui Jiang, Chaorui Deng, Yang Zhao, Dong Liu, Yadong Mu, Mingkui Tan, Xinggang Wang, Wenyu Liu, Bin Xiao",
+        "year": 2021,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "url": "https://doi.org/10.1109/TPAMI.2020.2983686",
+        "doi": "10.1109/TPAMI.2020.2983686",
+        "pdfUrl": "https://wuhanrui.github.io/files/publications/Deep_High.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+        "version": "作者公开的 IEEE 已接受期刊稿；稿件首页标明正式 DOI",
+        "volume": "43",
+        "issue": "10",
+        "pages": "3349–3364",
+        "journalKey": "tpami"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-hrnet.png",
+      "caption": "HRNet 主干的多分辨率并行与融合结构（期刊论文 Fig. 2）。",
+      "figureNumber": "Fig. 2",
+      "sourceFigure": "Fig. 2",
+      "paperTitle": "Deep High-Resolution Representation Learning for Visual Recognition",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2020.2983686",
+      "pdfUrl": "https://wuhanrui.github.io/files/publications/Deep_High.pdf",
+      "downloadUrl": "https://wuhanrui.github.io/files/publications/Deep_High.pdf",
+      "page": 3,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          46,
+          42,
+          566,
+          126
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "be61b744b92b2043751cb2fb20ae9435d7ce95b026d035341055e8793b57df17",
+      "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "原图只展示主体；论文明确省略了输入端两层步幅为 2 的 3×3 卷积。该图来自带正式 DOI 的 IEEE 已接受期刊稿。",
+      "sourceVersion": "作者公开的 IEEE 已接受期刊稿；稿件首页标明正式 DOI"
+    },
+    "figureNote": "原图只展示主体；论文明确省略了输入端两层步幅为 2 的 3×3 卷积。该图来自带正式 DOI 的 IEEE 已接受期刊稿。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "mask-rcnn",
+    "name": "Mask R-CNN",
+    "fullName": "Mask Region-based Convolutional Neural Network",
+    "category": "dl",
+    "family": "目标检测",
+    "year": 2020,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "目标检测",
+      "实例分割"
+    ],
+    "level": "进阶",
+    "summary": "在检测每个对象的同时，为它生成独立的像素掩膜。",
+    "overview": "Mask R-CNN 在基于候选区域的检测框架上增加实例掩膜分支，同时完成对象分类、边界框回归和像素级实例分割。本条引用 TPAMI 正式期刊版本；该框架还可扩展到人体关键点预测。[1]",
+    "mechanism": "骨干提取特征后生成候选区域；RoIAlign 通过对齐采样减少区域量化误差。每个区域分别进入分类与框回归分支、全卷积掩膜分支，使掩膜预测保留空间布局。[1]",
+    "architecture": [
+      {
+        "name": "图像骨干",
+        "description": "提取供候选区域生成与区域预测共享的特征。"
+      },
+      {
+        "name": "候选区域与 RoIAlign",
+        "description": "对感兴趣区域进行精确对齐采样。"
+      },
+      {
+        "name": "并行预测分支",
+        "description": "输出区域类别、检测框和每个实例的掩膜。"
+      }
+    ],
+    "strengths": [
+      "检测与实例分割可使用统一框架",
+      "能分开表示同类的多个对象",
+      "掩膜与检测头容易扩展和替换"
+    ],
+    "limitations": [
+      "多阶段区域处理增加推理开销",
+      "高质量训练通常需要实例级标注",
+      "密集遮挡和细小对象仍有难度"
+    ],
+    "useCases": [
+      "实例级计数与测量",
+      "需要检测框和掩膜的工业视觉",
+      "通用实例分割实验基线"
+    ],
+    "inputs": "二维图像",
+    "outputs": "对象类别、检测框和实例掩膜",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "yolo",
+      "sam",
+      "medsam",
+      "hrnet"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "object-detection",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "Mask R-CNN",
+        "authors": "Kaiming He, Georgia Gkioxari, Piotr Dollár, Ross Girshick",
+        "year": 2020,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "url": "https://doi.org/10.1109/TPAMI.2018.2844175",
+        "doi": "10.1109/TPAMI.2018.2844175",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+        "version": "正式期刊版本；2018 年在线发表，2020 年编入卷期",
+        "volume": "42",
+        "issue": "2",
+        "pages": "386–397",
+        "journalKey": "tpami"
+      }
+    ],
+    "figure": null,
+    "figureNote": "TPAMI 正式期刊出处与 JCR Q1 已核验；现有可访问架构图来自 arXiv 作者稿，尚未完成与正式期刊图的逐图核对，因此本条暂不展示 Q1 论文流程图。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "deeplab",
+    "name": "DeepLab",
+    "fullName": "DeepLab — Atrous Convolution and Fully Connected CRF",
+    "category": "dl",
+    "family": "图像分割",
+    "year": 2018,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "语义分割",
+      "空洞卷积",
+      "多尺度"
+    ],
+    "level": "进阶",
+    "summary": "用空洞卷积获得稠密特征，再用多尺度上下文和边界细化完成语义分割。",
+    "overview": "本条介绍 TPAMI 期刊版 DeepLab：空洞卷积、空洞空间金字塔池化和全连接条件随机场共同服务于语义分割。这里的结构与后续 DeepLabv3+ 的编码器—解码器版本分别记录，不能混作同一张架构图。[1]",
+    "mechanism": "空洞卷积在较少下采样的特征图上扩大感受野；不同采样率的 ASPP 捕获多尺度上下文；分数图经双线性插值恢复尺寸，再用全连接 CRF 根据像素位置与外观细化标签边界。[1]",
+    "architecture": [
+      {
+        "name": "空洞卷积骨干",
+        "description": "在保留较密集输出的同时增加感受野。"
+      },
+      {
+        "name": "多尺度上下文",
+        "description": "使用不同空洞率的空间金字塔池化聚合信息。"
+      },
+      {
+        "name": "插值与边界细化",
+        "description": "上采样分数图，并以全连接 CRF 改善边缘。"
+      }
+    ],
+    "strengths": [
+      "适合学习空洞卷积与语义分割的关系",
+      "兼顾较大感受野和像素定位",
+      "多尺度上下文有助于处理不同大小目标"
+    ],
+    "limitations": [
+      "CRF 后处理增加系统复杂度与延迟",
+      "空洞率与输出步幅需要合理选择",
+      "语义标签本身不区分同类对象实例"
+    ],
+    "useCases": [
+      "道路场景的像素分类",
+      "遥感与自然图像语义分割",
+      "研究上下文聚合及边界优化"
+    ],
+    "inputs": "二维图像",
+    "outputs": "每个像素的语义类别",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "cnn",
+      "resnet",
+      "unet",
+      "hrnet"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs",
+        "authors": "Liang-Chieh Chen, George Papandreou, Iasonas Kokkinos, Kevin Murphy, Alan L. Yuille",
+        "year": 2018,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "url": "https://doi.org/10.1109/TPAMI.2017.2699184",
+        "doi": "10.1109/TPAMI.2017.2699184",
+        "pdfUrl": "https://www.cs.jhu.edu/~alanlab/Pubs17/chen2017deeplab.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+        "version": "作者主页公开的 TPAMI 期刊稿（2017 在线发表，2018 卷期）",
+        "volume": "40",
+        "issue": "4",
+        "pages": "834–848",
+        "journalKey": "tpami"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-deeplab.png",
+      "caption": "TPAMI 版 DeepLab 的空洞卷积、插值与 CRF 流程（Fig. 1）。",
+      "figureNumber": "Fig. 1",
+      "sourceFigure": "Fig. 1",
+      "paperTitle": "DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2017.2699184",
+      "pdfUrl": "https://www.cs.jhu.edu/~alanlab/Pubs17/chen2017deeplab.pdf",
+      "downloadUrl": "https://www.cs.jhu.edu/~alanlab/Pubs17/chen2017deeplab.pdf",
+      "page": 3,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          48,
+          40,
+          564,
+          213
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "eb3f9254ec0a60cbd823cb460b0604d4fa5991aa9c7627d2dff2e18dbfd70344",
+      "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "这是本期刊论文的总体流程示意；图中没有展开 ASPP 内部分支。不能把该图标成 DeepLabv3+。",
+      "sourceVersion": "作者主页公开的 TPAMI 期刊稿（2017 在线发表，2018 卷期）"
+    },
+    "figureNote": "这是本期刊论文的总体流程示意；图中没有展开 ASPP 内部分支。不能把该图标成 DeepLabv3+。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "unet-plus-plus",
+    "name": "UNet++",
+    "fullName": "UNet++ — Redesigned Nested Skip Connections",
+    "category": "dl",
+    "family": "图像分割",
+    "year": 2020,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "图像分割",
+      "医学影像",
+      "深监督",
+      "U-Net衍生"
+    ],
+    "level": "进阶",
+    "summary": "在 U-Net 的跨层连接中加入嵌套节点，让不同尺度特征逐步对齐。",
+    "overview": "UNet++ 重新设计 U-Net 编码器与解码器之间的跳跃连接，用嵌套的密集连接减少直接融合时的语义差异。TMI 期刊版系统描述了多尺度特征融合、深监督，以及根据输出分支进行剪枝的设计。[1]",
+    "mechanism": "解码路径上的中间节点同时接收同层先前节点和更深层的上采样特征。多个输出分支接受监督，推理时可以融合它们，或选取较短路径以调整计算成本。[1]",
+    "architecture": [
+      {
+        "name": "编码器",
+        "description": "提取不同分辨率的视觉特征。"
+      },
+      {
+        "name": "嵌套跳跃路径",
+        "description": "逐步融合相同尺度的中间特征与深层上采样特征。"
+      },
+      {
+        "name": "深监督输出",
+        "description": "多个分割头提供训练信号，并支持不同推理路径。"
+      }
+    ],
+    "strengths": [
+      "对多尺度细节与语义融合提供更细的控制",
+      "深监督能直接训练中间解码分支",
+      "可按任务在效果与计算量之间取舍"
+    ],
+    "limitations": [
+      "嵌套连接增加显存、参数与实现复杂度",
+      "并不保证在每个数据集上优于普通 U-Net",
+      "剪枝后需要重新检查精度和校准"
+    ],
+    "useCases": [
+      "医学图像器官与病灶分割",
+      "对边缘和小结构敏感的分割任务",
+      "比较跳跃连接与深监督的实验"
+    ],
+    "inputs": "二维或按实现扩展的三维图像",
+    "outputs": "像素或体素类别概率与分割掩膜",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "unet",
+      "nnunet",
+      "deeplab"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation",
+        "authors": "Zongwei Zhou, Md Mahfuzur Rahman Siddiquee, Nima Tajbakhsh, Jianming Liang",
+        "year": 2020,
+        "venue": "IEEE Transactions on Medical Imaging",
+        "url": "https://doi.org/10.1109/TMI.2019.2959609",
+        "doi": "10.1109/TMI.2019.2959609",
+        "pdfUrl": "https://www.cs.jhu.edu/~zongwei/publication/zhou2020unetplusplus.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6179&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+        "version": "作者主页公开的正式期刊排版版本",
+        "volume": "39",
+        "issue": "6",
+        "pages": "1856–1867",
+        "journalKey": "tmi"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-unet-plus-plus.png",
+      "caption": "从不同深度 U-Net 到 UNet++ 的连接结构（正式期刊 Fig. 1）。",
+      "figureNumber": "Fig. 1",
+      "sourceFigure": "Fig. 1",
+      "paperTitle": "UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation",
+      "sourceUrl": "https://doi.org/10.1109/TMI.2019.2959609",
+      "pdfUrl": "https://www.cs.jhu.edu/~zongwei/publication/zhou2020unetplusplus.pdf",
+      "downloadUrl": "https://www.cs.jhu.edu/~zongwei/publication/zhou2020unetplusplus.pdf",
+      "page": 2,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          48,
+          44,
+          565,
+          280
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "1f55e2a17300513e6393247be10a99c7967bac2ea69cfeb40d1379b9c2fe89ca",
+      "license": "© IEEE。作者公开稿不等于开放再分发许可；图片版权归 IEEE / 原作者，未将其标为 CC BY。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6179&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "完整保留原论文 Fig.1 的 a–g 子图；g 为 UNet++。期刊印刷页为 1857，PDF 第 2 页。",
+      "sourceVersion": "作者主页公开的正式期刊排版版本"
+    },
+    "figureNote": "完整保留原论文 Fig.1 的 a–g 子图；g 为 UNet++。期刊印刷页为 1857，PDF 第 2 页。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "nnunet",
+    "name": "nnU-Net",
+    "fullName": "No-New-Net / Self-configuring U-Net Framework",
+    "category": "dl",
+    "family": "图像分割",
+    "year": 2021,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "医学影像",
+      "图像分割",
+      "自动配置"
+    ],
+    "level": "进阶",
+    "summary": "依据数据的形状、分辨率和统计特征，自动配置一套 U-Net 分割流程。",
+    "overview": "nnU-Net 把医学图像分割中的预处理、网络配置、训练、模型选择和后处理组织为可自动配置的系统。它不是单一新网络层，而是从数据属性出发配置 U-Net 方案的完整方法；论文在多种生物医学分割数据集上进行了评估。[1]",
+    "mechanism": "先建立包含体素间距、图像形状和强度分布的数据指纹，再结合固定规则与显存约束选择预处理、图块尺寸及 2D/3D 网络。交叉验证结果进一步决定模型组合和后处理策略。[1]",
+    "architecture": [
+      {
+        "name": "数据指纹",
+        "description": "汇总空间分辨率、尺寸、模态与强度统计。"
+      },
+      {
+        "name": "自动配置",
+        "description": "结合规则、硬件约束和固定训练设置生成候选方案。"
+      },
+      {
+        "name": "验证与推理",
+        "description": "训练并比较候选模型，选择组合和后处理流程。"
+      }
+    ],
+    "strengths": [
+      "可快速建立一致而完整的医学分割基线",
+      "减少大量分散的手工配置工作",
+      "数据预处理与网络训练被统一考虑"
+    ],
+    "limitations": [
+      "完整交叉验证和模型集成可能很耗时",
+      "训练质量依赖标注、数据划分和预处理",
+      "跨医院或跨模态泛化仍需单独验证"
+    ],
+    "useCases": [
+      "新医学分割数据集的强基线",
+      "器官或病灶的 2D / 3D 分割",
+      "比较新架构是否超越成熟完整流程"
+    ],
+    "inputs": "具有分割标注的二维或三维医学图像",
+    "outputs": "配置好的训练与推理流程、分割掩膜",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "unet",
+      "unet-plus-plus",
+      "medsam"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation",
+        "authors": "Fabian Isensee, Paul F. Jaeger, Simon A. A. Kohl, Jens Petersen, Klaus H. Maier-Hein",
+        "year": 2021,
+        "venue": "Nature Methods",
+        "url": "https://doi.org/10.1038/s41592-020-01008-z",
+        "doi": "10.1038/s41592-020-01008-z",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "© Springer Nature / 原作者。出版社公开展示该图，文章页面未声明 CC BY 开放许可；未将公开可访问等同于自由再授权。",
+        "version": "出版社正式期刊版本；2020 在线发表，2021 卷期",
+        "volume": "18",
+        "pages": "203–211",
+        "journalKey": "nature-methods"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-nnunet.png",
+      "caption": "nnU-Net 自动配置流程（出版社 Fig. 2 的上部流程图）。",
+      "figureNumber": "Fig. 2（上部流程图）",
+      "sourceFigure": "Fig. 2（上部流程图）",
+      "paperTitle": "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation",
+      "sourceUrl": "https://www.nature.com/articles/s41592-020-01008-z/figures/2",
+      "pdfUrl": "",
+      "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41592-020-01008-z/MediaObjects/41592_2020_1008_Fig2_HTML.png",
+      "page": null,
+      "crop": {
+        "unit": "source image pixels",
+        "box": [
+          0,
+          0,
+          1200,
+          557
+        ]
+      },
+      "sha256": "fe8a4304884e61b1c41fc03de49b022897eec6ee3714792bb27af4979fcd6385",
+      "license": "© Springer Nature / 原作者。出版社公开展示该图，文章页面未声明 CC BY 开放许可；未将公开可访问等同于自由再授权。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "BIOCHEMICAL RESEARCH METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "直接截取出版社公开原图的流程部分，省略下部参数表。图号已核验；公开图页没有 PDF 页码，因此 page 留空，不推测正文页码。",
+      "sourceVersion": "出版社正式期刊版本；2020 在线发表，2021 卷期"
+    },
+    "figureNote": "直接截取出版社公开原图的流程部分，省略下部参数表。图号已核验；公开图页没有 PDF 页码，因此 page 留空，不推测正文页码。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "medsam",
+    "name": "MedSAM",
+    "fullName": "Medical Segment Anything Model",
+    "category": "dl",
+    "family": "视觉基础模型",
+    "year": 2024,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "医学影像",
+      "提示式分割",
+      "迁移学习",
+      "SAM衍生"
+    ],
+    "level": "进阶",
+    "summary": "把 SAM 的提示式分割能力迁移到多种医学影像。",
+    "overview": "MedSAM 以 SAM 为基础，在大规模医学图像—掩膜数据上进行领域适配。论文提供图像编码器、提示编码器和掩膜解码器组成的提示式医学分割方法，重点使用边界框明确用户需要分割的结构。[1]",
+    "mechanism": "医学图像先生成图像嵌入，框提示经提示编码器转换为定位信息，再由掩膜解码器结合两者输出目标掩膜。论文方法以二维图像为基础，三维影像通过切片方式处理。[1]",
+    "architecture": [
+      {
+        "name": "图像编码器",
+        "description": "提取医学图像的视觉嵌入。"
+      },
+      {
+        "name": "提示编码器",
+        "description": "把目标的边界框转成提示表示。"
+      },
+      {
+        "name": "掩膜解码器",
+        "description": "结合图像与提示预测指定目标区域。"
+      }
+    ],
+    "strengths": [
+      "一个模型可用于多种医学分割任务的交互起点",
+      "提示使用户能够指定任务目标",
+      "适合作为领域迁移与基础模型适配案例"
+    ],
+    "limitations": [
+      "结果受提示框位置与目标尺度影响",
+      "二维切片方案不能自动保证三维一致性",
+      "新模态和新机构数据仍可能存在明显域差异"
+    ],
+    "useCases": [
+      "医学图像交互标注",
+      "跨任务分割原型与研究基线",
+      "研究自然图像模型向医学领域迁移"
+    ],
+    "inputs": "医学图像或体数据切片，加目标边界框",
+    "outputs": "所指定目标的分割掩膜",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "sam",
+      "microsam",
+      "nnunet",
+      "unet"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Segment anything in medical images",
+        "authors": "Jun Ma, Yuting He, Feifei Li, Lin Han, Chenyu You, Bo Wang",
+        "year": 2024,
+        "venue": "Nature Communications",
+        "url": "https://doi.org/10.1038/s41467-024-44824-z",
+        "doi": "10.1038/s41467-024-44824-z",
+        "pdfUrl": "https://www.nature.com/articles/s41467-024-44824-z.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "version": "出版社正式期刊 PDF",
+        "volume": "15",
+        "articleNumber": "654",
+        "journalKey": "nature-communications"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-medsam.png",
+      "caption": "MedSAM 的图像编码器、提示编码器与掩膜解码器（Fig. 2b）。",
+      "figureNumber": "Fig. 2b",
+      "sourceFigure": "Fig. 2b",
+      "paperTitle": "Segment anything in medical images",
+      "sourceUrl": "https://doi.org/10.1038/s41467-024-44824-z",
+      "pdfUrl": "https://www.nature.com/articles/s41467-024-44824-z.pdf",
+      "downloadUrl": "https://www.nature.com/articles/s41467-024-44824-z.pdf",
+      "page": 3,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          217,
+          48,
+          560,
+          164
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "1eb09d2daed39c61b6e5416673724fb8af5e51f49a0e1c18ecf4e38267242a96",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "从 Nature Communications 正式 PDF 第 3 页裁取 Fig.2b。此图是 MedSAM 的原图；如果用于解释 SAM，应明确标注为医学领域适配版本。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "从 Nature Communications 正式 PDF 第 3 页裁取 Fig.2b。此图是 MedSAM 的原图；如果用于解释 SAM，应明确标注为医学领域适配版本。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "cellpose",
+    "name": "Cellpose",
+    "fullName": "Cellpose Generalist Cellular Segmentation",
+    "category": "dl",
+    "family": "图像分割",
+    "year": 2021,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "显微图像",
+      "实例分割",
+      "流场"
+    ],
+    "level": "进阶",
+    "summary": "预测指向细胞内部的流场，再把汇聚到一起的像素组成独立细胞。",
+    "overview": "Cellpose 面向形态和成像条件多样的细胞分割。它把细胞标注转换为流场学习目标，训练通用分割网络，再从预测的流场与细胞概率恢复实例掩膜；原论文同时讨论了利用二维模型进行三维分割的方式。[1]",
+    "mechanism": "残差编码器—解码器预测水平流、垂直流和细胞内部概率。通过沿流场移动像素并聚集其终点形成细胞实例，网络中的风格表示参与解码过程，以适应不同图像外观。[1]",
+    "architecture": [
+      {
+        "name": "编码与风格表示",
+        "description": "提取多尺度特征和概括图像外观的风格向量。"
+      },
+      {
+        "name": "流场预测",
+        "description": "生成水平、垂直流及细胞概率。"
+      },
+      {
+        "name": "实例恢复",
+        "description": "沿流场追踪像素，并把汇聚像素组合为细胞实例。"
+      }
+    ],
+    "strengths": [
+      "适合形状变化较大的细胞对象",
+      "可直接试用通用预训练模型",
+      "输出实例掩膜便于计数和形态分析"
+    ],
+    "limitations": [
+      "目标尺度与图像风格变化可能降低质量",
+      "高密度遮挡和异常形态需要人工检查",
+      "通用预训练不等于对任意数据无需适配"
+    ],
+    "useCases": [
+      "显微细胞实例分割",
+      "细胞数量、面积与形态统计",
+      "少标注迁移前的基础模型"
+    ],
+    "inputs": "二维显微图像，或按实现处理的三维图像",
+    "outputs": "每个细胞的独立掩膜与流场",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "unet",
+      "cellpose2",
+      "cellpose3",
+      "microsam"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "Cellpose: a generalist algorithm for cellular segmentation",
+        "authors": "Carsen Stringer, Tim Wang, Michalis Michaelos, Marius Pachitariu",
+        "year": 2021,
+        "venue": "Nature Methods",
+        "url": "https://doi.org/10.1038/s41592-020-01018-x",
+        "doi": "10.1038/s41592-020-01018-x",
+        "pdfUrl": "",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "© Springer Nature / 原作者。出版社公开展示该图，文章页面未声明 CC BY 开放许可；未将公开可访问等同于自由再授权。",
+        "version": "出版社正式期刊版本；2020 在线发表，2021 卷期",
+        "volume": "18",
+        "pages": "100–106",
+        "journalKey": "nature-methods"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-cellpose.png",
+      "caption": "Cellpose 的流场目标、网络与实例恢复（出版社 Fig. 1）。",
+      "figureNumber": "Fig. 1",
+      "sourceFigure": "Fig. 1",
+      "paperTitle": "Cellpose: a generalist algorithm for cellular segmentation",
+      "sourceUrl": "https://www.nature.com/articles/s41592-020-01018-x/figures/1",
+      "pdfUrl": "",
+      "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41592-020-01018-x/MediaObjects/41592_2020_1018_Fig1_HTML.png",
+      "page": null,
+      "crop": null,
+      "sha256": "6c0e9b10998c80a8b5b81300ceda55b90e7d4baed8eacb0b8d639b676dabf5cf",
+      "license": "© Springer Nature / 原作者。出版社公开展示该图，文章页面未声明 CC BY 开放许可；未将公开可访问等同于自由再授权。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "BIOCHEMICAL RESEARCH METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "保留出版社完整原图 a–f：c/d 展示预测与网络，e/f 展示流场追踪和实例恢复。公开图页未核实 PDF 页码，page 留空。",
+      "sourceVersion": "出版社正式期刊版本；2020 在线发表，2021 卷期"
+    },
+    "figureNote": "保留出版社完整原图 a–f：c/d 展示预测与网络，e/f 展示流场追踪和实例恢复。公开图页未核实 PDF 页码，page 留空。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "cellpose2",
+    "name": "Cellpose 2.0",
+    "fullName": "Cellpose 2.0 — Human-in-the-loop Fine-tuning",
+    "category": "dl",
+    "family": "图像分割",
+    "year": 2022,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "小样本学习",
+      "迁移学习",
+      "交互式标注"
+    ],
+    "level": "进阶",
+    "summary": "先用预训练模型分割，再用少量人工纠正的标注微调到自己的图像风格。",
+    "overview": "Cellpose 2.0 针对不同数据集的标注风格，引入模型库和人工参与的迭代训练流程。论文通过小规模标注微调比较预训练与从零训练，说明少量针对性纠正可以快速适配新的显微分割任务。[1]",
+    "mechanism": "从预训练模型开始自动分割新图像，用户纠正漏标和误标，再把修正结果加入训练集更新模型。重复这一过程，使预测逐步符合目标数据的对象定义和标注风格；这属于预训练迁移，不是任务式元学习。[1]",
+    "architecture": [
+      {
+        "name": "选择预训练模型",
+        "description": "选择与目标数据及标注风格较接近的初始模型。"
+      },
+      {
+        "name": "预测与纠正",
+        "description": "运行自动分割，由用户修正实例掩膜。"
+      },
+      {
+        "name": "微调与迭代",
+        "description": "把累计标注用于训练，再对新的图像重复上述流程。"
+      }
+    ],
+    "strengths": [
+      "能把人工时间集中在模型当前的错误上",
+      "适合标注量有限的领域适配",
+      "可针对自己的对象定义调整分割风格"
+    ],
+    "limitations": [
+      "少量标注仍需有代表性且保持一致",
+      "迭代训练需要计算资源和人工反馈",
+      "这里的小样本结果不能直接等同于任意任务的 N-way K-shot 保证"
+    ],
+    "useCases": [
+      "少量标注的显微图像分割",
+      "新实验室成像条件的模型适配",
+      "交互式建立专用细胞分割模型"
+    ],
+    "inputs": "显微图像、预训练模型及少量人工纠正掩膜",
+    "outputs": "面向目标风格微调的模型与实例掩膜",
+    "complexity": "高",
+    "dataNeed": "少量目标域标注，加预训练模型",
+    "related": [
+      "cellpose",
+      "cellpose3",
+      "microsam",
+      "maml"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [
+      "few-shot",
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Cellpose 2.0: how to train your own model",
+        "authors": "Marius Pachitariu, Carsen Stringer",
+        "year": 2022,
+        "venue": "Nature Methods",
+        "url": "https://doi.org/10.1038/s41592-022-01663-4",
+        "doi": "10.1038/s41592-022-01663-4",
+        "pdfUrl": "https://www.nature.com/articles/s41592-022-01663-4.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "version": "出版社正式期刊 PDF",
+        "volume": "19",
+        "pages": "1634–1641",
+        "journalKey": "nature-methods"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-cellpose2.png",
+      "caption": "人工纠正与微调循环（Cellpose 2.0 正式论文 Fig. 4a）。",
+      "figureNumber": "Fig. 4a",
+      "sourceFigure": "Fig. 4a",
+      "paperTitle": "Cellpose 2.0: how to train your own model",
+      "sourceUrl": "https://doi.org/10.1038/s41592-022-01663-4",
+      "pdfUrl": "https://www.nature.com/articles/s41592-022-01663-4.pdf",
+      "downloadUrl": "https://www.nature.com/articles/s41592-022-01663-4.pdf",
+      "page": 5,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          104,
+          49,
+          484,
+          121
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "c23dc23bf359408cf0f8eee22f956ee66d26ad170371a442f415bd5b667ca79a",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "BIOCHEMICAL RESEARCH METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "裁取原论文工作流程面板，PDF 第 5 页、期刊印刷页 1638。图中包含从 Cellpose 1.0 初始化、自动分割、人工纠正和重新训练。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "裁取原论文工作流程面板，PDF 第 5 页、期刊印刷页 1638。图中包含从 Cellpose 1.0 初始化、自动分割、人工纠正和重新训练。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "cellpose3",
+    "name": "Cellpose3",
+    "fullName": "Cellpose3 — Segmentation-aware Image Restoration",
+    "category": "dl",
+    "family": "图像分割",
+    "year": 2025,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "图像复原",
+      "显微图像",
+      "退化增强",
+      "实例分割"
+    ],
+    "level": "进阶",
+    "summary": "把去噪、去模糊和分辨率恢复与后续细胞分割目标结合起来。",
+    "overview": "Cellpose3 为低信噪比、模糊或采样不足的显微图像训练复原网络。论文利用合成退化构造训练数据，并将分割相关损失与感知损失引入复原，使恢复后的图像更适合细胞实例分割。[1]",
+    "mechanism": "退化图像先经过可训练复原网络，再送入固定参数的 Cellpose 分割网络。梯度穿过固定分割器回传到复原器，结合感知信息训练复原输出；论文分别研究噪声、模糊和下采样情形。[1]",
+    "architecture": [
+      {
+        "name": "退化样本",
+        "description": "向训练图像加入噪声、模糊或下采样等可控退化。"
+      },
+      {
+        "name": "复原网络",
+        "description": "学习把退化输入映射到更适合分割的图像。"
+      },
+      {
+        "name": "固定分割器与损失",
+        "description": "利用分割输出和内部表征监督复原器。"
+      }
+    ],
+    "strengths": [
+      "把图像复原与真正关心的分割任务联系起来",
+      "适合低光照或采样受限的显微图像",
+      "可作为研究训练时数据退化增强的实例"
+    ],
+    "limitations": [
+      "任务驱动复原不保证逐像素还原真实信号",
+      "与训练退化不同的噪声可能仍难处理",
+      "定量测量时需要检查复原造成的结构偏差"
+    ],
+    "useCases": [
+      "低信噪比显微图像的分割预处理",
+      "模糊与低采样图像的复原研究",
+      "比较像素损失和下游任务损失"
+    ],
+    "inputs": "含噪、模糊或低采样的显微图像",
+    "outputs": "复原图像及后续细胞实例掩膜",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "cellpose",
+      "cellpose2",
+      "unet",
+      "autoencoder"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "Cellpose3: one-click image restoration for improved cellular segmentation",
+        "authors": "Carsen Stringer, Marius Pachitariu",
+        "year": 2025,
+        "venue": "Nature Methods",
+        "url": "https://doi.org/10.1038/s41592-025-02595-5",
+        "doi": "10.1038/s41592-025-02595-5",
+        "pdfUrl": "https://www.nature.com/articles/s41592-025-02595-5.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "version": "出版社正式期刊 PDF",
+        "volume": "22",
+        "pages": "592–599",
+        "journalKey": "nature-methods"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-cellpose3.png",
+      "caption": "Cellpose3 去噪模型原图；e 面板为训练流程（Fig. 1）。",
+      "figureNumber": "Fig. 1（含 e 面板训练流程）",
+      "sourceFigure": "Fig. 1（含 e 面板训练流程）",
+      "paperTitle": "Cellpose3: one-click image restoration for improved cellular segmentation",
+      "sourceUrl": "https://doi.org/10.1038/s41592-025-02595-5",
+      "pdfUrl": "https://www.nature.com/articles/s41592-025-02595-5.pdf",
+      "downloadUrl": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41592-025-02595-5/MediaObjects/41592_2025_2595_Fig1_HTML.png",
+      "page": 2,
+      "crop": null,
+      "sha256": "c91598e459788f4950a41745cf3c42e61d991a08fddd49337a9162311c572fa6",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "BIOCHEMICAL RESEARCH METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "直接使用出版社 Fig.1 原始图片，与正式 PDF 第 2 页核对。完整保留各面板；e 中说明可训练复原网络、固定分割网络及各类损失。",
+      "sourceVersion": "出版社正式期刊 PDF"
+    },
+    "figureNote": "直接使用出版社 Fig.1 原始图片，与正式 PDF 第 2 页核对。完整保留各面板；e 中说明可训练复原网络、固定分割网络及各类损失。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "microsam",
+    "name": "μSAM",
+    "fullName": "Segment Anything for Microscopy",
+    "category": "dl",
+    "family": "视觉基础模型",
+    "year": 2025,
+    "yearNote": "本条参考的正式期刊版本年份；不一定是该模型最早提出年份。",
+    "tags": [
+      "计算机视觉",
+      "显微图像",
+      "迁移学习",
+      "提示式分割",
+      "SAM衍生"
+    ],
+    "level": "进阶",
+    "summary": "把 SAM 适配为显微图像的交互分割、自动分割和标注工具。",
+    "overview": "μSAM 将 SAM 迁移到光学和电子显微图像，训练不同领域的通用模型，并加入自动实例分割解码器。论文同时提供交互式分割、自动分割和模型微调流程，支持多维显微数据的标注与跟踪工作。[1]",
+    "mechanism": "保留 SAM 的图像嵌入和提示分割能力，并增加预测前景及到目标中心、边界距离的解码器，通过后处理形成自动实例分割。缓存图像嵌入后，用户可快速反复修改提示，再用标注结果微调模型。[1]",
+    "architecture": [
+      {
+        "name": "SAM 图像表示",
+        "description": "编码并缓存显微图像嵌入以支持交互。"
+      },
+      {
+        "name": "提示与自动解码",
+        "description": "保留提示式掩膜预测，并增加用于自动分割的距离与前景预测。"
+      },
+      {
+        "name": "标注和适配流程",
+        "description": "组合自动结果、人工交互纠正与独立微调。"
+      }
+    ],
+    "strengths": [
+      "将自动分割与交互纠错放进同一工具流程",
+      "领域微调可适配特定显微模态",
+      "适合作为基础视觉模型迁移的完整案例"
+    ],
+    "limitations": [
+      "Transformer 编码器带来较高计算成本",
+      "光学与电子显微领域并未由一个统一模型完全解决",
+      "切片传播和跟踪流程需要检查对象一致性"
+    ],
+    "useCases": [
+      "显微图像实例标注",
+      "显微领域的 SAM 适配实验",
+      "多切片对象分割与辅助跟踪"
+    ],
+    "inputs": "光学或电子显微图像，以及可选的点、框或掩膜提示",
+    "outputs": "实例掩膜、交互标注及相应跟踪结果",
+    "complexity": "高",
+    "dataNeed": "较多",
+    "related": [
+      "sam",
+      "medsam",
+      "cellpose",
+      "cellpose2"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "image-segmentation"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Segment Anything for Microscopy",
+        "authors": "Anwai Archit, Luca Freckmann, Sushmita Nair, Nabeel Khalid, Paul Hilt, Vikas Rajashekar, et al.",
+        "year": 2025,
+        "venue": "Nature Methods",
+        "url": "https://doi.org/10.1038/s41592-024-02580-4",
+        "doi": "10.1038/s41592-024-02580-4",
+        "pdfUrl": "https://www.nature.com/articles/s41592-024-02580-4.pdf",
+        "publicationType": "已发表",
+        "journal": true,
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "BIOCHEMICAL RESEARCH METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+        "version": "出版社正式期刊 PDF；出版社注明 2025-06-10 作者更正，当前下载版本已带更新说明",
+        "volume": "22",
+        "pages": "579–591",
+        "journalKey": "nature-methods"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-microsam.png",
+      "caption": "μSAM 的自动分割、交互纠正和微调流程（正式论文 Fig. 1a）。",
+      "figureNumber": "Fig. 1a",
+      "sourceFigure": "Fig. 1a",
+      "paperTitle": "Segment Anything for Microscopy",
+      "sourceUrl": "https://doi.org/10.1038/s41592-024-02580-4",
+      "pdfUrl": "https://www.nature.com/articles/s41592-024-02580-4.pdf",
+      "downloadUrl": "https://www.nature.com/articles/s41592-024-02580-4.pdf",
+      "page": 2,
+      "crop": {
+        "unit": "PDF points",
+        "box": [
+          106,
+          49,
+          289,
+          336
+        ],
+        "rasterScale": 3
+      },
+      "sha256": "78522f49c179c60ba7138e32bff0dd02ae03a32a497c703bfd9ad808a86de159",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；保留作者、期刊及 DOI；仅截取注明的原图区域，未重绘或更改图中内容。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "BIOCHEMICAL RESEARCH METHODS",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6169&cmsDataID=0",
+        "verified": true,
+        "sourceLabel": "2025 年发布的 JCR（2024 JIF 数据；机构托管的 Clarivate 原始导出）"
+      },
+      "scope": "original",
+      "note": "该面板是 μSAM 的工作流程，而非逐层网络结构图。它来自 Nature Methods 正式 PDF 第 2 页；不能冒充原始 SAM 论文配图。",
+      "sourceVersion": "出版社正式期刊 PDF；出版社注明 2025-06-10 作者更正，当前下载版本已带更新说明"
+    },
+    "figureNote": "该面板是 μSAM 的工作流程，而非逐层网络结构图。它来自 Nature Methods 正式 PDF 第 2 页；不能冒充原始 SAM 论文配图。",
+    "collection": "q1-verified"
   }
 ]

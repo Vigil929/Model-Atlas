@@ -1,0 +1,438 @@
+{
+  "checkedOn": "2026-12-04",
+  "rankingBasis": "统一采用 2024 JIF（2025 年发布）JCR Q1，非论文发表当年分区，非声称 2026 最新 JCR。",
+  "sources": [
+    {
+      "title": "Reinforcement learning algorithms: A brief survey",
+      "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+      "year": 2023,
+      "venue": "Expert Systems with Applications",
+      "volume": "231",
+      "pages": "120495",
+      "doi": "10.1016/j.eswa.2023.120495",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 综述补充",
+      "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。"
+    },
+    {
+      "title": "A Survey on Offline Reinforcement Learning: Taxonomy, Review, and Open Problems",
+      "authors": "Rafael Figueiredo Prudencio, Marcos R. O. A. Maximo, Esther Luna Colombini",
+      "year": 2024,
+      "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+      "volume": "35",
+      "issue": "8",
+      "pages": "10237–10257",
+      "doi": "10.1109/TNNLS.2023.3250269",
+      "url": "https://doi.org/10.1109/TNNLS.2023.3250269",
+      "pdfUrl": "https://arxiv.org/pdf/2203.01387v3",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 综述补充",
+      "versionNote": "2023 在线发表、2024 卷期；已下载的作者公开稿 v3 为 IEEE 接收后版式，明确标记内容为最终接收内容、仅页码待定。"
+    },
+    {
+      "title": "A Survey of Direct Preference Optimization: Datasets, Theories, Variants, and Applications",
+      "authors": "Wenyi Xiao, Zechuan Wang, Leilei Gan, Shuai Zhao, Zongyue Li, Ruirui Lei, Wanggui He, Luu Anh Tuan, Long Chan, Hao Jiang, Zhou Zhao, Fei Wu",
+      "year": 2026,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "volume": "48",
+      "issue": "10",
+      "pages": "13079–13098",
+      "doi": "10.1109/TPAMI.2026.3704314",
+      "url": "https://doi.org/10.1109/TPAMI.2026.3704314",
+      "pdfUrl": "https://arxiv.org/pdf/2410.15595v4",
+      "publicationType": "已发表",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "role": "Q1 综述补充",
+      "versionNote": "正式期刊出版信息由 PubMed 与 DOI 核对；作者公开稿 v4（2026-06-09）在 arXiv 明确标记 Accepted by TPAMI 2026，关联同一正式 DOI，PDF 题目及作者与期刊记录相符。"
+    }
+  ],
+  "patches": [
+    {
+      "modelId": "reinforce",
+      "reference": {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。"
+      },
+      "overviewAppend": "",
+      "mechanismAppend": "按采样回报加权对数策略梯度，逐回合更新策略参数。[REF]",
+      "coverage": "第 5.2.1 节 Policy gradient methods，公式 21–23、Algorithm 16；明确讲解 REINFORCE 的采样回报更新。"
+    },
+    {
+      "modelId": "double-dqn",
+      "reference": {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。"
+      },
+      "overviewAppend": "",
+      "mechanismAppend": "将目标值中的动作选择与价值评估分开，缓解 Q 值过估计。[REF]",
+      "coverage": "第 5.1.3 节 Double DQN；正文解释 max 操作中 action selection 与 action evaluation 的分离。"
+    },
+    {
+      "modelId": "dueling-dqn",
+      "reference": {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。"
+      },
+      "overviewAppend": "",
+      "mechanismAppend": "用两个分支分别估计状态价值和动作优势，再组合动作价值。[REF]",
+      "coverage": "第 5.1.4 节 Dueling DQN；正文描述 state value 与 action advantage 的独立估计。"
+    },
+    {
+      "modelId": "prioritized-replay",
+      "reference": {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。"
+      },
+      "overviewAppend": "",
+      "mechanismAppend": "优先重放更重要的经验，使其获得更频繁的学习机会。[REF]",
+      "coverage": "第 5.1.5 节 Prioritized replay；正文讨论从均匀采样改为按经验重要性重放。本补丁未把未核对的 TD-error/重要性权重细节归于此综述。"
+    },
+    {
+      "modelId": "trpo",
+      "reference": {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。"
+      },
+      "overviewAppend": "",
+      "mechanismAppend": "用新旧策略之间的 KL 散度约束控制单次更新幅度。[REF]",
+      "coverage": "第 5.2.3 节 Trust region policy optimization，公式 26 及紧邻解释；明确给出策略间 KL 约束。"
+    },
+    {
+      "modelId": "td3",
+      "reference": {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。"
+      },
+      "overviewAppend": "",
+      "mechanismAppend": "同时使用两个 critic，并延迟策略更新以控制价值估计误差的影响。[REF]",
+      "coverage": "第 5.2.2.5 节 Twin delayed DDPG，Algorithm 20；正文讨论 overestimation bias、variance 和 delayed policy，算法初始化两个 critic。"
+    },
+    {
+      "modelId": "sac",
+      "reference": {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。"
+      },
+      "overviewAppend": "",
+      "mechanismAppend": "在奖励目标中加入策略熵项，以离策略 actor–critic 学习兼顾回报与探索。[REF]",
+      "coverage": "第 5.2.2.6 节 Soft actor-critic，Algorithm 21；正文明确 maximum entropy、entropy maximization term、temperature 和 off-policy。"
+    },
+    {
+      "modelId": "rainbow",
+      "reference": {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。"
+      },
+      "overviewAppend": "",
+      "mechanismAppend": "将多项 DQN 改进组合为一个学习算法，利用不同改进的互补作用。[REF]",
+      "coverage": "第 5.1.6 节 Rainbow；正文说明研究六种 DQN 变体及其组合。本补丁不将未逐项核对的六种名称添加到网站正文。"
+    },
+    {
+      "modelId": "cql",
+      "reference": {
+        "title": "A Survey on Offline Reinforcement Learning: Taxonomy, Review, and Open Problems",
+        "authors": "Rafael Figueiredo Prudencio, Marcos R. O. A. Maximo, Esther Luna Colombini",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "35",
+        "issue": "8",
+        "pages": "10237–10257",
+        "doi": "10.1109/TNNLS.2023.3250269",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3250269",
+        "pdfUrl": "https://arxiv.org/pdf/2203.01387v3",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "2023 在线发表、2024 卷期；已下载的作者公开稿 v3 为 IEEE 接收后版式，明确标记内容为最终接收内容、仅页码待定。"
+      },
+      "overviewAppend": "综述将 CQL 归于离线强化学习中的价值正则化方法。[REF]",
+      "mechanismAppend": "通过正则项压低数据外动作的估值，并保留数据内动作的学习信号。[REF]",
+      "coverage": "作者接收稿 PDF 第 11 页，第 IV-C 节 Regularization，公式 27 及其下两段。正文存在 constrained Q-learning 的展开笔误，但引用 Kumar et al. [17] 和公式对应 Conservative Q-Learning；不沿用该笔误。"
+    },
+    {
+      "modelId": "iql",
+      "reference": {
+        "title": "A Survey on Offline Reinforcement Learning: Taxonomy, Review, and Open Problems",
+        "authors": "Rafael Figueiredo Prudencio, Marcos R. O. A. Maximo, Esther Luna Colombini",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "35",
+        "issue": "8",
+        "pages": "10237–10257",
+        "doi": "10.1109/TNNLS.2023.3250269",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3250269",
+        "pdfUrl": "https://arxiv.org/pdf/2203.01387v3",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "2023 在线发表、2024 卷期；已下载的作者公开稿 v3 为 IEEE 接收后版式，明确标记内容为最终接收内容、仅页码待定。"
+      },
+      "overviewAppend": "综述在 One-Step Methods 中讨论 IQL。[REF]",
+      "mechanismAppend": "用 expectile 回归学习状态价值，再以优势加权方式从离线数据提取策略。[REF]",
+      "coverage": "作者接收稿 PDF 第 13 页，第 IV-F 节 One-Step Methods，公式 39–42 与 policy improvement 段；是方法正文而非仅参考文献。"
+    },
+    {
+      "modelId": "decision-transformer",
+      "reference": {
+        "title": "A Survey on Offline Reinforcement Learning: Taxonomy, Review, and Open Problems",
+        "authors": "Rafael Figueiredo Prudencio, Marcos R. O. A. Maximo, Esther Luna Colombini",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "35",
+        "issue": "8",
+        "pages": "10237–10257",
+        "doi": "10.1109/TNNLS.2023.3250269",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3250269",
+        "pdfUrl": "https://arxiv.org/pdf/2203.01387v3",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "2023 在线发表、2024 卷期；已下载的作者公开稿 v3 为 IEEE 接收后版式，明确标记内容为最终接收内容、仅页码待定。"
+      },
+      "overviewAppend": "综述将 Decision Transformer 放在轨迹序列建模路线中讨论。[REF]",
+      "mechanismAppend": "将 return-to-go、状态和动作组成序列，在给定目标回报条件下预测后续动作。[REF]",
+      "coverage": "作者接收稿 PDF 第 14 页，第 IV-H 节 Trajectory Optimization，公式 51 及 Chen et al. [27] 方法段落；讨论训练动作预测与推断时更新 return-to-go。"
+    },
+    {
+      "modelId": "dpo",
+      "reference": {
+        "title": "A Survey of Direct Preference Optimization: Datasets, Theories, Variants, and Applications",
+        "authors": "Wenyi Xiao, Zechuan Wang, Leilei Gan, Shuai Zhao, Zongyue Li, Ruirui Lei, Wanggui He, Luu Anh Tuan, Long Chan, Hao Jiang, Zhou Zhao, Fei Wu",
+        "year": 2026,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "volume": "48",
+        "issue": "10",
+        "pages": "13079–13098",
+        "doi": "10.1109/TPAMI.2026.3704314",
+        "url": "https://doi.org/10.1109/TPAMI.2026.3704314",
+        "pdfUrl": "https://arxiv.org/pdf/2410.15595v4",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "正式期刊出版信息由 PubMed 与 DOI 核对；作者公开稿 v4（2026-06-09）在 arXiv 明确标记 Accepted by TPAMI 2026，关联同一正式 DOI，PDF 题目及作者与期刊记录相符。"
+      },
+      "overviewAppend": "DPO 是从偏好数据直接优化策略的对齐方法。[REF]",
+      "mechanismAppend": "用策略相对于参考模型的对数概率比表示隐式奖励，代入 Bradley–Terry 偏好模型形成成对偏好损失。[REF]",
+      "coverage": "作者接收稿 v4 PDF 第 4–5 页，第 2.2 节 Direct Preference Optimization，公式 4–8；逐步推导奖励重参数化、配分函数抵消与偏好损失。"
+    }
+  ],
+  "pending": [],
+  "auditNotes": [
+    "共 12 条补丁、3 篇正式期刊综述；所有新增机制均在正文中实际核对，不依赖参考文献名单推断覆盖。",
+    "未添加图片；本文件不改主模型数据和 UI。",
+    "ESWA 来源实际读取为出版商完整章节的搜索索引；直连出版商 open 和公开 PDF 镜像下载不稳定，因此没有虚构本地 PDF 或设置可用 PDF 链接。",
+    "DPO 的 arXiv 元数据仍使用旧题目 Comprehensive 和部分旧作者拼写；补丁使用正式期刊记录与 v4 PDF 首页一致的题目和作者。",
+    "CQL 综述正文误将全称写成 constrained Q-learning；补丁保留正确名称，并只采用其明确解释的正则化机制。"
+  ],
+  "verificationUrls": [
+    "https://pubmed.ncbi.nlm.nih.gov/37030754/",
+    "https://arxiv.org/abs/2203.01387",
+    "https://pubmed.ncbi.nlm.nih.gov/42301828/",
+    "https://arxiv.org/abs/2410.15595",
+    "https://github.com/Mr-Loevan/DPO-Survey",
+    "https://www.sciencedirect.com/science/article/abs/pii/S0957417423009971"
+  ]
+}

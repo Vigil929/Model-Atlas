@@ -13,7 +13,7 @@
     ],
     "level": "入门",
     "summary": "记录每个状态下各个动作的长期收益，再逐步修正这张表。",
-    "overview": "Q-learning 用动作价值 Q(s,a) 表示：在某个状态采取某个动作，之后继续选择合适动作，预计能得到多少累计奖励。它不必先知道环境转移规律，可直接从交互经验更新价值；采样时使用的探索策略与被学习的贪心策略可以不同。Watkins 与 Dayan 的论文给出了离散表示和充分采样等条件下的收敛结果。[1]",
+    "overview": "Q-learning 用动作价值 Q(s,a) 表示：在某个状态采取某个动作，之后继续选择合适动作，预计能得到多少累计奖励。它不必先知道环境转移规律，可直接从交互经验更新价值；采样时使用的探索策略与被学习的贪心策略可以不同。Watkins 与 Dayan 的论文给出了离散表示和充分采样等条件下的收敛结果。[1] 这篇 Q1 综述在基础部分将 Q-learning 归为基于价值的离策略方法，并与 SARSA 的更新目标作对照。[2]",
     "mechanism": "每次取得当前状态、动作、奖励和下一状态，先用“即时奖励加下一状态最大动作价值”构造目标，再把当前 Q 值向目标移动一小步。终止状态不再叠加后续价值。表格版本直接存储数值；替换成神经网络后，原有表格收敛结论不能直接照搬。[1]",
     "architecture": [
       {
@@ -67,10 +67,37 @@
         "url": "https://www.gatsby.ucl.ac.uk/~dayan/papers/wd92.html",
         "pdfUrl": "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Deep Reinforcement Learning Versus Evolution Strategies: A Comparative Survey",
+        "authors": "Amjad Yousef Majid, Serge Saaybi, Vincent François-Lavet, R. Venkatesha Prasad, Chris Verhoeven",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems 35(9):11939–11957",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3264540",
+        "doi": "10.1109/TNNLS.2023.3264540",
+        "pdfUrl": "https://pure.tudelft.nl/ws/portalfiles/portal/225312599/Deep_Reinforcement_Learning_Versus_Evolution_Strategies_A_Comparative_Survey.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "id": 2,
+        "journalKey": "tnnls"
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "sarsa",
@@ -86,7 +113,7 @@
     ],
     "level": "入门",
     "summary": "学习当前探索方式实际会带来的回报。",
-    "overview": "SARSA 是同策略时序差分控制方法。它用当前策略实际选择的下一动作来更新当前动作价值，因此价值估计包含了探索行为本身的影响。名称对应一次更新需要的五项信息：状态、动作、奖励、下一状态、下一动作。Sutton 与 Barto 的教材对该方法、与 Q-learning 的区别以及探索路径示例作了系统说明。[1] 其早期在线更新形式可追溯至 1994 年的技术报告。[2]",
+    "overview": "SARSA 是同策略时序差分控制方法。它用当前策略实际选择的下一动作来更新当前动作价值，因此价值估计包含了探索行为本身的影响。名称对应一次更新需要的五项信息：状态、动作、奖励、下一状态、下一动作。Sutton 与 Barto 的教材对该方法、与 Q-learning 的区别以及探索路径示例作了系统说明。[1] 其早期在线更新形式可追溯至 1994 年的技术报告。[2] 这篇 Q1 综述在基础部分给出 SARSA 的状态—动作价值更新，说明其下一步动作来自当前行为策略。[3]",
     "mechanism": "先按当前策略选择动作并执行，再在下一状态按同一策略选出下一动作。更新目标使用这一实际下一动作的 Q 值，而不是所有动作中的最大值。策略改变后，价值也随之调整；持续探索时，它评估的是仍包含探索的行为方式。[1]",
     "architecture": [
       {
@@ -150,10 +177,37 @@
         "url": "https://groups.google.com/g/comp.ai.neural-nets/c/GtWN2rmxvME",
         "pdfUrl": "",
         "publicationType": "技术报告"
+      },
+      {
+        "title": "Deep Reinforcement Learning Versus Evolution Strategies: A Comparative Survey",
+        "authors": "Amjad Yousef Majid, Serge Saaybi, Vincent François-Lavet, R. Venkatesha Prasad, Chris Verhoeven",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems 35(9):11939–11957",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3264540",
+        "doi": "10.1109/TNNLS.2023.3264540",
+        "pdfUrl": "https://pure.tudelft.nl/ws/portalfiles/portal/225312599/Deep_Reinforcement_Learning_Versus_Evolution_Strategies_A_Comparative_Survey.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "id": 3,
+        "journalKey": "tnnls"
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "reinforce",
@@ -170,7 +224,7 @@
     "level": "入门",
     "summary": "提高获得高回报的动作序列的出现概率。",
     "overview": "REINFORCE 直接学习随机策略：给定状态，输出各动作的概率，而不是先找出一张完整的动作价值表。Williams 通过对动作对数概率与奖励信号建立联系，给出一类沿期望强化信号梯度更新参数的方法。常见回合式实现以实际累计回报作为学习信号，也可引入与动作无关的基线来降低波动。[1]",
-    "mechanism": "运行策略收集轨迹，计算各时间步之后的累计奖励，再用这些回报对已执行动作的对数概率梯度加权。回报高于基线的动作获得更大概率，低于基线的动作概率减小。蒙特卡洛回报避免价值自举，但随机轨迹会使梯度方差较大。[1]",
+    "mechanism": "运行策略收集轨迹，计算各时间步之后的累计奖励，再用这些回报对已执行动作的对数概率梯度加权。回报高于基线的动作获得更大概率，低于基线的动作概率减小。蒙特卡洛回报避免价值自举，但随机轨迹会使梯度方差较大。[1] 按采样回报加权对数策略梯度，逐回合更新策略参数。[2]",
     "architecture": [
       {
         "name": "策略网络",
@@ -223,10 +277,40 @@
         "url": "https://doi.org/10.1007/BF00992696",
         "pdfUrl": "https://people.cs.umass.edu/~barto/courses/cs687/williams92simple.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。",
+        "id": 2,
+        "journalKey": "expert-systems-applications"
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "dqn",
@@ -295,7 +379,17 @@
         "venue": "Nature 518, 529–533",
         "url": "https://doi.org/10.1038/nature14236",
         "pdfUrl": "https://storage.googleapis.com/deepmind-media/dqn/DQNNaturePaper.pdf",
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "nature",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       }
     ],
     "figure": {
@@ -308,9 +402,26 @@
       "paperTitle": "Human-level control through deep reinforcement learning",
       "pdfUrl": "https://storage.googleapis.com/deepmind-media/dqn/DQNNaturePaper.pdf",
       "verified": true,
-      "authors": "Volodymyr Mnih et al."
+      "authors": "Volodymyr Mnih et al.",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "original",
+      "note": "已经与正式发表版本或出版商图页核对。"
     },
-    "figureNote": ""
+    "figureNote": "",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "double-dqn",
@@ -327,7 +438,7 @@
     "level": "进阶",
     "summary": "把“选择最好动作”和“评价这个动作”交给不同网络。",
     "overview": "Double DQN 针对 DQN 中动作价值可能被高估的问题改造目标值计算。若同一组带误差的估计既负责选最大值又负责评价，较大的随机误差容易被选中。该方法让在线网络选择下一动作，再让目标网络评价这一动作，在保留 DQN 基本训练框架的同时减弱这种选择与评价的耦合。[1]",
-    "mechanism": "先在下一状态查询在线网络，找出其认为价值最高的动作；然后只读取目标网络对这个动作的估值，并与即时奖励相加形成目标。当前网络仍通过时序差分误差学习，经验回放和目标参数同步仍然存在。它并不要求再额外增加第三个网络。[1]",
+    "mechanism": "先在下一状态查询在线网络，找出其认为价值最高的动作；然后只读取目标网络对这个动作的估值，并与即时奖励相加形成目标。当前网络仍通过时序差分误差学习，经验回放和目标参数同步仍然存在。它并不要求再额外增加第三个网络。[1] 将目标值中的动作选择与价值评估分开，缓解 Q 值过估计。[2]",
     "architecture": [
       {
         "name": "在线 Q 网络",
@@ -380,10 +491,40 @@
         "url": "https://doi.org/10.1609/aaai.v30i1.10295",
         "pdfUrl": "https://arxiv.org/pdf/1509.06461",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。",
+        "id": 2,
+        "journalKey": "expert-systems-applications"
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "dueling-dqn",
@@ -400,7 +541,7 @@
     "level": "进阶",
     "summary": "分开判断局面本身好不好，以及某个动作比其他动作好多少。",
     "overview": "Dueling 网络把动作价值的表示拆成状态价值分支 V(s) 与动作优势分支 A(s,a)，再组合成 Q(s,a)。这是一种 Q 网络结构改进，可接入已有价值学习算法。对某些状态，各动作结果相差不大，网络仍可学习局面的共同价值，减少把每个动作价值都完全独立估计的负担。[1]",
-    "mechanism": "前部编码器共享特征，后部分成一个标量价值头和一个按动作输出的优势头。组合时通常从优势中减去所有动作优势的均值，再加上状态价值，以消除分解不唯一的问题。最终仍输出各动作的 Q 值，可用 DQN 或 Double DQN 的目标训练。[1]",
+    "mechanism": "前部编码器共享特征，后部分成一个标量价值头和一个按动作输出的优势头。组合时通常从优势中减去所有动作优势的均值，再加上状态价值，以消除分解不唯一的问题。最终仍输出各动作的 Q 值，可用 DQN 或 Double DQN 的目标训练。[1] 用两个分支分别估计状态价值和动作优势，再组合动作价值。[2]",
     "architecture": [
       {
         "name": "共享编码器",
@@ -453,9 +594,41 @@
         "url": "https://proceedings.mlr.press/v48/wangf16.html",
         "pdfUrl": "https://proceedings.mlr.press/v48/wangf16.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。",
+        "id": 2,
+        "journalKey": "expert-systems-applications"
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ],
+    "originalFigureSource": {
       "src": "assets/figures/rl-dueling.png",
       "caption": "论文 Fig. 1：上方为单分支 Q 网络，下方为 Dueling 结构。共享特征后分出状态价值与动作优势，再聚合为各动作的 Q 值。由正式论文 PDF 裁取，图内内容未重绘。",
       "figureNumber": "Figure 1",
@@ -466,8 +639,7 @@
       "pdfUrl": "https://proceedings.mlr.press/v48/wangf16.pdf",
       "verified": true,
       "authors": "Ziyu Wang et al."
-    },
-    "figureNote": ""
+    }
   },
   {
     "id": "prioritized-replay",
@@ -484,7 +656,7 @@
     "level": "进阶",
     "summary": "让当前更值得学习的旧经验更频繁地进入训练。",
     "overview": "优先经验回放是一种训练数据采样机制，不是独立的决策网络。它按照状态转移的学习价值分配采样概率，论文使用时序差分误差构造优先级，让尚未被充分解释的经验更常参与更新。为保留样本覆盖并处理非均匀抽样带来的偏差，方法同时引入随机优先采样与重要性采样权重。[1]",
-    "mechanism": "每条转移保存优先级；采样后依据优先级得到概率，并用重要性权重修正损失。网络更新后重新计算该批样本的时序差分误差，从而更新优先级。实践中还需避免零优先级使样本永远失去被选中的机会，并控制极端误差的影响。[1]",
+    "mechanism": "每条转移保存优先级；采样后依据优先级得到概率，并用重要性权重修正损失。网络更新后重新计算该批样本的时序差分误差，从而更新优先级。实践中还需避免零优先级使样本永远失去被选中的机会，并控制极端误差的影响。[1] 优先重放更重要的经验，使其获得更频繁的学习机会。[2]",
     "architecture": [
       {
         "name": "经验存储",
@@ -537,10 +709,40 @@
         "url": "https://arxiv.org/abs/1511.05952",
         "pdfUrl": "https://arxiv.org/pdf/1511.05952",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。",
+        "id": 2,
+        "journalKey": "expert-systems-applications"
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "a3c",
@@ -556,7 +758,7 @@
     ],
     "level": "进阶",
     "summary": "多个智能体同时探索，再共同更新策略和价值估计。",
-    "overview": "A3C 用多个并行的环境实例收集不同轨迹，并异步更新共享网络。Actor 输出动作策略，Critic 估计状态价值，二者通过优势信号连接。Mnih 等人的论文把异步训练用于多种强化学习算法；其中优势 Actor–Critic 结合多步回报与策略熵项，让并行采样成为降低数据相关性的途径。[1]",
+    "overview": "A3C 用多个并行的环境实例收集不同轨迹，并异步更新共享网络。Actor 输出动作策略，Critic 估计状态价值，二者通过优势信号连接。Mnih 等人的论文把异步训练用于多种强化学习算法；其中优势 Actor–Critic 结合多步回报与策略熵项，让并行采样成为降低数据相关性的途径。[1] TNNLS 综述在并行深度强化学习部分比较了 A3C 等架构，并说明各工作进程与全局网络之间的参数和梯度交换。[2]",
     "mechanism": "每个工作进程从共享参数取得本地副本，在自己的环境中运行若干步，再用多步奖励和末端价值估计计算优势。本地梯度异步应用到共享参数。策略头和价值头可共享前部编码器；异步更新意味着不同工作进程看到的参数可能略有滞后。[1]",
     "architecture": [
       {
@@ -610,10 +812,58 @@
         "url": "https://proceedings.mlr.press/v48/mniha16.html",
         "pdfUrl": "https://proceedings.mlr.press/v48/mniha16.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Deep Reinforcement Learning Versus Evolution Strategies: A Comparative Survey",
+        "authors": "Amjad Yousef Majid, Serge Saaybi, Vincent François-Lavet, R. Venkatesha Prasad, Chris Verhoeven",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems 35(9):11939–11957",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3264540",
+        "doi": "10.1109/TNNLS.2023.3264540",
+        "pdfUrl": "https://pure.tudelft.nl/ws/portalfiles/portal/225312599/Deep_Reinforcement_Learning_Versus_Evolution_Strategies_A_Comparative_Survey.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "id": 2,
+        "journalKey": "tnnls"
       }
     ],
-    "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figure": {
+      "src": "assets/figures/q1-a3c-review.png",
+      "caption": "A3C 的并行工作进程、独立环境与全局网络",
+      "figureNumber": "Fig. 4(b)",
+      "paperTitle": "Deep Reinforcement Learning Versus Evolution Strategies: A Comparative Survey",
+      "sourceUrl": "https://doi.org/10.1109/TNNLS.2023.3264540",
+      "pdfUrl": "https://pure.tudelft.nl/ws/portalfiles/portal/225312599/Deep_Reinforcement_Learning_Versus_Evolution_Strategies_A_Comparative_Survey.pdf",
+      "page": 7,
+      "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "review",
+      "note": "原论文 PDF 第 7 页包含机构封面，期刊印刷页为 11944。仅裁取图 4 的 (b) 面板，保留原有模块、箭头及面板标记。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "trpo",
@@ -630,7 +880,7 @@
     "level": "进阶",
     "summary": "每次改进策略时，限制它偏离旧策略太远。",
     "overview": "TRPO 在改善期望回报的同时，对新旧策略之间的差异施加约束。论文从策略改进界限出发，构造带信赖域的优化方法，并给出适合神经网络策略的实际近似算法。核心思想是避免单次参数变化让动作分布剧烈改变；理论推导的保证与有限样本、近似求解的实际实现需要区分。[1]",
-    "mechanism": "先按旧策略采集轨迹并估计优势，再构建用新旧动作概率比加权的目标。用 KL 散度度量策略差异，通过共轭梯度等数值步骤求出受约束的更新方向，并进行回溯线搜索。价值函数通常另行拟合，为后续优势估计提供基线。[1]",
+    "mechanism": "先按旧策略采集轨迹并估计优势，再构建用新旧动作概率比加权的目标。用 KL 散度度量策略差异，通过共轭梯度等数值步骤求出受约束的更新方向，并进行回溯线搜索。价值函数通常另行拟合，为后续优势估计提供基线。[1] 用新旧策略之间的 KL 散度约束控制单次更新幅度。[2]",
     "architecture": [
       {
         "name": "轨迹与优势估计",
@@ -683,10 +933,40 @@
         "url": "https://proceedings.mlr.press/v37/schulman15.html",
         "pdfUrl": "https://proceedings.mlr.press/v37/schulman15.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。",
+        "id": 2,
+        "journalKey": "expert-systems-applications"
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "ppo",
@@ -702,8 +982,8 @@
     ],
     "level": "进阶",
     "summary": "用易实现的目标函数约束策略改动幅度。",
-    "overview": "PPO 是一组使用一阶优化更新策略的方法。常见的 PPO-Clip 根据新旧策略的动作概率比，剪切过度改变带来的目标收益，降低更新过猛的倾向。原论文同时讨论了 KL 惩罚版本，并在采样后对同一批数据进行多轮小批量优化。剪切目标并不等于对实际 KL 散度施加严格硬约束。[1]",
-    "mechanism": "先用旧策略收集轨迹并估计优势，记录旧动作概率。更新时计算新旧概率比，取原始优势目标与剪切目标中较保守的一项，再与价值损失和可选熵奖励组合。完成有限轮优化后重新采集轨迹，避免把陈旧样本无限重复使用。[1]",
+    "overview": "PPO 是一组使用一阶优化更新策略的方法。常见的 PPO-Clip 根据新旧策略的动作概率比，剪切过度改变带来的目标收益，降低更新过猛的倾向。原论文同时讨论了 KL 惩罚版本，并在采样后对同一批数据进行多轮小批量优化。剪切目标并不等于对实际 KL 散度施加严格硬约束。[1] PPO 也用于语言模型后训练；DeepSeek-R1 的 Nature 论文在扩展数据图 2 中将这类 PPO 配置与 GRPO 进行比较。[2]",
+    "mechanism": "先用旧策略收集轨迹并估计优势，记录旧动作概率。更新时计算新旧概率比，取原始优势目标与剪切目标中较保守的一项，再与价值损失和可选熵奖励组合。完成有限轮优化后重新采集轨迹，避免把陈旧样本无限重复使用。[1] 图中的 PPO 分支同时使用策略、价值、参考与奖励模块，其中价值估计用于计算优势。参考和奖励模型属于所示语言模型应用配置，而非 PPO 定义要求的通用组件。[2]",
     "architecture": [
       {
         "name": "策略与价值网络",
@@ -756,10 +1036,58 @@
         "url": "https://arxiv.org/abs/1707.06347",
         "pdfUrl": "https://arxiv.org/pdf/1707.06347",
         "publicationType": "预印本"
+      },
+      {
+        "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+        "authors": "Daya Guo, Dejian Yang, Haowei Zhang, et al.",
+        "year": 2025,
+        "venue": "Nature 645:633–638",
+        "url": "https://doi.org/10.1038/s41586-025-09422-z",
+        "doi": "10.1038/s41586-025-09422-z",
+        "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "id": 2,
+        "journalKey": "nature"
       }
     ],
-    "figure": null,
-    "figureNote": "原始文献为预印本；本版保留算法文字解读与原文入口，未用自绘图替代论文图。"
+    "figure": {
+      "src": "assets/figures/q1-grpo.png",
+      "caption": "语言模型后训练中 PPO 与 GRPO 的结构对照",
+      "figureNumber": "Extended Data Fig. 2",
+      "paperTitle": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+      "sourceUrl": "https://doi.org/10.1038/s41586-025-09422-z",
+      "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+      "page": 10,
+      "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "application",
+      "note": "取自 Nature 论文的扩展数据图。下半部分说明 GRPO 的组内奖励比较，上半部分是语言模型后训练中的 PPO 配置；参考模型与奖励模型并非所有一般控制任务中的 PPO 都必须具有的模块。图中文字保留原样。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "ddpg",
@@ -775,7 +1103,7 @@
     ],
     "level": "进阶",
     "summary": "策略直接输出连续动作，价值网络指导动作该怎样调整。",
-    "overview": "DDPG 把确定性策略梯度与深度网络结合，用 Actor 直接生成连续动作，用 Critic 评价状态与动作的长期回报。论文借鉴 DQN 的经验回放和目标网络，以处理连续控制中的训练稳定性问题。由于不能像小型离散动作集合那样逐个枚举动作，Actor 充当可学习的动作优化器。[1]",
+    "overview": "DDPG 把确定性策略梯度与深度网络结合，用 Actor 直接生成连续动作，用 Critic 评价状态与动作的长期回报。论文借鉴 DQN 的经验回放和目标网络，以处理连续控制中的训练稳定性问题。由于不能像小型离散动作集合那样逐个枚举动作，Actor 充当可学习的动作优化器。[1] 该 Q1 综述将 DDPG 列为 actor–critic 方法，并讨论可使用 DDPG 作为学习器的分布式采样架构。[2]",
     "mechanism": "Critic 根据回放样本学习时序差分目标，Actor 则沿 Critic 对动作的梯度提高预计价值。Actor 与 Critic 各有慢速更新的目标副本。确定性策略本身不提供充分探索，训练时需要加入行为噪声等探索机制，并处理动作范围的限制。[1]",
     "architecture": [
       {
@@ -829,10 +1157,37 @@
         "url": "https://arxiv.org/abs/1509.02971",
         "pdfUrl": "https://arxiv.org/pdf/1509.02971",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Deep Reinforcement Learning Versus Evolution Strategies: A Comparative Survey",
+        "authors": "Amjad Yousef Majid, Serge Saaybi, Vincent François-Lavet, R. Venkatesha Prasad, Chris Verhoeven",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems 35(9):11939–11957",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3264540",
+        "doi": "10.1109/TNNLS.2023.3264540",
+        "pdfUrl": "https://pure.tudelft.nl/ws/portalfiles/portal/225312599/Deep_Reinforcement_Learning_Versus_Evolution_Strategies_A_Comparative_Survey.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "id": 2,
+        "journalKey": "tnnls"
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "td3",
@@ -849,7 +1204,7 @@
     "level": "进阶",
     "summary": "用两个价值评估者与更缓慢的策略更新，缓解误差累积。",
     "overview": "TD3 分析 Actor–Critic 中函数逼近误差如何导致价值高估，并在 DDPG 基础上组合三项改动：双 Critic 取较小目标值、延迟 Actor 更新、目标动作平滑。它仍然学习确定性连续动作策略，重点在于降低策略利用错误价值峰值的机会，使价值评估有更多时间改善。[1]",
-    "mechanism": "两个 Critic 同时学习，计算目标时取二者较小估值。给目标 Actor 的动作加入受限噪声，让目标价值在邻近动作范围内更平滑。Critic 更新更频繁，Actor 与目标网络隔若干次才更新，避免在价值估计尚未稳定时快速改变策略。[1]",
+    "mechanism": "两个 Critic 同时学习，计算目标时取二者较小估值。给目标 Actor 的动作加入受限噪声，让目标价值在邻近动作范围内更平滑。Critic 更新更频繁，Actor 与目标网络隔若干次才更新，避免在价值估计尚未稳定时快速改变策略。[1] 同时使用两个 critic，并延迟策略更新以控制价值估计误差的影响。[2]",
     "architecture": [
       {
         "name": "Actor",
@@ -902,10 +1257,40 @@
         "url": "https://proceedings.mlr.press/v80/fujimoto18a.html",
         "pdfUrl": "https://proceedings.mlr.press/v80/fujimoto18a/fujimoto18a.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。",
+        "id": 2,
+        "journalKey": "expert-systems-applications"
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "sac",
@@ -922,7 +1307,7 @@
     "level": "进阶",
     "summary": "同时追求高回报与适度探索的随机策略。",
     "overview": "SAC 在累计奖励之外加入策略熵，鼓励智能体在高价值动作附近保留一定选择多样性。它采用离策略 Actor–Critic 框架，可从回放数据中学习随机策略。原始 ICML 论文给出软策略迭代及其深度近似实现；后续常用实现采用双 Q 网络和自动熵系数，但这些细节不应混作所有 SAC 版本共有的定义。[1]",
-    "mechanism": "Critic 学习包含熵项的软价值目标，Actor 在提高动作价值与保持策略熵之间权衡。连续动作通常从参数化分布中采样，再进行范围变换。回放池复用旧转移，目标网络稳定价值更新；熵系数控制对随机性的鼓励程度。[1]",
+    "mechanism": "Critic 学习包含熵项的软价值目标，Actor 在提高动作价值与保持策略熵之间权衡。连续动作通常从参数化分布中采样，再进行范围变换。回放池复用旧转移，目标网络稳定价值更新；熵系数控制对随机性的鼓励程度。[1] 在奖励目标中加入策略熵项，以离策略 actor–critic 学习兼顾回报与探索。[2]",
     "architecture": [
       {
         "name": "随机 Actor",
@@ -975,10 +1360,40 @@
         "url": "https://proceedings.mlr.press/v80/haarnoja18b.html",
         "pdfUrl": "https://proceedings.mlr.press/v80/haarnoja18b/haarnoja18b.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。",
+        "id": 2,
+        "journalKey": "expert-systems-applications"
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "rainbow",
@@ -995,7 +1410,7 @@
     "level": "进阶",
     "summary": "把多项互补的 DQN 改进组合成一个完整训练方案。",
     "overview": "Rainbow 研究六种 DQN 扩展的组合：Double Q-learning、优先回放、Dueling 网络、多步学习、分布式回报表示和带噪参数。它不是一种全新的单独网络层，而是将价值表示、训练目标、采样与探索一起设计的算法方案。原论文同时进行消融实验，分析组件在特定 Atari 评测设置中的作用。[1]",
-    "mechanism": "网络采用价值与优势分支，并输出回报分布；多步奖励构成学习目标。训练批次由优先回放选取，Double 机制帮助分离动作选择与评价，参数噪声参与探索。这里建模的是回报的概率分布。[1]",
+    "mechanism": "网络采用价值与优势分支，并输出回报分布；多步奖励构成学习目标。训练批次由优先回放选取，Double 机制帮助分离动作选择与评价，参数噪声参与探索。这里建模的是回报的概率分布。[1] 将多项 DQN 改进组合为一个学习算法，利用不同改进的互补作用。[2]",
     "architecture": [
       {
         "name": "Dueling 与分布输出",
@@ -1048,10 +1463,40 @@
         "url": "https://doi.org/10.1609/aaai.v32i1.11796",
         "pdfUrl": "https://cdn.aaai.org/ojs/11796/11796-13-15324-1-2-20201228.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "Reinforcement learning algorithms: A brief survey",
+        "authors": "Ashish Kumar Shakya, Gopinatha Pillai, Sohom Chakrabarty",
+        "year": 2023,
+        "venue": "Expert Systems with Applications",
+        "volume": "231",
+        "pages": "120495",
+        "doi": "10.1016/j.eswa.2023.120495",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0957417423009971",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "实际核对出版商索引的全文章节；公开大学实验室 PDF 镜像下载返回 503，未将该镜像标为可用全文。",
+        "id": 2,
+        "journalKey": "expert-systems-applications"
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "alphazero",
@@ -1120,11 +1565,27 @@
         "venue": "Science 362, 1140–1144",
         "url": "https://doi.org/10.1126/science.aar6404",
         "pdfUrl": "https://arxiv.org/pdf/1712.01815",
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "science",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "muzero",
@@ -1193,7 +1654,17 @@
         "venue": "Nature 588, 604–609",
         "url": "https://doi.org/10.1038/s41586-020-03051-4",
         "pdfUrl": "https://arxiv.org/pdf/1911.08265",
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "nature",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       }
     ],
     "figure": {
@@ -1206,9 +1677,26 @@
       "paperTitle": "Mastering Atari, Go, chess and shogi by planning with a learned model",
       "pdfUrl": "https://arxiv.org/pdf/1911.08265",
       "verified": true,
-      "authors": "Julian Schrittwieser et al."
+      "authors": "Julian Schrittwieser et al.",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "original",
+      "note": "已经与正式发表版本或出版商图页核对。"
     },
-    "figureNote": ""
+    "figureNote": "",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "dreamerv3",
@@ -1277,7 +1765,17 @@
         "venue": "Nature 640, 647–653",
         "url": "https://doi.org/10.1038/s41586-025-08744-2",
         "pdfUrl": "https://www.nature.com/articles/s41586-025-08744-2.pdf",
-        "publicationType": "已发表"
+        "publicationType": "已发表",
+        "journalKey": "nature",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
       }
     ],
     "figure": {
@@ -1291,9 +1789,26 @@
       "paperTitle": "Mastering diverse control tasks through world models",
       "pdfUrl": "https://www.nature.com/articles/s41586-025-08744-2.pdf",
       "verified": true,
-      "authors": "Danijar Hafner; Jurgis Pasukonis; Jimmy Ba; Timothy Lillicrap"
+      "authors": "Danijar Hafner; Jurgis Pasukonis; Jimmy Ba; Timothy Lillicrap",
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "original",
+      "note": "已经与正式发表版本或出版商图页核对。"
     },
-    "figureNote": ""
+    "figureNote": "",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "cql",
@@ -1309,8 +1824,8 @@
     ],
     "level": "进阶",
     "summary": "对数据中缺乏支持的动作，避免给出过于乐观的价值。",
-    "overview": "CQL 面向固定数据集上的离线强化学习。在线算法可以通过新的交互纠正判断，而离线训练无法随时验证训练数据之外的动作，容易因价值高估而选择缺乏支持的行为。CQL 在常规贝尔曼误差外加入价值正则项，压低某些分布外动作估值，并相对保留数据动作的价值，以形成较保守的策略学习信号。[1]",
-    "mechanism": "从离线转移中构造标准价值学习目标，同时比较数据动作与其他候选动作的 Q 值，增加保守正则。该正则可以接入离散 Q-learning 或连续 Actor–Critic。论文给出的下界结论依赖相应假设和形式，不能把任意近似实现的估计都视为严格可靠下界。[1]",
+    "overview": "CQL 面向固定数据集上的离线强化学习。在线算法可以通过新的交互纠正判断，而离线训练无法随时验证训练数据之外的动作，容易因价值高估而选择缺乏支持的行为。CQL 在常规贝尔曼误差外加入价值正则项，压低某些分布外动作估值，并相对保留数据动作的价值，以形成较保守的策略学习信号。[1] 综述将 CQL 归于离线强化学习中的价值正则化方法。[2]",
+    "mechanism": "从离线转移中构造标准价值学习目标，同时比较数据动作与其他候选动作的 Q 值，增加保守正则。该正则可以接入离散 Q-learning 或连续 Actor–Critic。论文给出的下界结论依赖相应假设和形式，不能把任意近似实现的估计都视为严格可靠下界。[1] 通过正则项压低数据外动作的估值，并保留数据内动作的学习信号。[2]",
     "architecture": [
       {
         "name": "固定经验集",
@@ -1363,10 +1878,42 @@
         "url": "https://proceedings.neurips.cc/paper/2020/hash/0d2b2061826a5df3221116a5085a6052-Abstract.html",
         "pdfUrl": "https://proceedings.neurips.cc/paper/2020/file/0d2b2061826a5df3221116a5085a6052-Paper.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Survey on Offline Reinforcement Learning: Taxonomy, Review, and Open Problems",
+        "authors": "Rafael Figueiredo Prudencio, Marcos R. O. A. Maximo, Esther Luna Colombini",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "35",
+        "issue": "8",
+        "pages": "10237–10257",
+        "doi": "10.1109/TNNLS.2023.3250269",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3250269",
+        "pdfUrl": "https://arxiv.org/pdf/2203.01387v3",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "2023 在线发表、2024 卷期；已下载的作者公开稿 v3 为 IEEE 接收后版式，明确标记内容为最终接收内容、仅页码待定。",
+        "id": 2,
+        "journalKey": "tnnls"
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "iql",
@@ -1382,8 +1929,8 @@
     ],
     "level": "进阶",
     "summary": "从已有动作中强调较好的行为，减少直接评价未见动作。",
-    "overview": "IQL 在离线数据中隐式改进策略，避免在价值学习时显式寻找并评价数据外的最优动作。它通过期望分位回归学习偏向较高价值的状态价值，再训练动作价值函数，最后采用优势加权的行为克隆提取策略。这里的期望分位回归是非对称平方损失的 expectile，不等同于常见分位数回归的 pinball 损失。[1]",
-    "mechanism": "先用数据动作的 Q 值拟合状态价值，较高估值侧给予不同权重；再以即时奖励和下一状态价值构造 Q 学习目标。策略训练只拟合数据中出现的动作，但按其优势大小加权，让较好动作得到更强学习信号，减少离线策略盲目外推。[1]",
+    "overview": "IQL 在离线数据中隐式改进策略，避免在价值学习时显式寻找并评价数据外的最优动作。它通过期望分位回归学习偏向较高价值的状态价值，再训练动作价值函数，最后采用优势加权的行为克隆提取策略。这里的期望分位回归是非对称平方损失的 expectile，不等同于常见分位数回归的 pinball 损失。[1] 综述在 One-Step Methods 中讨论 IQL。[2]",
+    "mechanism": "先用数据动作的 Q 值拟合状态价值，较高估值侧给予不同权重；再以即时奖励和下一状态价值构造 Q 学习目标。策略训练只拟合数据中出现的动作，但按其优势大小加权，让较好动作得到更强学习信号，减少离线策略盲目外推。[1] 用 expectile 回归学习状态价值，再以优势加权方式从离线数据提取策略。[2]",
     "architecture": [
       {
         "name": "状态价值网络",
@@ -1436,10 +1983,42 @@
         "url": "https://openreview.net/forum?id=68n2s9ZJWF8",
         "pdfUrl": "https://openreview.net/pdf?id=68n2s9ZJWF8",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Survey on Offline Reinforcement Learning: Taxonomy, Review, and Open Problems",
+        "authors": "Rafael Figueiredo Prudencio, Marcos R. O. A. Maximo, Esther Luna Colombini",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "35",
+        "issue": "8",
+        "pages": "10237–10257",
+        "doi": "10.1109/TNNLS.2023.3250269",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3250269",
+        "pdfUrl": "https://arxiv.org/pdf/2203.01387v3",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "2023 在线发表、2024 卷期；已下载的作者公开稿 v3 为 IEEE 接收后版式，明确标记内容为最终接收内容、仅页码待定。",
+        "id": 2,
+        "journalKey": "tnnls"
       }
     ],
     "figure": null,
-    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
   },
   {
     "id": "decision-transformer",
@@ -1455,8 +2034,8 @@
     ],
     "level": "前沿",
     "summary": "把目标回报与历史轨迹输入 Transformer，直接预测下一动作。",
-    "overview": "Decision Transformer 将离线决策写成带条件的序列建模：把目标剩余回报、状态和动作按时间排列，训练因果 Transformer 预测数据中的动作。推理时输入期望达到的回报及当前历史，模型生成动作。原论文不采用通常的贝尔曼自举或显式策略梯度目标，而从轨迹条件分布中学习决策规律。[1]",
-    "mechanism": "回报、状态和动作分别经过嵌入，加上时间信息后交错排列。因果注意力仅访问当前可用的历史，动作输出通过监督损失学习。执行动作得到奖励后，相应更新剩余回报条件并继续预测；希望达到的回报仍需要处于数据可支持的合理范围。[1]",
+    "overview": "Decision Transformer 将离线决策写成带条件的序列建模：把目标剩余回报、状态和动作按时间排列，训练因果 Transformer 预测数据中的动作。推理时输入期望达到的回报及当前历史，模型生成动作。原论文不采用通常的贝尔曼自举或显式策略梯度目标，而从轨迹条件分布中学习决策规律。[1] 综述将 Decision Transformer 放在轨迹序列建模路线中讨论。[2]",
+    "mechanism": "回报、状态和动作分别经过嵌入，加上时间信息后交错排列。因果注意力仅访问当前可用的历史，动作输出通过监督损失学习。执行动作得到奖励后，相应更新剩余回报条件并继续预测；希望达到的回报仍需要处于数据可支持的合理范围。[1] 将 return-to-go、状态和动作组成序列，在给定目标回报条件下预测后续动作。[2]",
     "architecture": [
       {
         "name": "轨迹切片",
@@ -1509,9 +2088,43 @@
         "url": "https://proceedings.nips.cc/paper/2021/hash/7f489f642a0ddb10272b5c31057f0663-Abstract.html",
         "pdfUrl": "https://proceedings.nips.cc/paper/2021/file/7f489f642a0ddb10272b5c31057f0663-Paper.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Survey on Offline Reinforcement Learning: Taxonomy, Review, and Open Problems",
+        "authors": "Rafael Figueiredo Prudencio, Marcos R. O. A. Maximo, Esther Luna Colombini",
+        "year": 2024,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "volume": "35",
+        "issue": "8",
+        "pages": "10237–10257",
+        "doi": "10.1109/TNNLS.2023.3250269",
+        "url": "https://doi.org/10.1109/TNNLS.2023.3250269",
+        "pdfUrl": "https://arxiv.org/pdf/2203.01387v3",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "2023 在线发表、2024 卷期；已下载的作者公开稿 v3 为 IEEE 接收后版式，明确标记内容为最终接收内容、仅页码待定。",
+        "id": 2,
+        "journalKey": "tnnls"
       }
     ],
-    "figure": {
+    "figure": null,
+    "figureNote": "当前仅展示已核验 JCR Q1 期刊论文中的图。本条尚未核验到符合此标准的结构图，原始论文仍可在下方查阅。",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ],
+    "originalFigureSource": {
       "src": "assets/figures/rl-decision-transformer.png",
       "caption": "论文 Fig. 1：剩余回报、状态和动作交错输入因果 Transformer，由对应输出预测下一动作。由 NeurIPS 正式论文 PDF 裁取，图内内容未重绘。",
       "figureNumber": "Figure 1",
@@ -1522,8 +2135,7 @@
       "pdfUrl": "https://proceedings.nips.cc/paper/2021/file/7f489f642a0ddb10272b5c31057f0663-Paper.pdf",
       "verified": true,
       "authors": "Lili Chen et al."
-    },
-    "figureNote": ""
+    }
   },
   {
     "id": "dpo",
@@ -1539,8 +2151,8 @@
     ],
     "level": "前沿",
     "summary": "直接用优选与劣选回答成对训练模型。",
-    "overview": "DPO 从带 KL 正则的奖励最大化问题推导出直接优化语言模型的偏好损失。它使用同一提示下的优选和劣选回答，以及参考模型的概率，提升模型对优选回答的相对偏好。DPO 属于偏好优化方法；尽管与 RLHF 目标有理论联系，原方法训练时不需要交互式强化学习循环，也不单独拟合显式奖励模型。[1]",
-    "mechanism": "对每一对回答计算当前策略与参考策略的对数概率比，再把优选与劣选回答的差异送入分类式目标。参数控制偏离参考策略的程度。训练数据提供相对偏好，模型并非在每次梯度更新中在线采样新回答、打分并进行策略梯度更新。[1]",
+    "overview": "DPO 从带 KL 正则的奖励最大化问题推导出直接优化语言模型的偏好损失。它使用同一提示下的优选和劣选回答，以及参考模型的概率，提升模型对优选回答的相对偏好。DPO 属于偏好优化方法；尽管与 RLHF 目标有理论联系，原方法训练时不需要交互式强化学习循环，也不单独拟合显式奖励模型。[1] DPO 是从偏好数据直接优化策略的对齐方法。[2]",
+    "mechanism": "对每一对回答计算当前策略与参考策略的对数概率比，再把优选与劣选回答的差异送入分类式目标。参数控制偏离参考策略的程度。训练数据提供相对偏好，模型并非在每次梯度更新中在线采样新回答、打分并进行策略梯度更新。[1] 用策略相对于参考模型的对数概率比表示隐式奖励，代入 Bradley–Terry 偏好模型形成成对偏好损失。[2]",
     "architecture": [
       {
         "name": "偏好数据",
@@ -1593,9 +2205,73 @@
         "url": "https://proceedings.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html",
         "pdfUrl": "https://papers.neurips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
         "publicationType": "已发表"
+      },
+      {
+        "title": "A Survey of Direct Preference Optimization: Datasets, Theories, Variants, and Applications",
+        "authors": "Wenyi Xiao, Zechuan Wang, Leilei Gan, Shuai Zhao, Zongyue Li, Ruirui Lei, Wanggui He, Luu Anh Tuan, Long Chan, Hao Jiang, Zhou Zhao, Fei Wu",
+        "year": 2026,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "volume": "48",
+        "issue": "10",
+        "pages": "13079–13098",
+        "doi": "10.1109/TPAMI.2026.3704314",
+        "url": "https://doi.org/10.1109/TPAMI.2026.3704314",
+        "pdfUrl": "https://arxiv.org/pdf/2410.15595v4",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "role": "Q1 综述补充",
+        "versionNote": "正式期刊出版信息由 PubMed 与 DOI 核对；作者公开稿 v4（2026-06-09）在 arXiv 明确标记 Accepted by TPAMI 2026，关联同一正式 DOI，PDF 题目及作者与期刊记录相符。",
+        "id": 2,
+        "journalKey": "tpami"
       }
     ],
     "figure": {
+      "src": "assets/figures/q1-rl-extra-dpo-review.png",
+      "caption": "Q1 综述图 2：DPO 与 RLHF 的训练流程比较（作者最终接收稿）。",
+      "figureNumber": "Fig. 2",
+      "paperTitle": "A Survey of Direct Preference Optimization: Datasets, Theories, Variants, and Applications",
+      "sourceUrl": "https://doi.org/10.1109/TPAMI.2026.3704314",
+      "pdfUrl": "https://arxiv.org/pdf/2410.15595v4",
+      "page": 5,
+      "license": "作者/IEEE 保留权利。公开作者接收稿采用 arXiv 非独占分发许可（https://arxiv.org/licenses/nonexclusive-distrib/1.0/）；该许可本身不授予第三方转载权，不能标记为 CC BY。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "review",
+      "note": "直接提取 TPAMI 2026 综述作者最终接收稿 v4 第 5 页的完整 Fig. 2。上半图明确标示 DPO 的偏好对采集和最大似然优化，下半图展示 RLHF 的奖励模型训练与强化学习；这是综述比较图，非 DPO 原始论文图。保留图例和全部分图，未重绘。",
+      "extraction": {
+        "pdfPage": 5,
+        "xref": 754,
+        "pixels": [
+          3325,
+          1866
+        ],
+        "method": "Embedded raster image extraction; converted to PNG without drawing or content changes"
+      }
+    },
+    "figureNote": "",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ],
+    "originalFigureSource": {
       "src": "assets/figures/rl-dpo.png",
       "caption": "论文 Fig. 1：左侧展示先拟合奖励再进行强化学习的流程，右侧展示直接由偏好数据优化策略的 DPO 流程。由 NeurIPS 正式论文 PDF 裁取，图内内容未重绘。",
       "figureNumber": "Figure 1",
@@ -1606,8 +2282,7 @@
       "pdfUrl": "https://papers.neurips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
       "verified": true,
       "authors": "Rafael Rafailov et al."
-    },
-    "figureNote": ""
+    }
   },
   {
     "id": "grpo",
@@ -1623,8 +2298,8 @@
     ],
     "level": "前沿",
     "summary": "同一问题生成一组答案，用组内相对分数指导策略更新。",
-    "overview": "GRPO 在 DeepSeekMath 中提出，是针对语言模型训练的 PPO 变体。它对同一问题采样多个回答，用组内奖励构造相对优势，省去单独训练与策略同等规模的价值模型。原论文讨论结果监督和过程监督两种形式；它属于强化学习优化方法，底层语言模型结构仍可采用 Transformer 等网络。[1]",
-    "mechanism": "旧策略针对每个问题生成一组回答，奖励函数或模型给出得分。组内归一化得分形成优势信号，再通过新旧策略概率比与剪切目标更新策略，并加入相对参考策略的 KL 项。组内分数若几乎相同，能提供的有效区分信号就较弱。[1]",
+    "overview": "GRPO 在 DeepSeekMath 中提出，是针对语言模型训练的 PPO 变体。它对同一问题采样多个回答，用组内奖励构造相对优势，省去单独训练与策略同等规模的价值模型。原论文讨论结果监督和过程监督两种形式；它属于强化学习优化方法，底层语言模型结构仍可采用 Transformer 等网络。[1] Nature 正式论文进一步记录了 GRPO 在 DeepSeek-R1 推理后训练中的使用，作为原始算法文献之外的 Q1 期刊依据。[2]",
+    "mechanism": "旧策略针对每个问题生成一组回答，奖励函数或模型给出得分。组内归一化得分形成优势信号，再通过新旧策略概率比与剪切目标更新策略，并加入相对参考策略的 KL 项。组内分数若几乎相同，能提供的有效区分信号就较弱。[1] 该论文的方法部分与扩展数据图 2 对比了 PPO 的价值估计和 GRPO 的组内相对优势；图中是语言模型训练配置，不是所有强化学习任务的通用网络拓扑。[2]",
     "architecture": [
       {
         "name": "组内采样",
@@ -1677,9 +2352,174 @@
         "url": "https://arxiv.org/abs/2402.03300",
         "pdfUrl": "https://arxiv.org/pdf/2402.03300",
         "publicationType": "预印本"
+      },
+      {
+        "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+        "authors": "Daya Guo, Dejian Yang, Haowei Zhang, et al.",
+        "year": 2025,
+        "venue": "Nature 645:633–638",
+        "url": "https://doi.org/10.1038/s41586-025-09422-z",
+        "doi": "10.1038/s41586-025-09422-z",
+        "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "id": 2,
+        "journalKey": "nature"
       }
     ],
-    "figure": null,
-    "figureNote": "原始文献为预印本；本版暂未收录正式发表论文中的 GRPO 结构图。"
+    "figure": {
+      "src": "assets/figures/q1-grpo.png",
+      "caption": "语言模型后训练中 PPO 与 GRPO 的结构对照",
+      "figureNumber": "Extended Data Fig. 2",
+      "paperTitle": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+      "sourceUrl": "https://doi.org/10.1038/s41586-025-09422-z",
+      "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+      "page": 10,
+      "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "application",
+      "note": "取自 Nature 论文的扩展数据图。下半部分说明 GRPO 的组内奖励比较，上半部分是语言模型后训练中的 PPO 配置；参考模型与奖励模型并非所有一般控制任务中的 PPO 都必须具有的模块。图中文字保留原样。"
+    },
+    "figureNote": "",
+    "capabilities": [
+      "reinforcement-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning"
+    ]
+  },
+  {
+    "id": "deepseek-r1",
+    "name": "DeepSeek-R1",
+    "fullName": "DeepSeek-R1 reasoning model",
+    "category": "rl",
+    "family": "语言模型强化学习",
+    "year": 2025,
+    "tags": [
+      "推理模型",
+      "强化学习",
+      "GRPO",
+      "蒸馏"
+    ],
+    "level": "前沿",
+    "summary": "以多阶段监督微调与强化学习，提高语言模型处理可验证推理任务的能力。",
+    "overview": "DeepSeek-R1 是基于预训练语言模型进行后训练的推理模型。Nature 论文先研究直接强化学习的 R1-Zero，再通过冷启动监督微调、推理强化学习、拒绝采样与通用数据微调、后续对齐训练构建 R1。两者训练流程不同，不能把 R1 概括为从头训练或完全没有监督数据。[1]",
+    "mechanism": "基础模型先用少量冷启动长推理示例进行监督微调，再以可检查的任务反馈训练推理能力。生成的候选经过筛选后与非推理数据组成后续监督训练集，最后继续强化学习。GRPO 对同一问题的一组回答计算相对优势，避免为该阶段单独训练与策略同规模的价值网络；蒸馏则把所得推理样本用于训练较小模型。[1]",
+    "architecture": [
+      {
+        "name": "预训练基础模型",
+        "description": "以 DeepSeek-V3 Base 提供语言与知识表示；R1 论文研究的是后训练流程。[1]"
+      },
+      {
+        "name": "冷启动与推理强化学习",
+        "description": "用冷启动示例稳定输出风格，再围绕可验证任务反馈优化推理策略。[1]"
+      },
+      {
+        "name": "拒绝采样与监督微调",
+        "description": "筛选模型生成的推理样本，与非推理数据一起用于监督微调。[1]"
+      },
+      {
+        "name": "后续强化学习与蒸馏",
+        "description": "继续优化多类任务的行为，并把生成的推理样本迁移到较小模型。[1]"
+      }
+    ],
+    "strengths": [
+      "适合有自动验证器的数学与代码任务，奖励信号较容易检查。",
+      "把推理后训练流程公开为可研究的多阶段方案。",
+      "可通过蒸馏把大模型产生的推理样本用于较小模型。"
+    ],
+    "limitations": [
+      "长回答会增加推理耗时与计算开销，延长思考不保证每次正确。",
+      "奖励设计与数据分布会影响所学行为，不能把可验证任务结果外推到所有场景。",
+      "完整后训练和评估需要较多算力、可靠验证器及数据治理。"
+    ],
+    "useCases": [
+      "研究语言模型的强化学习后训练。",
+      "对带测试用例的代码与数学问题进行候选生成。",
+      "构建领域推理数据，并评估蒸馏后的小模型。"
+    ],
+    "inputs": "文本提示、问题及后训练阶段的验证或偏好反馈",
+    "outputs": "文本回答与生成的推理过程；不保证推理文字完整反映内部计算",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "grpo",
+      "ppo",
+      "gpt",
+      "dpo"
+    ],
+    "capabilities": [
+      "reinforcement-learning",
+      "generative-modeling",
+      "transfer-learning"
+    ],
+    "paradigms": [
+      "reinforcement-learning",
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+        "authors": "Daya Guo, Dejian Yang, Haowei Zhang, et al.",
+        "year": 2025,
+        "venue": "Nature 645:633–638",
+        "url": "https://doi.org/10.1038/s41586-025-09422-z",
+        "doi": "10.1038/s41586-025-09422-z",
+        "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+        "publicationType": "已发表",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "MULTIDISCIPLINARY SCIENCES",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        },
+        "journalKey": "nature"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/q1-deepseek-r1.png",
+      "caption": "DeepSeek-R1-Zero 与 DeepSeek-R1 的多阶段训练流程",
+      "figureNumber": "Fig. 2",
+      "paperTitle": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+      "sourceUrl": "https://doi.org/10.1038/s41586-025-09422-z",
+      "pdfUrl": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+      "page": 3,
+      "license": "CC BY 4.0：https://creativecommons.org/licenses/by/4.0/；截取原论文图，未重绘。第三方材料以原文图注为准。",
+      "verified": true,
+      "jcr": {
+        "quartile": "Q1",
+        "year": 2024,
+        "releaseYear": 2025,
+        "category": "MULTIDISCIPLINARY SCIENCES",
+        "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6245&cmsDataID=0",
+        "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+        "verified": true
+      },
+      "scope": "original",
+      "note": "取自 Nature 正式发表版，PDF 第 3 页（期刊第 635 页）。只裁去图外正文，图中模块和箭头保持原样。R1 的多阶段训练包含监督微调与强化学习，不等同于仅用 GRPO 的单一步骤。"
+    },
+    "figureNote": "",
+    "collection": "q1-verified"
   }
 ]
