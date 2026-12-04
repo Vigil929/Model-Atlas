@@ -1,0 +1,3124 @@
+[
+  {
+    "id": "mlp",
+    "name": "MLP",
+    "fullName": "Multilayer Perceptron",
+    "category": "dl",
+    "family": "基础网络",
+    "year": 1986,
+    "tags": [
+      "表格数据",
+      "回归",
+      "分类",
+      "基础网络"
+    ],
+    "level": "入门",
+    "summary": "用多层全连接变换学习输入与输出之间的非线性关系。",
+    "overview": "MLP 将多个全连接层依次连接，在层与层之间加入非线性函数，让网络能够表达简单加权求和难以描述的关系。输入通常是一组固定长度的特征，输出可以是类别、一个数值或多个连续值。这里引用的 1986 年论文是反向传播训练多层网络的代表文献，并不把这一年当作所有多层感知机思想的起点。[1]",
+    "mechanism": "每一层先把前一层的数值按权重相加，再经过非线性激活。最后根据预测与目标之间的差距计算损失，利用反向传播逐层计算参数的影响并更新权重。隐藏层学到的是中间特征，其含义不一定与某个物理量一一对应。[1]",
+    "architecture": [
+      {
+        "name": "输入层",
+        "description": "接收经过合理编码和缩放的固定长度特征。"
+      },
+      {
+        "name": "隐藏层",
+        "description": "全连接变换与非线性激活反复组合。"
+      },
+      {
+        "name": "输出层",
+        "description": "按分类或回归任务生成预测。"
+      },
+      {
+        "name": "学习过程",
+        "description": "从损失反向计算梯度并更新各层参数。"
+      }
+    ],
+    "strengths": [
+      "结构直观，容易作为神经网络基线",
+      "输出维度灵活，便于直接预测多点曲线",
+      "可方便接入不同损失和约束"
+    ],
+    "limitations": [
+      "不会自动利用图像空间或序列顺序结构",
+      "小样本时容易拟合偶然关系",
+      "深度、宽度和正则化选择会明显影响结果"
+    ],
+    "useCases": [
+      "固定属性到性能指标的回归",
+      "静态参数到离散曲线的多输出预测",
+      "表格分类和其他网络的预测头"
+    ],
+    "inputs": "固定长度的数值或编码特征向量",
+    "outputs": "类别概率、标量或向量",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "cnn",
+      "transformer",
+      "autoencoder"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Learning representations by back-propagating errors",
+        "authors": "David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams",
+        "year": 1986,
+        "venue": "Nature",
+        "url": "https://doi.org/10.1038/323533a0",
+        "pdfUrl": "",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "cnn",
+    "name": "CNN / LeNet",
+    "fullName": "Convolutional Neural Network / LeNet-5",
+    "category": "dl",
+    "family": "卷积网络",
+    "year": 1998,
+    "tags": [
+      "图像",
+      "信号",
+      "局部特征",
+      "分类"
+    ],
+    "level": "入门",
+    "summary": "让同一组小滤波器在不同位置寻找相似的局部特征。",
+    "overview": "卷积网络把局部连接与参数共享引入神经网络：一个滤波器可以在图像不同位置反复使用，从边缘、笔画等局部信息逐步构成更复杂的表示。LeNet-5 是这一思路在手写字符识别中的经典实例。1998 年论文系统介绍了卷积网络及其文档识别应用，本条以它说明 CNN 的基本结构。[1]",
+    "mechanism": "卷积层在局部窗口内计算特征，降采样层压缩空间分辨率，后续层整合更大范围的信息，最后通过输出层完成识别。LeNet-5 的具体激活与降采样设计具有历史特点，不能直接等同于今天所有使用 ReLU 和最大池化的 CNN。[1]",
+    "architecture": [
+      {
+        "name": "输入图像",
+        "description": "保留像素在空间上的邻接关系。"
+      },
+      {
+        "name": "卷积特征",
+        "description": "共享滤波器提取局部模式。"
+      },
+      {
+        "name": "降采样",
+        "description": "压缩分辨率并逐渐扩大有效观察范围。"
+      },
+      {
+        "name": "预测层",
+        "description": "汇总高层特征，输出类别或数值。"
+      }
+    ],
+    "strengths": [
+      "适合具有局部连续结构的数据",
+      "参数共享减少独立参数数量",
+      "成熟的预训练网络便于迁移"
+    ],
+    "limitations": [
+      "远距离关系通常需要多层传播",
+      "旋转和尺度变化并非天然完全不变",
+      "卷积设计需匹配一维、二维或三维数据"
+    ],
+    "useCases": [
+      "图像分类与工业视觉",
+      "时序信号的局部波形识别",
+      "分割、检测和科学场预测的骨干网络"
+    ],
+    "inputs": "图像、规则网格或一维信号",
+    "outputs": "特征图、类别或回归结果",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "alexnet",
+      "resnet",
+      "unet"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Gradient-Based Learning Applied to Document Recognition",
+        "authors": "Yann LeCun, Léon Bottou, Yoshua Bengio, Patrick Haffner",
+        "year": 1998,
+        "venue": "Proceedings of the IEEE",
+        "url": "https://bottou.org/papers/lecun-98h",
+        "pdfUrl": "https://leon.bottou.org/publications/pdf/ieee-1998.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "alexnet",
+    "name": "AlexNet",
+    "fullName": "AlexNet",
+    "category": "dl",
+    "family": "卷积网络",
+    "year": 2012,
+    "tags": [
+      "图像分类",
+      "卷积",
+      "经典架构"
+    ],
+    "level": "入门",
+    "summary": "把深卷积、ReLU、GPU 训练和正则化结合到大规模图像分类。",
+    "overview": "AlexNet 是 2012 年 ImageNet 分类研究中的代表性深卷积网络。原论文网络包含五个卷积层和三个全连接层，使用 ReLU、数据增强与 dropout，并通过 GPU 进行训练。它展示了在较大训练集上联合学习多层视觉表示的效果，也成为理解后续卷积网络演进的常用起点。[1]",
+    "mechanism": "图像先经过卷积和池化形成多层视觉特征，再由全连接层进行分类。ReLU 提供非线性，数据增强增加训练输入的变化，dropout 用于减少全连接层对特定单元组合的依赖。原文的双 GPU 分组连接还受到当时显存条件影响。[1]",
+    "architecture": [
+      {
+        "name": "图像输入",
+        "description": "裁剪及增强后的图像进入网络。"
+      },
+      {
+        "name": "卷积堆叠",
+        "description": "五个卷积层提取逐级视觉特征。"
+      },
+      {
+        "name": "全连接层",
+        "description": "将空间特征转换为分类表示。"
+      },
+      {
+        "name": "分类输出",
+        "description": "输出各类别的相对概率。"
+      }
+    ],
+    "strengths": [
+      "便于学习现代图像网络的基本组件",
+      "结构明确，适合历史对照实验",
+      "预训练特征可用于迁移基线"
+    ],
+    "limitations": [
+      "全连接层参数较多",
+      "早期大步长卷积可能损失细节",
+      "通常不是资源效率优先时的首选"
+    ],
+    "useCases": [
+      "卷积网络教学",
+      "图像分类历史基线",
+      "迁移学习方法的基础对照"
+    ],
+    "inputs": "图像张量",
+    "outputs": "图像类别概率",
+    "complexity": "中",
+    "dataNeed": "大量",
+    "related": [
+      "cnn",
+      "vgg",
+      "resnet"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "ImageNet Classification with Deep Convolutional Neural Networks",
+        "authors": "Alex Krizhevsky, Ilya Sutskever, Geoffrey E. Hinton",
+        "year": 2012,
+        "venue": "NeurIPS",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+        "pdfUrl": "https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "vgg",
+    "name": "VGG",
+    "fullName": "Very Deep Convolutional Networks",
+    "category": "dl",
+    "family": "卷积网络",
+    "year": 2015,
+    "tags": [
+      "图像分类",
+      "小卷积核",
+      "视觉特征"
+    ],
+    "level": "入门",
+    "summary": "用重复的小卷积核堆叠，让更深的网络学习复杂视觉特征。",
+    "overview": "VGG 研究了卷积网络深度对大规模图像识别的影响。它大量使用 3×3 卷积核，以规则的结构堆叠到 16 或 19 个带权重层。小卷积层连续叠加能够逐步扩大观察范围，同时增加非线性变换。常见的 VGG-16 和 VGG-19 对应不同深度配置，原论文还讨论了特征向其他数据集的迁移。[1]",
+    "mechanism": "同一阶段内多次执行小卷积，随后用池化降低分辨率，再进入通道数更多的下一阶段。网络末端使用全连接分类器。结构的关键是保持小滤波器的规则堆叠，并通过逐步加深网络研究表示能力变化。[1]",
+    "architecture": [
+      {
+        "name": "卷积组",
+        "description": "连续的 3×3 卷积与非线性激活。"
+      },
+      {
+        "name": "池化层",
+        "description": "降低空间尺寸并进入下一特征阶段。"
+      },
+      {
+        "name": "深层表示",
+        "description": "整合更大感受野中的视觉信息。"
+      },
+      {
+        "name": "分类器",
+        "description": "全连接层输出类别。"
+      }
+    ],
+    "strengths": [
+      "模块规则，容易理解和修改",
+      "中间特征便于研究视觉表示",
+      "适合作为感知特征的基础网络"
+    ],
+    "limitations": [
+      "参数量及计算开销较大",
+      "缺少残差捷径，进一步加深更难训练",
+      "部署效率通常不如轻量网络"
+    ],
+    "useCases": [
+      "图像特征提取",
+      "视觉网络结构教学",
+      "感知损失和迁移实验的基础骨干"
+    ],
+    "inputs": "图像张量",
+    "outputs": "视觉特征或分类概率",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "alexnet",
+      "resnet",
+      "mobilenet"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+        "authors": "Karen Simonyan, Andrew Zisserman",
+        "year": 2015,
+        "venue": "ICLR",
+        "url": "https://arxiv.org/abs/1409.1556",
+        "pdfUrl": "https://arxiv.org/pdf/1409.1556",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "resnet",
+    "name": "ResNet",
+    "fullName": "Deep Residual Network",
+    "category": "dl",
+    "family": "卷积网络",
+    "year": 2016,
+    "tags": [
+      "图像",
+      "残差连接",
+      "骨干网络"
+    ],
+    "level": "入门",
+    "summary": "让网络学习在原有表示上增加多少修正，从而训练更深的模型。",
+    "overview": "ResNet 用残差连接改善深层网络的优化：一个模块的输出由输入本身与新学到的变换相加得到。原论文关注的是网络加深后训练误差反而上升的退化问题，并将普通映射改写为残差映射。ResNet-18、34、50 等配置具有不同深度与模块设计，其中较深版本通常采用瓶颈结构。[1]",
+    "mechanism": "输入沿两条路径传播：主分支经过卷积等变换，捷径分支直接保留输入或进行维度投影。两路结果相加形成输出。这个结构允许模块在需要时接近恒等变换，也为跨层的信息和梯度传播提供更直接的路径。[1]",
+    "architecture": [
+      {
+        "name": "主分支",
+        "description": "用卷积学习对当前特征的修正。"
+      },
+      {
+        "name": "捷径分支",
+        "description": "直接传递输入，维度不一致时投影。"
+      },
+      {
+        "name": "残差合并",
+        "description": "把两条分支逐元素相加。"
+      },
+      {
+        "name": "任务输出",
+        "description": "堆叠残差模块后完成分类或密集预测。"
+      }
+    ],
+    "strengths": [
+      "深层网络通常更容易优化",
+      "适合作为多类视觉任务的通用骨干",
+      "结构容易扩展到序列和科学计算网络"
+    ],
+    "limitations": [
+      "更深并不自动意味着更好泛化",
+      "大模型仍需要较多训练与推理资源",
+      "特征解释仍需额外分析"
+    ],
+    "useCases": [
+      "图像分类与检测骨干",
+      "工业视觉中的迁移学习",
+      "需要稳定训练的深层回归网络"
+    ],
+    "inputs": "图像或其他适配后的张量",
+    "outputs": "深层特征、类别或回归输出",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "cnn",
+      "densenet",
+      "efficientnet"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Deep Residual Learning for Image Recognition",
+        "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",
+        "year": 2016,
+        "venue": "CVPR",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html",
+        "pdfUrl": "https://arxiv.org/pdf/1512.03385",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-resnet.png",
+      "caption": "原论文残差学习模块：残差分支与恒等捷径相加",
+      "figureNumber": "Figure 2",
+      "page": 2,
+      "paperTitle": "Deep Residual Learning for Image Recognition",
+      "sourceUrl": "https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html",
+      "pdfUrl": "https://arxiv.org/pdf/1512.03385",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "densenet",
+    "name": "DenseNet",
+    "fullName": "Densely Connected Convolutional Network",
+    "category": "dl",
+    "family": "卷积网络",
+    "year": 2017,
+    "tags": [
+      "图像",
+      "特征复用",
+      "密集连接"
+    ],
+    "level": "进阶",
+    "summary": "把前面各层的特征保留下来，拼接后交给后续层继续使用。",
+    "overview": "DenseNet 在一个密集块内部，把每一层的输出连接到其后所有层。它与 ResNet 的主要差别是合并方式：DenseNet 拼接特征通道，ResNet 通常逐元素相加。原论文借此促进特征复用和信息传播，并通过较小的新增通道数控制每层生成的新特征数量。[1]",
+    "mechanism": "某一层接收该密集块内所有先前层的特征拼接，再生成少量新通道。块与块之间通过过渡层压缩通道并降低分辨率。随着块内层数增加，保留的特征越来越多，因此参数数量较少并不等于中间激活占用也少。[1]",
+    "architecture": [
+      {
+        "name": "密集输入",
+        "description": "收集同一块中先前所有层的特征。"
+      },
+      {
+        "name": "新特征生成",
+        "description": "当前层只增加一组新通道。"
+      },
+      {
+        "name": "通道拼接",
+        "description": "旧特征与新特征一起传到后续层。"
+      },
+      {
+        "name": "过渡层",
+        "description": "压缩通道并下采样。"
+      }
+    ],
+    "strengths": [
+      "有利于复用不同层次的视觉特征",
+      "相同任务下可采用较小的新增通道数",
+      "跨层连接使浅层信息更易保留"
+    ],
+    "limitations": [
+      "特征拼接会增加激活存储",
+      "内存访问和连接实现影响速度",
+      "深密集块不一定适合受限设备"
+    ],
+    "useCases": [
+      "图像分类骨干",
+      "希望保留多层细节的视觉任务",
+      "研究特征复用与参数效率"
+    ],
+    "inputs": "图像张量",
+    "outputs": "密集视觉特征或类别",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "resnet",
+      "cnn",
+      "unet"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Densely Connected Convolutional Networks",
+        "authors": "Gao Huang, Zhuang Liu, Laurens van der Maaten, Kilian Q. Weinberger",
+        "year": 2017,
+        "venue": "CVPR",
+        "url": "https://arxiv.org/abs/1608.06993",
+        "pdfUrl": "https://arxiv.org/pdf/1608.06993",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "efficientnet",
+    "name": "EfficientNet",
+    "fullName": "EfficientNet",
+    "category": "dl",
+    "family": "卷积网络",
+    "year": 2019,
+    "tags": [
+      "图像",
+      "模型缩放",
+      "计算效率"
+    ],
+    "level": "进阶",
+    "summary": "协调网络深度、宽度和输入分辨率，而不是只扩大其中一项。",
+    "overview": "EfficientNet 系统研究了如何扩大卷积网络。原论文提出复合缩放：在给定资源增加幅度时，按相互协调的比例增加深度、宽度和分辨率。作者先获得基础网络 EfficientNet-B0，再使用复合缩放形成多个规模版本。它同时涉及骨干设计和模型缩放方法，不能仅理解为把网络层数加多。[1]",
+    "mechanism": "基础网络使用移动倒置瓶颈类模块等组件，在扩展时由统一的缩放系数协调层数、通道和图像尺寸。三者共同决定表达能力和计算量；比较不同版本时，需要同时考虑输入分辨率和实际硬件运行时间。[1]",
+    "architecture": [
+      {
+        "name": "基础骨干",
+        "description": "以 B0 的卷积模块配置为起点。"
+      },
+      {
+        "name": "复合缩放",
+        "description": "协调增加深度、宽度和分辨率。"
+      },
+      {
+        "name": "多尺度特征",
+        "description": "逐阶段提取视觉表示。"
+      },
+      {
+        "name": "分类头",
+        "description": "汇总特征并完成预测。"
+      }
+    ],
+    "strengths": [
+      "为资源预算下的模型扩展提供清晰思路",
+      "可在多个规模版本中选择",
+      "适合利用成熟权重开展迁移实验"
+    ],
+    "limitations": [
+      "更高分辨率仍会增加显存与延迟",
+      "理论计算量不完全代表设备速度",
+      "训练策略和输入预处理影响较大"
+    ],
+    "useCases": [
+      "图像分类中的资源精度折中",
+      "有限显存下的迁移学习",
+      "需要比较不同模型规模的实验"
+    ],
+    "inputs": "指定分辨率的图像",
+    "outputs": "视觉特征或类别概率",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "resnet",
+      "mobilenet",
+      "vit"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+        "authors": "Mingxing Tan, Quoc V. Le",
+        "year": 2019,
+        "venue": "ICML",
+        "url": "https://proceedings.mlr.press/v97/tan19a.html",
+        "pdfUrl": "https://arxiv.org/pdf/1905.11946",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "mobilenet",
+    "name": "MobileNet",
+    "fullName": "MobileNets",
+    "category": "dl",
+    "family": "卷积网络",
+    "year": 2017,
+    "tags": [
+      "轻量模型",
+      "移动端",
+      "图像"
+    ],
+    "level": "入门",
+    "summary": "把空间滤波和通道混合分开，以减少普通卷积的计算。",
+    "overview": "MobileNet 面向移动和嵌入式视觉应用。初代模型采用深度可分离卷积：先对每个通道独立进行空间卷积，再用 1×1 卷积混合通道。原论文还通过宽度倍率和分辨率倍率调整成本。本条讲解 MobileNet V1；V2 的倒置残差等后续设计应作为不同版本理解，不能混在初代结构中。[1]",
+    "mechanism": "标准卷积同时处理空间邻域和通道组合，MobileNet V1 将这两件事拆成两步。深度卷积关注各通道内部的局部模式，逐点卷积整合通道信息。减小通道数和输入尺寸可以降低成本，同时也会限制可保留的信息。[1]",
+    "architecture": [
+      {
+        "name": "深度卷积",
+        "description": "各输入通道独立提取空间特征。"
+      },
+      {
+        "name": "逐点卷积",
+        "description": "通过 1×1 卷积组合不同通道。"
+      },
+      {
+        "name": "轻量堆叠",
+        "description": "反复组合两类运算并适时下采样。"
+      },
+      {
+        "name": "任务头",
+        "description": "输出分类或供检测器使用的特征。"
+      }
+    ],
+    "strengths": [
+      "容易按照设备预算缩减规模",
+      "空间与通道计算分开，结构直观",
+      "适合移动端视觉的基础骨干"
+    ],
+    "limitations": [
+      "过度压缩会损失表示能力",
+      "硬件算子支持影响实际延迟",
+      "复杂场景可能需要更大骨干"
+    ],
+    "useCases": [
+      "移动设备图像分类",
+      "边缘视觉识别",
+      "低功耗检测或分割的骨干"
+    ],
+    "inputs": "图像张量",
+    "outputs": "紧凑视觉特征或类别",
+    "complexity": "低",
+    "dataNeed": "中等",
+    "related": [
+      "efficientnet",
+      "cnn",
+      "resnet"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications",
+        "authors": "Andrew G. Howard et al.",
+        "year": 2017,
+        "venue": "arXiv 技术报告",
+        "url": "https://arxiv.org/abs/1704.04861",
+        "pdfUrl": "https://arxiv.org/pdf/1704.04861",
+        "publicationType": "预印本"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "unet",
+    "name": "U-Net",
+    "fullName": "U-Net",
+    "category": "dl",
+    "family": "卷积网络",
+    "year": 2015,
+    "tags": [
+      "图像分割",
+      "编码器解码器",
+      "跳跃连接"
+    ],
+    "level": "入门",
+    "summary": "先概括整张图，再把细节接回来，给每个像素分配标签。",
+    "overview": "U-Net 最初面向生物医学图像分割。它由收缩路径和扩张路径组成：前者逐步提取范围更大的上下文，后者恢复空间分辨率。对应尺度之间的跳跃连接把较早保留的细节传给解码端，使网络既能判断某处属于什么，又能更准确地定位边界。原文还强调利用数据增强提高有限标注图像的使用效率。[1]",
+    "mechanism": "编码器通过卷积和下采样形成多尺度特征；解码器逐级上采样，并与同尺度的编码特征拼接。最终的卷积把每个位置映射为分割输出。原版使用有效卷积和裁剪拼接，现代实现可能采用填充卷积等变体。[1]",
+    "architecture": [
+      {
+        "name": "收缩路径",
+        "description": "提取上下文并降低空间分辨率。"
+      },
+      {
+        "name": "跨层连接",
+        "description": "保存各尺度的定位细节。"
+      },
+      {
+        "name": "扩张路径",
+        "description": "上采样并融合对应编码特征。"
+      },
+      {
+        "name": "像素输出",
+        "description": "为每个位置预测类别或连续场值。"
+      }
+    ],
+    "strengths": [
+      "上下文和局部细节可以同时利用",
+      "适合需要精确定位的密集输出",
+      "容易扩展到一维、二维和三维数据"
+    ],
+    "limitations": [
+      "高分辨率跳跃特征占用显存",
+      "样本少时仍依赖增强与良好划分",
+      "普通版本不自动保证物理规律"
+    ],
+    "useCases": [
+      "医学与工业图像分割",
+      "图像到图像回归",
+      "规则网格场数据的代理预测"
+    ],
+    "inputs": "图像或规则网格场",
+    "outputs": "与空间位置对应的分割图或连续输出场",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "cnn",
+      "resnet",
+      "latent-diffusion"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+        "authors": "Olaf Ronneberger, Philipp Fischer, Thomas Brox",
+        "year": 2015,
+        "venue": "MICCAI",
+        "url": "https://arxiv.org/abs/1505.04597",
+        "pdfUrl": "https://arxiv.org/pdf/1505.04597",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-unet.png",
+      "caption": "原论文 U-Net 收缩路径、扩张路径与跳跃连接",
+      "figureNumber": "Fig. 1",
+      "page": 2,
+      "paperTitle": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+      "sourceUrl": "https://arxiv.org/abs/1505.04597",
+      "pdfUrl": "https://arxiv.org/pdf/1505.04597",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "rnn",
+    "name": "RNN",
+    "fullName": "Recurrent Neural Network",
+    "category": "dl",
+    "family": "序列网络",
+    "year": 1990,
+    "tags": [
+      "序列",
+      "循环状态",
+      "时间信息"
+    ],
+    "level": "入门",
+    "summary": "把上一时刻的内部状态带到下一时刻，逐步处理序列。",
+    "overview": "循环神经网络在处理当前输入时，同时使用上一时刻保留下来的隐藏状态，因此能把历史信息带入后续计算。Elman 的简单循环网络是这一思想的经典实例：隐藏层状态被复制到上下文单元，再参与下一步计算。本条以这一代表模型说明 RNN，而不是把所有循环网络都归结为同一具体结构。[1]",
+    "mechanism": "每个时间步复用同一组参数，将当前观测与旧状态合并生成新状态。输出可以在每一步给出，也可以只读取最终状态。训练时需要沿展开的时间链传播误差信号，较长链条会使梯度和有效记忆的学习更困难。[1]",
+    "architecture": [
+      {
+        "name": "当前输入",
+        "description": "读取序列中的一个位置。"
+      },
+      {
+        "name": "上下文状态",
+        "description": "取出上一时刻的隐藏表示。"
+      },
+      {
+        "name": "循环更新",
+        "description": "合并输入和旧状态得到新状态。"
+      },
+      {
+        "name": "输出读取",
+        "description": "在每步或末步形成预测。"
+      }
+    ],
+    "strengths": [
+      "自然表达有顺序的数据处理",
+      "参数在时间上共享",
+      "可采用连续状态进行在线推理"
+    ],
+    "limitations": [
+      "长距离依赖学习较困难",
+      "训练的时间维度不易完全并行",
+      "状态压缩可能丢失早期细节"
+    ],
+    "useCases": [
+      "短序列分类",
+      "顺序信号预测的基础对照",
+      "理解 LSTM 和 GRU 的前置模型"
+    ],
+    "inputs": "按时间或顺序排列的向量序列",
+    "outputs": "每步输出或整个序列的表示",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "lstm",
+      "gru",
+      "tcn"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Finding Structure in Time",
+        "authors": "Jeffrey L. Elman",
+        "year": 1990,
+        "venue": "Cognitive Science",
+        "url": "https://doi.org/10.1207/s15516709cog1402_1",
+        "pdfUrl": "",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "lstm",
+    "name": "LSTM",
+    "fullName": "Long Short-Term Memory",
+    "category": "dl",
+    "family": "序列网络",
+    "year": 1997,
+    "tags": [
+      "时序预测",
+      "门控",
+      "长期依赖"
+    ],
+    "level": "入门",
+    "summary": "用受控的记忆单元决定哪些信息继续保留、更新或输出。",
+    "overview": "LSTM 为循环网络引入记忆单元和门控机制，以改善长时间跨度上的学习。1997 年论文提出核心记忆机制，随后关于遗忘门的工作完善了常见形式。今天常用的 LSTM 通常具有输入门、遗忘门和输出门，因此解释现代结构时需要同时区分原始论文与后续扩展。[1][2]",
+    "mechanism": "每个时间步先根据当前输入和旧隐藏状态计算各个门。遗忘门调节旧记忆的保留程度，输入门控制新内容写入，输出门决定从记忆中读出多少作为隐藏状态。记忆更新采用加法路径，但这不代表任意长度的信息都能无损保存。[1][2]",
+    "architecture": [
+      {
+        "name": "门值计算",
+        "description": "从当前输入和先前状态估计各门。"
+      },
+      {
+        "name": "记忆更新",
+        "description": "保留部分旧内容并加入新候选信息。"
+      },
+      {
+        "name": "隐藏状态",
+        "description": "通过输出门读取更新后的记忆。"
+      },
+      {
+        "name": "序列预测",
+        "description": "根据状态输出数值、类别或下一步结果。"
+      }
+    ],
+    "strengths": [
+      "适合含时间依赖的中等长度序列",
+      "可以逐步接收新观测",
+      "对多变量传感器序列有清晰建模方式"
+    ],
+    "limitations": [
+      "门控增加参数与运算",
+      "长序列训练仍可能困难",
+      "单向结构不能直接使用未来上下文"
+    ],
+    "useCases": [
+      "多变量时间序列预测",
+      "设备状态与信号识别",
+      "序列到序列的工程预测基线"
+    ],
+    "inputs": "按时间排列的观测向量",
+    "outputs": "下一时刻值、序列输出或状态表示",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "rnn",
+      "gru",
+      "tcn"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Long Short-Term Memory",
+        "authors": "Sepp Hochreiter, Jürgen Schmidhuber",
+        "year": 1997,
+        "venue": "Neural Computation",
+        "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+        "pdfUrl": "",
+        "publicationType": "已发表"
+      },
+      {
+        "id": 2,
+        "title": "Learning to Forget: Continual Prediction with LSTM",
+        "authors": "Felix A. Gers, Jürgen Schmidhuber, Fred Cummins",
+        "year": 2000,
+        "venue": "Neural Computation",
+        "url": "https://doi.org/10.1162/089976600300015015",
+        "pdfUrl": "",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "gru",
+    "name": "GRU",
+    "fullName": "Gated Recurrent Unit",
+    "category": "dl",
+    "family": "序列网络",
+    "year": 2014,
+    "tags": [
+      "时序预测",
+      "门控",
+      "序列编码"
+    ],
+    "level": "入门",
+    "summary": "用更新门和重置门控制状态变化，结构比常见 LSTM 更紧凑。",
+    "overview": "GRU 出自关于 RNN 编码器—解码器的机器翻译研究。它把门控机制引入循环单元，以更新门调节新旧状态的混合，并用重置门控制旧信息如何参与候选状态的计算。GRU 通常只维护一组隐藏状态，不像常见 LSTM 那样区分记忆状态和隐藏输出。[1]",
+    "mechanism": "重置门先决定计算候选状态时使用多少旧状态，更新门再控制最终结果中旧状态与新候选的比例。每个位置重复这一过程，编码器可以将输入序列压缩成表示，解码器据此生成另一条序列。[1]",
+    "architecture": [
+      {
+        "name": "输入与旧状态",
+        "description": "提供当前观测和历史上下文。"
+      },
+      {
+        "name": "重置门",
+        "description": "调节历史信息对新候选的影响。"
+      },
+      {
+        "name": "更新门",
+        "description": "融合旧状态与候选状态。"
+      },
+      {
+        "name": "输出",
+        "description": "读取新状态完成预测或继续解码。"
+      }
+    ],
+    "strengths": [
+      "门控结构较简洁",
+      "同等隐藏宽度下参数通常少于常见 LSTM",
+      "适合作为序列任务的有力基线"
+    ],
+    "limitations": [
+      "仍依赖逐步循环计算",
+      "更简单的状态未必适合所有任务",
+      "长序列信息仍受状态容量限制"
+    ],
+    "useCases": [
+      "传感器序列预测",
+      "序列分类与编码",
+      "需要控制循环模型规模的任务"
+    ],
+    "inputs": "有序向量序列",
+    "outputs": "序列表示或逐步预测",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "rnn",
+      "lstm",
+      "tcn"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation",
+        "authors": "Kyunghyun Cho et al.",
+        "year": 2014,
+        "venue": "EMNLP",
+        "url": "https://aclanthology.org/D14-1179/",
+        "pdfUrl": "https://arxiv.org/pdf/1406.1078",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "tcn",
+    "name": "TCN",
+    "fullName": "Temporal Convolutional Network",
+    "category": "dl",
+    "family": "序列网络",
+    "year": 2018,
+    "tags": [
+      "时间序列",
+      "因果卷积",
+      "膨胀卷积"
+    ],
+    "level": "进阶",
+    "summary": "用因果卷积与逐渐扩大的间隔，在不读取未来数据的情况下整合历史。",
+    "overview": "本条 TCN 指 Bai 等人评估的通用时序卷积结构。它结合因果卷积、膨胀卷积和残差模块，保持输入输出在时间上的对应关系。因果限制保证当前位置不使用未来输入，膨胀设计使感受野随层数迅速扩大。TCN 是序列建模架构的一类常用实现，并非所有时间卷积方法的统一名称。[1]",
+    "mechanism": "卷积核以一定间隔读取历史位置，不同层扩大间隔，从而覆盖更长时间窗口。残差连接帮助多个卷积模块组合。模型能利用的历史范围由核大小、膨胀率和层数决定，因此必须检查该范围是否覆盖任务需要的依赖。[1]",
+    "architecture": [
+      {
+        "name": "因果输入",
+        "description": "当前位置仅访问当前和过去信息。"
+      },
+      {
+        "name": "膨胀卷积",
+        "description": "以间隔采样扩大历史覆盖范围。"
+      },
+      {
+        "name": "残差模块",
+        "description": "组合多层时间特征并稳定优化。"
+      },
+      {
+        "name": "时间输出",
+        "description": "在指定位置读取分类或预测结果。"
+      }
+    ],
+    "strengths": [
+      "训练时通常能够并行处理多个时间位置",
+      "感受野可由结构明确控制",
+      "适合固定历史窗口的预测"
+    ],
+    "limitations": [
+      "有限感受野之外的信息无法使用",
+      "需要合理设置膨胀率和填充",
+      "长输入仍会占用较多中间激活"
+    ],
+    "useCases": [
+      "多变量时序回归",
+      "波形识别与序列分类",
+      "与 LSTM、GRU 比较的卷积基线"
+    ],
+    "inputs": "固定或变长的时间序列",
+    "outputs": "对齐的序列输出或整体预测",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "lstm",
+      "gru",
+      "transformer"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling",
+        "authors": "Shaojie Bai, J. Zico Kolter, Vladlen Koltun",
+        "year": 2018,
+        "venue": "arXiv 技术报告",
+        "url": "https://arxiv.org/abs/1803.01271",
+        "pdfUrl": "https://arxiv.org/pdf/1803.01271",
+        "publicationType": "预印本"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "transformer",
+    "name": "Transformer",
+    "fullName": "Transformer",
+    "category": "dl",
+    "family": "注意力模型",
+    "year": 2017,
+    "tags": [
+      "注意力",
+      "序列",
+      "编码器解码器"
+    ],
+    "level": "进阶",
+    "summary": "让每个位置直接参考其他位置，再根据相关程度汇总信息。",
+    "overview": "Transformer 在原始机器翻译任务中主要依靠注意力而非循环结构处理序列。模型由编码器和解码器组成，每层包含注意力、逐位置前馈网络、残差连接和归一化。位置编码提供顺序信息。后续的仅编码器与仅解码器模型来自这一结构家族，不能把原始完整架构与所有变体混为一谈。[1]",
+    "mechanism": "注意力把输入映射为查询、键和值，用查询与键的匹配程度决定如何汇总值向量。多个注意力头并行学习不同关系。解码器采用因果掩码避免读取未来词，并通过交叉注意力参考编码器输出，逐步生成目标序列。[1]",
+    "architecture": [
+      {
+        "name": "嵌入与位置",
+        "description": "把输入转成带位置信息的向量。"
+      },
+      {
+        "name": "编码器",
+        "description": "自注意力与前馈网络整合输入。"
+      },
+      {
+        "name": "解码器",
+        "description": "因果自注意力和交叉注意力处理目标序列。"
+      },
+      {
+        "name": "输出投影",
+        "description": "将隐藏表示映射为下一位置的预测。"
+      }
+    ],
+    "strengths": [
+      "可以直接建模远距离位置之间的关系",
+      "训练时多位置计算便于并行",
+      "可灵活适配文本、图像块和多变量序列"
+    ],
+    "limitations": [
+      "标准全注意力成本随序列长度平方增长",
+      "需要明确输入位置和特征的编码方法",
+      "注意力权重不能直接当作因果解释"
+    ],
+    "useCases": [
+      "机器翻译与文本建模",
+      "时间序列和多变量关系建模",
+      "需要跨位置交互的多模态任务"
+    ],
+    "inputs": "词元、图像块或其他对象的向量序列",
+    "outputs": "序列表示或生成序列",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "bert",
+      "gpt",
+      "vit",
+      "mamba"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Attention Is All You Need",
+        "authors": "Ashish Vaswani et al.",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html",
+        "pdfUrl": "https://arxiv.org/pdf/1706.03762",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-transformer.png",
+      "caption": "原论文 Transformer 编码器与解码器结构",
+      "figureNumber": "Figure 1",
+      "page": 3,
+      "paperTitle": "Attention Is All You Need",
+      "sourceUrl": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html",
+      "pdfUrl": "https://arxiv.org/pdf/1706.03762",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "bert",
+    "name": "BERT",
+    "fullName": "Bidirectional Encoder Representations from Transformers",
+    "category": "dl",
+    "family": "注意力模型",
+    "year": 2019,
+    "tags": [
+      "文本理解",
+      "预训练",
+      "编码器"
+    ],
+    "level": "进阶",
+    "summary": "同时参考词语前后的上下文，学习用于语言理解的表示。",
+    "overview": "BERT 使用多层 Transformer 编码器进行语言预训练。原论文通过掩码语言模型与下一句预测任务学习双向上下文表示，再在下游任务上微调。它主要提供对输入文本的表示，而不是按原始训练方式逐词生成长文本。文本分类、词元标注和抽取式问答可以使用不同的输出头。[1]",
+    "mechanism": "输入由词元、位置和句段嵌入构成，编码器中的自注意力允许每个词元参考左右上下文。掩码任务要求模型根据其余内容恢复被遮盖的词。微调时保留预训练主体，并根据任务读取句级或词元级表示。[1]",
+    "architecture": [
+      {
+        "name": "输入表示",
+        "description": "合并词元、位置和句段嵌入。"
+      },
+      {
+        "name": "双向编码",
+        "description": "多层自注意力整合两侧上下文。"
+      },
+      {
+        "name": "预训练任务",
+        "description": "学习被掩码词预测及句间关系。"
+      },
+      {
+        "name": "任务头",
+        "description": "输出类别、实体标签或答案区间。"
+      }
+    ],
+    "strengths": [
+      "可复用预训练的语言知识",
+      "同一骨干可以适配多种理解任务",
+      "词元级表示适合细粒度文本分析"
+    ],
+    "limitations": [
+      "原始结构并非自回归生成器",
+      "长文本受到注意力成本和长度设置限制",
+      "领域差异可能要求继续预训练或适配"
+    ],
+    "useCases": [
+      "文本分类和语义匹配",
+      "命名实体识别",
+      "文档中的抽取式问答"
+    ],
+    "inputs": "一段或一对分词后的文本",
+    "outputs": "句子表示、词元表示或任务预测",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "transformer",
+      "gpt"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "authors": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, Kristina Toutanova",
+        "year": 2019,
+        "venue": "NAACL-HLT",
+        "url": "https://aclanthology.org/N19-1423/",
+        "pdfUrl": "https://arxiv.org/pdf/1810.04805",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-bert.png",
+      "caption": "原论文 BERT 预训练与微调流程",
+      "figureNumber": "Figure 1",
+      "page": 3,
+      "paperTitle": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "sourceUrl": "https://aclanthology.org/N19-1423/",
+      "pdfUrl": "https://arxiv.org/pdf/1810.04805",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "gpt",
+    "name": "GPT / Decoder-only",
+    "fullName": "Generative Pre-trained Transformer",
+    "category": "dl",
+    "family": "注意力模型",
+    "year": 2018,
+    "tags": [
+      "文本生成",
+      "自回归",
+      "预训练"
+    ],
+    "level": "进阶",
+    "summary": "只根据已有上下文预测下一个词元，连续重复形成文本。",
+    "overview": "GPT 路线使用带因果掩码的 Transformer 解码器进行生成式预训练。早期报告研究先预测文本中的下一词元，再针对具体任务微调；后续 GPT-3 论文进一步研究用提示中的任务说明和示例进行少样本学习。本条介绍公开论文中的结构与训练思想，不推断后续未公开产品的内部配置。[1][2]",
+    "mechanism": "模型将已经出现的词元映射为表示，每层通过因果自注意力和前馈网络更新它们。当前位置只能读取自身及之前的内容，最后投影为下一词元的概率分布。生成时选出词元、追加到上下文，再继续预测，形成自回归过程。[1][2]",
+    "architecture": [
+      {
+        "name": "词元输入",
+        "description": "将已有文本编码为向量和位置信息。"
+      },
+      {
+        "name": "因果注意力",
+        "description": "仅聚合当前及历史词元。"
+      },
+      {
+        "name": "前馈变换",
+        "description": "逐层改进上下文表示。"
+      },
+      {
+        "name": "下一词元",
+        "description": "输出概率并在生成时循环追加。"
+      }
+    ],
+    "strengths": [
+      "统一的生成接口便于表达多种语言任务",
+      "大规模预训练表示可通过提示或微调复用",
+      "自然支持连续文本补全"
+    ],
+    "limitations": [
+      "生成内容可能与事实不一致",
+      "长输出需要顺序生成",
+      "训练与推理成本随模型和上下文增长"
+    ],
+    "useCases": [
+      "文本生成与改写",
+      "基于上下文的问答",
+      "代码或其他离散序列生成"
+    ],
+    "inputs": "词元序列与任务上下文",
+    "outputs": "下一词元分布和生成序列",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "transformer",
+      "bert",
+      "mamba"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Improving Language Understanding by Generative Pre-Training",
+        "authors": "Alec Radford, Karthik Narasimhan, Tim Salimans, Ilya Sutskever",
+        "year": 2018,
+        "venue": "OpenAI 技术报告",
+        "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+        "pdfUrl": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+        "publicationType": "预印本"
+      },
+      {
+        "id": 2,
+        "title": "Language Models are Few-Shot Learners",
+        "authors": "Tom B. Brown et al.",
+        "year": 2020,
+        "venue": "NeurIPS",
+        "url": "https://arxiv.org/abs/2005.14165",
+        "pdfUrl": "https://arxiv.org/pdf/2005.14165",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "vit",
+    "name": "ViT",
+    "fullName": "Vision Transformer",
+    "category": "dl",
+    "family": "注意力模型",
+    "year": 2021,
+    "tags": [
+      "图像分类",
+      "图像块",
+      "Transformer"
+    ],
+    "level": "进阶",
+    "summary": "把图像切成小块，将这些图像块当成一段序列来理解。",
+    "overview": "ViT 将图像划分为固定大小的小块，把每块映射为向量，加入位置信息后送入 Transformer 编码器。原论文表明，在大规模预训练及迁移设置下，直接使用图像块序列也能获得有效的视觉表示。它减少了传统卷积结构中的局部先验，因此训练数据规模和预训练策略非常关键。[1]",
+    "mechanism": "每个图像块先展平并线性投影，序列中可加入用于分类的可学习词元。多层自注意力在图像块之间交换信息，前馈层更新各位置表示，最后读取分类表示。块大小决定序列长度，也影响细节保留与计算成本。[1]",
+    "architecture": [
+      {
+        "name": "图像分块",
+        "description": "把二维图像切成规则小块。"
+      },
+      {
+        "name": "序列嵌入",
+        "description": "线性投影并加入位置和分类词元。"
+      },
+      {
+        "name": "编码器",
+        "description": "多层自注意力与前馈网络。"
+      },
+      {
+        "name": "分类头",
+        "description": "读取全局表示并预测图像类别。"
+      }
+    ],
+    "strengths": [
+      "可直接建立远距离图像区域的联系",
+      "适合利用大规模预训练",
+      "结构与文本 Transformer 易于统一"
+    ],
+    "limitations": [
+      "从头训练时通常更依赖数据和正则化",
+      "小块带来的长序列增加注意力成本",
+      "直接用于密集输出需要适配结构"
+    ],
+    "useCases": [
+      "图像分类和表示学习",
+      "大规模视觉预训练后的迁移",
+      "视觉与语言模型的共同骨干研究"
+    ],
+    "inputs": "按规则划分的图像块序列",
+    "outputs": "图像级或图像块级表示",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "transformer",
+      "swin",
+      "resnet"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+        "authors": "Alexey Dosovitskiy et al.",
+        "year": 2021,
+        "venue": "ICLR",
+        "url": "https://arxiv.org/abs/2010.11929",
+        "pdfUrl": "https://arxiv.org/pdf/2010.11929",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-vit.png",
+      "caption": "原论文 ViT 图像分块与 Transformer 编码器结构",
+      "figureNumber": "Figure 1",
+      "page": 3,
+      "paperTitle": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "sourceUrl": "https://arxiv.org/abs/2010.11929",
+      "pdfUrl": "https://arxiv.org/pdf/2010.11929",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "swin",
+    "name": "Swin Transformer",
+    "fullName": "Hierarchical Vision Transformer using Shifted Windows",
+    "category": "dl",
+    "family": "注意力模型",
+    "year": 2021,
+    "tags": [
+      "视觉",
+      "窗口注意力",
+      "多尺度"
+    ],
+    "level": "进阶",
+    "summary": "先在局部窗口里计算注意力，再移动窗口让区域之间交换信息。",
+    "overview": "Swin Transformer 是具有层次结构的视觉 Transformer。它限制注意力主要在局部窗口内计算，并在相邻模块中移动窗口边界，让原本不同窗口中的图像块发生联系。随网络深入，图像块合并形成多尺度特征，使该结构更容易作为检测、分割等视觉任务的通用骨干。[1]",
+    "mechanism": "图像先变成图像块嵌入；一个模块在固定窗口内执行注意力，下一个模块使用移位窗口连接邻近区域。阶段间通过图像块合并降低空间分辨率并增加特征宽度。在固定窗口大小下，局部注意力避免了整图全注意力的平方成本。[1]",
+    "architecture": [
+      {
+        "name": "图像块嵌入",
+        "description": "将局部区域映射为向量。"
+      },
+      {
+        "name": "窗口注意力",
+        "description": "在固定窗口内交换信息。"
+      },
+      {
+        "name": "移位窗口",
+        "description": "连接相邻窗口中的内容。"
+      },
+      {
+        "name": "层次合并",
+        "description": "构造不同尺度的视觉表示。"
+      }
+    ],
+    "strengths": [
+      "天然提供多尺度特征",
+      "局部注意力更适合高分辨率图像",
+      "便于接入检测和分割框架"
+    ],
+    "limitations": [
+      "窗口和移位机制增加实现细节",
+      "全局信息需要跨模块逐步传播",
+      "资源开销仍随分辨率和规模增长"
+    ],
+    "useCases": [
+      "目标检测骨干",
+      "语义与实例分割",
+      "高分辨率视觉识别"
+    ],
+    "inputs": "图像张量",
+    "outputs": "多尺度视觉特征或分类输出",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "vit",
+      "unet",
+      "resnet"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+        "authors": "Ze Liu et al.",
+        "year": 2021,
+        "venue": "ICCV",
+        "url": "https://arxiv.org/abs/2103.14030",
+        "pdfUrl": "https://arxiv.org/pdf/2103.14030",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "gcn",
+    "name": "GCN",
+    "fullName": "Graph Convolutional Network",
+    "category": "dl",
+    "family": "图神经网络",
+    "year": 2017,
+    "tags": [
+      "图数据",
+      "节点分类",
+      "消息聚合"
+    ],
+    "level": "进阶",
+    "summary": "把一个节点及其邻居的信息合并，学习带连接关系的表示。",
+    "overview": "GCN 将卷积思想用于由节点和边组成的数据。Kipf 与 Welling 的模型使用局部一阶近似构造传播规则，将节点特征与归一化的图邻接关系结合。多层网络使节点逐步接收更远邻居的信息，原论文主要研究图上的半监督节点分类，即只有部分节点拥有训练标签。[1]",
+    "mechanism": "先给图加入节点自身的连接，再根据节点度对邻接矩阵归一化。每层用该传播矩阵汇总邻居特征，经过可学习线性变换与非线性函数。损失只在有标签节点上计算，而无标签节点也可通过图结构参与信息传播。[1]",
+    "architecture": [
+      {
+        "name": "图与特征",
+        "description": "准备节点属性和邻接关系。"
+      },
+      {
+        "name": "归一化",
+        "description": "处理自连接及不同节点的连接数量。"
+      },
+      {
+        "name": "邻域传播",
+        "description": "聚合邻居特征并进行线性变换。"
+      },
+      {
+        "name": "节点输出",
+        "description": "根据最终表示完成节点分类。"
+      }
+    ],
+    "strengths": [
+      "直接利用样本之间的已知关系",
+      "局部传播规则较简洁",
+      "适合标签较少但图结构可用的任务"
+    ],
+    "limitations": [
+      "图的构造质量会影响预测",
+      "层数过多可能使节点表示趋同",
+      "不同标签相互连接时需要审慎选择传播规则"
+    ],
+    "useCases": [
+      "引用网络节点分类",
+      "有连接结构的设备或系统分析",
+      "关系数据的特征提取"
+    ],
+    "inputs": "节点特征矩阵与图邻接关系",
+    "outputs": "节点表示或节点类别",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "gat",
+      "mlp",
+      "transformer"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+        "authors": "Thomas N. Kipf, Max Welling",
+        "year": 2017,
+        "venue": "ICLR",
+        "url": "https://arxiv.org/abs/1609.02907",
+        "pdfUrl": "https://arxiv.org/pdf/1609.02907",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "gat",
+    "name": "GAT",
+    "fullName": "Graph Attention Network",
+    "category": "dl",
+    "family": "图神经网络",
+    "year": 2018,
+    "tags": [
+      "图数据",
+      "注意力",
+      "邻域聚合"
+    ],
+    "level": "进阶",
+    "summary": "让节点根据当前特征决定各个邻居应该占多大权重。",
+    "overview": "GAT 在图的邻域传播中引入注意力。节点不再只按预设的归一化规则汇总邻居，而是通过可学习的注意力函数为不同邻居计算权重。原论文使用多头图注意力，并讨论了已知图上的传导学习以及未见图上的归纳学习。注意力仍限制在图给出的邻接关系中。[1]",
+    "mechanism": "节点特征先做线性投影，目标节点与各邻居的表示共同得到注意力分数，再在邻域内归一化。加权求和产生新节点表示，多头结果可以拼接或平均。权重表达模型的聚合选择，但不能直接证明真实因果重要性。[1]",
+    "architecture": [
+      {
+        "name": "节点投影",
+        "description": "把原始属性映射到新的特征空间。"
+      },
+      {
+        "name": "注意力打分",
+        "description": "评估目标节点与各邻居的组合。"
+      },
+      {
+        "name": "邻域加权",
+        "description": "归一化权重并汇总邻居表示。"
+      },
+      {
+        "name": "多头整合",
+        "description": "拼接或平均多个注意力头。"
+      }
+    ],
+    "strengths": [
+      "邻居贡献可以随输入特征变化",
+      "多头机制能表达不同聚合方式",
+      "适合不规则关系结构"
+    ],
+    "limitations": [
+      "逐边注意力增加计算与内存开销",
+      "错误连边仍会干扰传播",
+      "注意力可视化需要避免过度解释"
+    ],
+    "useCases": [
+      "节点分类",
+      "关系网络表示学习",
+      "图结构中的异质邻域信息融合"
+    ],
+    "inputs": "图结构和节点属性",
+    "outputs": "节点特征或任务预测",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "gcn",
+      "transformer"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Graph Attention Networks",
+        "authors": "Petar Veličković et al.",
+        "year": 2018,
+        "venue": "ICLR",
+        "url": "https://arxiv.org/abs/1710.10903",
+        "pdfUrl": "https://arxiv.org/pdf/1710.10903",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-gat.png",
+      "caption": "原论文图注意力计算与多头邻域聚合",
+      "figureNumber": "Figure 1",
+      "page": 4,
+      "paperTitle": "Graph Attention Networks",
+      "sourceUrl": "https://arxiv.org/abs/1710.10903",
+      "pdfUrl": "https://arxiv.org/pdf/1710.10903",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "autoencoder",
+    "name": "Autoencoder",
+    "fullName": "Autoencoder",
+    "category": "dl",
+    "family": "生成模型",
+    "year": 2006,
+    "tags": [
+      "降维",
+      "重构",
+      "无监督表示"
+    ],
+    "level": "入门",
+    "summary": "先把数据压缩成内部编码，再尝试从编码中还原输入。",
+    "overview": "自编码器由编码器和解码器构成，训练目标是重构输入。本条以 Hinton 与 Salakhutdinov 关于深层非线性降维的论文为代表文献，说明通过窄瓶颈学习压缩表示的思想。自编码器本身更早就已存在；2006 年研究的特点还包括当时用于深层网络优化的逐层预训练过程。[1]",
+    "mechanism": "编码器将输入映射到低维或受约束的潜在表示，解码器把这个表示映射回原数据空间。以重构误差指导参数学习。瓶颈或其他约束促使网络保留有用信息，但仅能重构数据不意味着潜空间任意位置都对应合理的新样本。[1]",
+    "architecture": [
+      {
+        "name": "编码器",
+        "description": "把高维输入逐层压缩。"
+      },
+      {
+        "name": "潜在编码",
+        "description": "用受限表示保留主要信息。"
+      },
+      {
+        "name": "解码器",
+        "description": "将编码还原到原始空间。"
+      },
+      {
+        "name": "重构损失",
+        "description": "比较还原结果和原输入。"
+      }
+    ],
+    "strengths": [
+      "可以利用没有人工标签的数据",
+      "能够学习非线性低维表示",
+      "结构可以适配图像、信号和表格"
+    ],
+    "limitations": [
+      "重构目标未必与下游任务一致",
+      "过强网络可能直接记忆输入",
+      "重构误差不能天然等同于可靠异常概率"
+    ],
+    "useCases": [
+      "非线性降维",
+      "表示学习与数据压缩",
+      "结合验证阈值的异常检测"
+    ],
+    "inputs": "待压缩或重构的数据",
+    "outputs": "潜在编码及重构结果",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "vae",
+      "pca",
+      "mlp"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Reducing the Dimensionality of Data with Neural Networks",
+        "authors": "Geoffrey E. Hinton, Ruslan R. Salakhutdinov",
+        "year": 2006,
+        "venue": "Science",
+        "url": "https://doi.org/10.1126/science.1127647",
+        "pdfUrl": "",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "vae",
+    "name": "VAE",
+    "fullName": "Variational Autoencoder",
+    "category": "dl",
+    "family": "生成模型",
+    "year": 2014,
+    "tags": [
+      "概率生成",
+      "潜变量",
+      "变分推断"
+    ],
+    "level": "进阶",
+    "summary": "学习一个可采样的潜在分布，再用解码器把样本变回数据。",
+    "overview": "VAE 为连续潜变量生成模型提供可扩展的变分学习方法。编码网络近似给定数据后的潜变量分布，解码网络描述从潜变量生成数据的过程。与普通自编码器相比，它不仅要求重构，还约束近似后验与先验之间的关系。原论文通过重参数化让随机采样过程可以有效参与梯度优化。[1]",
+    "mechanism": "编码器输出潜变量分布的参数，如高斯分布的均值与尺度。通过固定噪声与可学习变换产生潜变量，再经解码器重构。训练优化证据下界，其中同时包含数据拟合项和分布正则项；生成时可以直接从先验采样。[1]",
+    "architecture": [
+      {
+        "name": "概率编码",
+        "description": "估计潜变量的分布参数。"
+      },
+      {
+        "name": "重参数化",
+        "description": "把随机噪声转换为可微的潜在样本。"
+      },
+      {
+        "name": "概率解码",
+        "description": "由潜变量生成或重构数据。"
+      },
+      {
+        "name": "联合目标",
+        "description": "平衡重构与分布正则。"
+      }
+    ],
+    "strengths": [
+      "具有明确的潜变量概率模型",
+      "可以从潜空间采样新数据",
+      "适合学习连续潜在表示"
+    ],
+    "limitations": [
+      "重构与正则之间需要平衡",
+      "简化分布假设可能限制表达",
+      "强解码器下可能出现潜变量利用不足"
+    ],
+    "useCases": [
+      "概率生成与数据表示",
+      "低维潜空间分析",
+      "带不确定性的重构研究"
+    ],
+    "inputs": "训练数据或随机潜变量",
+    "outputs": "重构分布、潜变量或生成样本",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "autoencoder",
+      "gan",
+      "latent-diffusion"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Auto-Encoding Variational Bayes",
+        "authors": "Diederik P. Kingma, Max Welling",
+        "year": 2014,
+        "venue": "ICLR",
+        "url": "https://arxiv.org/abs/1312.6114",
+        "pdfUrl": "https://arxiv.org/pdf/1312.6114",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "gan",
+    "name": "GAN",
+    "fullName": "Generative Adversarial Network",
+    "category": "dl",
+    "family": "生成模型",
+    "year": 2014,
+    "tags": [
+      "生成模型",
+      "对抗训练",
+      "图像"
+    ],
+    "level": "进阶",
+    "summary": "让生成器制造样本、判别器区分真假，在相互竞争中改进。",
+    "overview": "GAN 同时训练生成器与判别器。生成器将随机噪声变成候选样本，判别器区分真实数据和生成数据，两者通过对抗目标更新。原论文把这一过程写成极小极大博弈，并分析理想条件下生成分布与数据分布一致的情形。实际有限网络和有限优化并不自动满足这一理想结果。[1]",
+    "mechanism": "训练时先用真实样本和生成样本更新判别器，再利用判别器提供的梯度更新生成器。生成器不需要逐像素对应的重构目标，而是学习让样本更像数据分布。推理时一般只需保留生成器，从噪声直接产生样本。[1]",
+    "architecture": [
+      {
+        "name": "随机输入",
+        "description": "从简单分布采样潜变量。"
+      },
+      {
+        "name": "生成器",
+        "description": "把潜变量转换为候选数据。"
+      },
+      {
+        "name": "判别器",
+        "description": "评估真实和生成样本。"
+      },
+      {
+        "name": "交替优化",
+        "description": "通过对抗损失更新两个网络。"
+      }
+    ],
+    "strengths": [
+      "生成阶段可通过一次前向计算完成",
+      "能够产生清晰的局部视觉细节",
+      "条件输入便于控制生成任务"
+    ],
+    "limitations": [
+      "训练博弈可能不稳定",
+      "可能只覆盖部分数据模式",
+      "生成质量和多样性需要分别评价"
+    ],
+    "useCases": [
+      "图像生成",
+      "条件图像变换",
+      "需要快速采样的生成研究"
+    ],
+    "inputs": "随机潜变量，可附加条件",
+    "outputs": "合成图像或其他数据样本",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "vae",
+      "ddpm",
+      "latent-diffusion"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Generative Adversarial Nets",
+        "authors": "Ian J. Goodfellow et al.",
+        "year": 2014,
+        "venue": "NeurIPS",
+        "url": "https://arxiv.org/abs/1406.2661",
+        "pdfUrl": "https://arxiv.org/pdf/1406.2661",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "ddpm",
+    "name": "DDPM",
+    "fullName": "Denoising Diffusion Probabilistic Model",
+    "category": "dl",
+    "family": "生成模型",
+    "year": 2020,
+    "tags": [
+      "扩散模型",
+      "去噪",
+      "概率生成"
+    ],
+    "level": "进阶",
+    "summary": "先学习如何去掉不同强度的噪声，再从噪声一步步生成样本。",
+    "overview": "DDPM 将生成过程写成反向的逐步去噪。前向过程不断向真实数据加入高斯噪声，使其逐渐接近简单噪声分布；反向过程由神经网络学习。原论文研究了变分目标和去噪得分匹配之间的联系，并通过简化训练目标学习噪声预测，实现高质量图像生成。[1]",
+    "mechanism": "训练时随机选择一个噪声时间步，根据已知公式给数据加噪，让网络预测噪声或等价的去噪信息。生成时从随机噪声开始，按反向转移逐步更新。经典 DDPM 需要多次网络计算，训练时间步与实际采样步数应明确区分。[1]",
+    "architecture": [
+      {
+        "name": "前向加噪",
+        "description": "将真实样本扰动到不同噪声水平。"
+      },
+      {
+        "name": "时间条件",
+        "description": "把当前噪声阶段传给去噪网络。"
+      },
+      {
+        "name": "噪声预测",
+        "description": "学习从带噪样本估计扰动。"
+      },
+      {
+        "name": "反向采样",
+        "description": "从随机噪声逐步还原样本。"
+      }
+    ],
+    "strengths": [
+      "训练目标相对清晰",
+      "可以覆盖复杂数据分布",
+      "易于加入条件信息控制生成"
+    ],
+    "limitations": [
+      "经典多步采样成本较高",
+      "高分辨率像素空间训练开销大",
+      "生成逼真不代表满足科学约束"
+    ],
+    "useCases": [
+      "图像与信号生成",
+      "条件重建和数据补全",
+      "概率预测与多样化候选生成"
+    ],
+    "inputs": "带噪数据、时间步及可选条件",
+    "outputs": "噪声估计和最终生成样本",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "vae",
+      "gan",
+      "latent-diffusion"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Denoising Diffusion Probabilistic Models",
+        "authors": "Jonathan Ho, Ajay Jain, Pieter Abbeel",
+        "year": 2020,
+        "venue": "NeurIPS",
+        "url": "https://proceedings.neurips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html",
+        "pdfUrl": "https://arxiv.org/pdf/2006.11239",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-ddpm.png",
+      "caption": "原论文扩散模型的前向加噪与反向去噪过程",
+      "figureNumber": "Figure 2",
+      "page": 2,
+      "paperTitle": "Denoising Diffusion Probabilistic Models",
+      "sourceUrl": "https://proceedings.neurips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html",
+      "pdfUrl": "https://arxiv.org/pdf/2006.11239",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "latent-diffusion",
+    "name": "Latent Diffusion",
+    "fullName": "Latent Diffusion Model",
+    "category": "dl",
+    "family": "生成模型",
+    "year": 2022,
+    "tags": [
+      "扩散模型",
+      "潜空间",
+      "条件生成"
+    ],
+    "level": "进阶",
+    "summary": "先把图像压缩，再在较小的潜空间里完成扩散生成。",
+    "overview": "潜扩散模型先训练自编码器，将图像映射到较低维的潜在表示，再在这个空间中训练扩散模型。它旨在降低直接处理高分辨率像素的成本，同时保留重要视觉内容。原论文还通过交叉注意力注入文本等条件，使同一个生成框架能够支持多种条件图像合成任务。[1]",
+    "mechanism": "编码器负责压缩真实图像，去噪网络在潜空间中预测噪声，条件编码通过交叉注意力影响生成过程。采样完成后，解码器将去噪后的潜变量恢复成图像。整体质量同时取决于压缩器和扩散模型，两者的误差都会影响最终结果。[1]",
+    "architecture": [
+      {
+        "name": "感知压缩",
+        "description": "编码器将图像变成较小潜变量。"
+      },
+      {
+        "name": "潜空间扩散",
+        "description": "在压缩表示上执行加噪和去噪。"
+      },
+      {
+        "name": "条件注入",
+        "description": "通过交叉注意力融合文本等输入。"
+      },
+      {
+        "name": "图像恢复",
+        "description": "解码器将生成潜变量还原为图像。"
+      }
+    ],
+    "strengths": [
+      "潜空间降低高分辨率生成的计算压力",
+      "可以灵活使用多种条件",
+      "压缩和生成两个阶段便于分别研究"
+    ],
+    "limitations": [
+      "自编码器可能丢失细小结构",
+      "多阶段系统需要额外训练与维护",
+      "文本条件可能无法精确控制所有几何关系"
+    ],
+    "useCases": [
+      "文本条件图像生成",
+      "图像修补和超分辨率",
+      "受条件约束的视觉内容合成"
+    ],
+    "inputs": "随机潜变量及文本、图像或其他条件",
+    "outputs": "生成图像",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "ddpm",
+      "vae",
+      "unet"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+        "authors": "Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, Björn Ommer",
+        "year": 2022,
+        "venue": "CVPR",
+        "url": "https://arxiv.org/abs/2112.10752",
+        "pdfUrl": "https://arxiv.org/pdf/2112.10752",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-latent-diffusion.png",
+      "caption": "原论文潜空间扩散及交叉注意力条件注入结构",
+      "figureNumber": "Figure 3",
+      "page": 4,
+      "paperTitle": "High-Resolution Image Synthesis with Latent Diffusion Models",
+      "sourceUrl": "https://arxiv.org/abs/2112.10752",
+      "pdfUrl": "https://arxiv.org/pdf/2112.10752",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "mamba",
+    "name": "Mamba",
+    "fullName": "Selective State Space Model",
+    "category": "dl",
+    "family": "状态空间模型",
+    "year": 2024,
+    "tags": [
+      "长序列",
+      "状态空间",
+      "选择机制"
+    ],
+    "level": "前沿",
+    "summary": "根据当前输入决定哪些历史信息值得继续保存在状态中。",
+    "overview": "Mamba 将选择机制引入结构化状态空间模型，使部分状态更新参数随输入变化。模型通过有限维状态传递历史信息，并结合适合硬件的扫描算法处理长序列。论文于 2023 年公开预印本并发表于 COLM 2024；本条年份采用正式发表年份。其块结构结合局部卷积、选择性状态空间运算与门控。[1]",
+    "mechanism": "输入经过投影和局部卷积后，参与决定状态空间层的选择性参数。状态沿序列更新，把对任务有用的信息传下去；另一路门控调节输出。它避免标准全注意力逐对比较所有位置，但历史信息仍需压缩进有限大小的状态。[1]",
+    "architecture": [
+      {
+        "name": "输入投影",
+        "description": "构造状态分支和门控分支。"
+      },
+      {
+        "name": "局部卷积",
+        "description": "处理相邻位置的短程模式。"
+      },
+      {
+        "name": "选择性扫描",
+        "description": "根据输入控制状态更新。"
+      },
+      {
+        "name": "门控输出",
+        "description": "融合分支并投影回隐藏表示。"
+      }
+    ],
+    "strengths": [
+      "适合探索长序列中的计算效率",
+      "递推推理不需要保存完整注意力缓存",
+      "输入相关的状态更新具有灵活性"
+    ],
+    "limitations": [
+      "固定容量状态可能遗失精细历史信息",
+      "实际速度依赖算子和硬件实现",
+      "不能据单个基准断言全面优于注意力模型"
+    ],
+    "useCases": [
+      "长时间序列与连续信号",
+      "文本、音频和基因序列研究",
+      "需要控制长上下文成本的骨干比较"
+    ],
+    "inputs": "有序向量序列",
+    "outputs": "逐位置隐藏表示或任务输出",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "transformer",
+      "mamba2",
+      "rnn"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+        "authors": "Albert Gu, Tri Dao",
+        "year": 2024,
+        "venue": "COLM",
+        "url": "https://proceedings.colm.cc/paper_files/paper/2024/hash/12564fe3900e4e2cefb52d4b4ad40625-Abstract-Conference.html",
+        "pdfUrl": "https://arxiv.org/pdf/2312.00752",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-mamba.png",
+      "caption": "原论文 H3、门控 MLP 与 Mamba 模块对比",
+      "figureNumber": "Figure 3",
+      "page": 8,
+      "paperTitle": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "sourceUrl": "https://proceedings.colm.cc/paper_files/paper/2024/hash/12564fe3900e4e2cefb52d4b4ad40625-Abstract-Conference.html",
+      "pdfUrl": "https://arxiv.org/pdf/2312.00752",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "mamba2",
+    "name": "Mamba-2",
+    "fullName": "State Space Duality / Mamba-2",
+    "category": "dl",
+    "family": "状态空间模型",
+    "year": 2024,
+    "tags": [
+      "状态空间",
+      "长序列",
+      "高效计算"
+    ],
+    "level": "前沿",
+    "summary": "通过状态空间与特定注意力形式的联系，改进 Mamba 的计算结构。",
+    "overview": "Mamba-2 来自关于状态空间对偶性的研究。论文用结构化矩阵联系状态空间模型和特定形式的注意力，并据此设计更适合高效计算的 SSD 层与 Mamba-2 模块。这里的联系具有特定数学条件，不能简化为所有 Transformer 都与所有状态空间模型完全相同。[1]",
+    "mechanism": "核心 SSD 运算采用更受约束的状态结构，把序列计算组织为可高效执行的分块操作。模块在输入投影时并行产生多个所需分量，减少原先顺序依赖，并加入归一化等设计。最终仍通过状态或等价的矩阵计算实现序列信息混合。[1]",
+    "architecture": [
+      {
+        "name": "并行投影",
+        "description": "同时生成状态计算和门控所需分量。"
+      },
+      {
+        "name": "局部混合",
+        "description": "用卷积处理局部序列信息。"
+      },
+      {
+        "name": "SSD 核心",
+        "description": "通过结构化状态空间对偶执行序列运算。"
+      },
+      {
+        "name": "归一化输出",
+        "description": "稳定并整合模块表示。"
+      }
+    ],
+    "strengths": [
+      "为高效序列算法提供统一分析工具",
+      "并行计算结构有利于硬件利用",
+      "可以与注意力模块组成混合架构"
+    ],
+    "limitations": [
+      "实现复杂度高于普通循环网络",
+      "理论等价不代表所有模型表现一致",
+      "仍需评估细粒度检索和长程记忆能力"
+    ],
+    "useCases": [
+      "高效语言模型骨干研究",
+      "长序列架构比较",
+      "注意力与状态空间混合模型"
+    ],
+    "inputs": "有序向量序列",
+    "outputs": "序列隐藏表示和任务预测",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "mamba",
+      "transformer"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality",
+        "authors": "Tri Dao, Albert Gu",
+        "year": 2024,
+        "venue": "ICML",
+        "url": "https://proceedings.mlr.press/v235/dao24a.html",
+        "pdfUrl": "https://arxiv.org/pdf/2405.21060",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-mamba2.png",
+      "caption": "原论文 Mamba 与 Mamba-2 并行模块对比",
+      "figureNumber": "Figure 6",
+      "page": 23,
+      "paperTitle": "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality",
+      "sourceUrl": "https://proceedings.mlr.press/v235/dao24a.html",
+      "pdfUrl": "https://arxiv.org/pdf/2405.21060",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "fno",
+    "name": "FNO",
+    "fullName": "Fourier Neural Operator",
+    "category": "dl",
+    "family": "科学机器学习",
+    "year": 2021,
+    "tags": [
+      "神经算子",
+      "PDE",
+      "场预测",
+      "工程"
+    ],
+    "level": "前沿",
+    "summary": "在频域里学习场与场之间的关系，用于一类方程的快速预测。",
+    "overview": "FNO 学习的是函数到函数的映射，例如由初始条件或材料参数场预测解场。它在 Fourier 空间参数化积分核，使网络可以通过全局频率分量交换信息。原论文研究 Burgers 方程、Darcy 流和 Navier–Stokes 方程。模型的目标是学习一族问题的映射，不能仅理解为给一个离散点预测一个数值。[1]",
+    "mechanism": "输入先提升到较高通道维度，随后多次执行 Fourier 变换、保留并学习部分频率模式、逆变换以及局部分支组合。最后将特征投影到解场。跨分辨率使用的能力需要在兼容的区域、离散表示和数据分布条件下验证。[1]",
+    "architecture": [
+      {
+        "name": "特征提升",
+        "description": "把输入场及坐标映射到隐藏通道。"
+      },
+      {
+        "name": "频域变换",
+        "description": "将空间表示转换为 Fourier 系数。"
+      },
+      {
+        "name": "谱域学习",
+        "description": "对保留模式施加可学习变换并逆变换。"
+      },
+      {
+        "name": "输出投影",
+        "description": "与局部分支组合后得到预测场。"
+      }
+    ],
+    "strengths": [
+      "能够通过频域运算整合全局空间信息",
+      "适合大量重复求解的代理模型",
+      "可研究兼容网格间的分辨率迁移"
+    ],
+    "limitations": [
+      "通常需要一批高质量解场训练数据",
+      "规则网格和边界处理需要专门设计",
+      "外推到新工况或新几何不受自动保证"
+    ],
+    "useCases": [
+      "参数化 PDE 的快速代理",
+      "流动、传热等场数据预测",
+      "需要反复评估多组输入条件的研究"
+    ],
+    "inputs": "参数场、初始场及可选空间坐标",
+    "outputs": "规则网格上的预测解场",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "deeponet",
+      "pinn",
+      "unet"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Fourier Neural Operator for Parametric Partial Differential Equations",
+        "authors": "Zongyi Li et al.",
+        "year": 2021,
+        "venue": "ICLR",
+        "url": "https://openreview.net/forum?id=c8P9NQVtmnO",
+        "pdfUrl": "https://arxiv.org/pdf/2010.08895",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-fno.png",
+      "caption": "原论文神经算子总体结构与 Fourier 层",
+      "figureNumber": "Figure 2",
+      "page": 4,
+      "paperTitle": "Fourier Neural Operator for Parametric Partial Differential Equations",
+      "sourceUrl": "https://openreview.net/forum?id=c8P9NQVtmnO",
+      "pdfUrl": "https://arxiv.org/pdf/2010.08895",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "deeponet",
+    "name": "DeepONet",
+    "fullName": "Deep Operator Network",
+    "category": "dl",
+    "family": "科学机器学习",
+    "year": 2021,
+    "tags": [
+      "神经算子",
+      "函数映射",
+      "坐标查询",
+      "工程"
+    ],
+    "level": "前沿",
+    "summary": "一条分支读取输入函数，另一条分支读取查询位置，再合成该位置的输出。",
+    "overview": "DeepONet 用分支网络和主干网络表示函数到函数的算子。分支网络读取输入函数在若干传感点的取值，主干网络读取希望预测的位置，两路输出组合为该位置的函数值。原论文基于算子通用逼近理论设计这一结构，并研究多个微分方程相关任务。[1]",
+    "mechanism": "分支网络把某个输入函数编码为一组系数，主干网络把查询坐标编码为一组基函数样表示。两者通过内积等组合生成输出。同一个输入函数可以在多个位置重复查询，但传感点布置、查询分布和训练覆盖范围仍会影响效果。[1]",
+    "architecture": [
+      {
+        "name": "函数采样",
+        "description": "在指定传感点读取输入函数。"
+      },
+      {
+        "name": "分支网络",
+        "description": "编码该函数的整体信息。"
+      },
+      {
+        "name": "主干网络",
+        "description": "编码输出所需的坐标位置。"
+      },
+      {
+        "name": "组合输出",
+        "description": "合并两路表示得到该位置函数值。"
+      }
+    ],
+    "strengths": [
+      "输入条件和查询位置在结构上明确分开",
+      "适合连续坐标查询",
+      "容易与物理残差或多种子网络组合"
+    ],
+    "limitations": [
+      "输入函数离散采样可能漏掉重要细节",
+      "传感点变化通常需要额外处理",
+      "跨工况泛化依赖训练函数的覆盖"
+    ],
+    "useCases": [
+      "参数或输入函数到响应曲线",
+      "微分方程解算子学习",
+      "需要在不同位置查询的科学代理模型"
+    ],
+    "inputs": "输入函数的采样值与查询坐标",
+    "outputs": "查询坐标处的函数值",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "fno",
+      "pinn",
+      "mlp"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators",
+        "authors": "Lu Lu, Pengzhan Jin, Guofei Pang, Zhongqiang Zhang, George Em Karniadakis",
+        "year": 2021,
+        "venue": "Nature Machine Intelligence",
+        "url": "https://www.nature.com/articles/s42256-021-00302-5",
+        "pdfUrl": "https://arxiv.org/pdf/1910.03193",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-deeponet.png",
+      "caption": "原论文 DeepONet 输入、训练数据与分支/主干结构",
+      "figureNumber": "Figure 1",
+      "page": 2,
+      "paperTitle": "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators",
+      "sourceUrl": "https://www.nature.com/articles/s42256-021-00302-5",
+      "pdfUrl": "https://arxiv.org/pdf/1910.03193",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "pinn",
+    "name": "PINN",
+    "fullName": "Physics-Informed Neural Network",
+    "category": "dl",
+    "family": "科学机器学习",
+    "year": 2019,
+    "tags": [
+      "物理约束",
+      "PDE",
+      "反问题",
+      "工程"
+    ],
+    "level": "前沿",
+    "summary": "把方程和边界条件写进训练目标，让预测同时接受数据与物理检查。",
+    "overview": "PINN 是将物理方程融入网络训练的框架，不是一种固定的网络层结构。代表论文使用神经网络表示待求解量，通过自动微分计算方程残差，并把观测数据、初边值条件与方程约束共同纳入损失。它既可以求解给定参数下的正问题，也可以结合观测估计未知方程参数。[1]",
+    "mechanism": "网络接收时空坐标并输出状态量，自动微分给出需要的导数。把输出及导数代入控制方程，计算残差，再与数据或边界损失一起优化。常见做法是软约束，因此损失较小不等于严格满足守恒律或获得经过验证的数值解。[1]",
+    "architecture": [
+      {
+        "name": "坐标输入",
+        "description": "提供空间、时间和可选参数。"
+      },
+      {
+        "name": "状态网络",
+        "description": "预测所需物理量。"
+      },
+      {
+        "name": "自动微分",
+        "description": "计算方程涉及的导数。"
+      },
+      {
+        "name": "联合损失",
+        "description": "优化数据、边界和方程残差。"
+      }
+    ],
+    "strengths": [
+      "能利用已知方程补充观测信息",
+      "便于联合估计未知参数",
+      "可在连续坐标上表示解"
+    ],
+    "limitations": [
+      "多个损失项可能存在尺度与优化冲突",
+      "复杂多尺度问题可能难以收敛",
+      "训练成本不一定低于传统数值方法"
+    ],
+    "useCases": [
+      "已知方程下的稀疏观测反演",
+      "参数识别",
+      "结合数据与物理约束的代理研究"
+    ],
+    "inputs": "时空坐标、观测、方程及初边值条件",
+    "outputs": "物理状态量和可选未知参数",
+    "complexity": "高",
+    "dataNeed": "少量",
+    "related": [
+      "fno",
+      "deeponet",
+      "mlp"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations",
+        "authors": "Maziar Raissi, Paris Perdikaris, George Em Karniadakis",
+        "year": 2019,
+        "venue": "Journal of Computational Physics",
+        "url": "https://doi.org/10.1016/j.jcp.2018.10.045",
+        "pdfUrl": "",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "maml",
+    "name": "MAML",
+    "fullName": "Model-Agnostic Meta-Learning",
+    "category": "dl",
+    "family": "元学习方法",
+    "year": 2017,
+    "tags": [
+      "小样本",
+      "元学习",
+      "快速适应"
+    ],
+    "level": "前沿",
+    "summary": "在许多相关任务上学习一个容易微调的共同起点。",
+    "overview": "MAML 是训练方法，可以配合能够通过梯度优化的多种网络，而不是一套固定神经网络结构。它在多个训练任务上学习参数初始化，使模型在新任务上只需少量样本和少数梯度更新，就有机会获得较好的泛化。原论文涵盖小样本分类、回归以及强化学习实验。[1]",
+    "mechanism": "每个任务先从共同初始化出发，在支持数据上进行内层更新；再使用该任务的另一部分数据评价更新后的模型。外层优化让初始参数朝着“更新后表现更好”的方向变化。完整 MAML 需要对内层更新求导，训练开销因此增加。[1]",
+    "architecture": [
+      {
+        "name": "任务采样",
+        "description": "从相关任务分布中抽取训练任务。"
+      },
+      {
+        "name": "内层适应",
+        "description": "用支持数据执行少数梯度更新。"
+      },
+      {
+        "name": "任务评价",
+        "description": "在独立查询数据上计算适应后误差。"
+      },
+      {
+        "name": "外层更新",
+        "description": "调整共享初始化以改善快速适应能力。"
+      }
+    ],
+    "strengths": [
+      "可与不同可微模型组合",
+      "训练目标直接关注少量更新后的表现",
+      "适合研究跨任务知识迁移"
+    ],
+    "limitations": [
+      "源任务与目标任务差异过大时可能失效",
+      "内外层更新增加计算与调参负担",
+      "必须严格划分任务与支持查询数据"
+    ],
+    "useCases": [
+      "小样本图像分类",
+      "多工况或多设备之间的快速适应",
+      "相关回归任务的初始化学习"
+    ],
+    "inputs": "多个相关任务及各自支持、查询数据",
+    "outputs": "便于新任务微调的模型初始化",
+    "complexity": "高",
+    "dataNeed": "中等",
+    "related": [
+      "reptile",
+      "mlp",
+      "transformer"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks",
+        "authors": "Chelsea Finn, Pieter Abbeel, Sergey Levine",
+        "year": 2017,
+        "venue": "ICML",
+        "url": "https://proceedings.mlr.press/v70/finn17a.html",
+        "pdfUrl": "https://proceedings.mlr.press/v70/finn17a/finn17a.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "reptile",
+    "name": "Reptile",
+    "fullName": "Reptile First-Order Meta-Learning",
+    "category": "dl",
+    "family": "元学习方法",
+    "year": 2018,
+    "tags": [
+      "小样本",
+      "一阶元学习",
+      "初始化"
+    ],
+    "level": "前沿",
+    "summary": "反复在一个任务上训练几步，再让共同起点靠近训练后的参数。",
+    "overview": "Reptile 是一阶元学习算法，可与 MLP、CNN、Transformer 等可训练网络结合。它反复采样任务，在任务内执行若干优化步骤，然后把共享初始化向任务训练后的参数移动。论文同时分析一阶 MAML 与 Reptile，因此本条把它作为学习策略收录，不将其误称为新的网络骨干。[1]",
+    "mechanism": "先复制当前初始化，在一个任务的数据上进行多步训练，得到任务特定参数。外层利用训练前后参数的差值更新共享起点。多步内层更新及不同小批次的关系是其元学习行为的重要部分；它也不意味着完全不需要任务划分和目标域验证。[1]",
+    "architecture": [
+      {
+        "name": "任务选择",
+        "description": "从相关训练任务中抽样。"
+      },
+      {
+        "name": "任务内训练",
+        "description": "从共享初始化出发执行多步优化。"
+      },
+      {
+        "name": "参数差计算",
+        "description": "比较任务训练后参数与初始参数。"
+      },
+      {
+        "name": "共享更新",
+        "description": "沿差值方向移动初始化。"
+      }
+    ],
+    "strengths": [
+      "不需要完整的二阶梯度计算",
+      "实现相对简洁，便于嵌入已有训练循环",
+      "可用于多种可微网络"
+    ],
+    "limitations": [
+      "依赖相关任务提供有效迁移信息",
+      "内层步数与学习率影响明显",
+      "目标任务很少时仍需谨慎验证收益"
+    ],
+    "useCases": [
+      "跨设备或跨工况的少样本适应",
+      "小样本分类与回归",
+      "与常规预训练微调进行对照"
+    ],
+    "inputs": "多个相关任务及任务内样本",
+    "outputs": "适合快速微调的共享初始化",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "maml",
+      "transformer",
+      "mlp"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "On First-Order Meta-Learning Algorithms",
+        "authors": "Alex Nichol, Joshua Achiam, John Schulman",
+        "year": 2018,
+        "venue": "arXiv 技术报告",
+        "url": "https://arxiv.org/abs/1803.02999",
+        "pdfUrl": "https://arxiv.org/pdf/1803.02999",
+        "publicationType": "预印本"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "clip",
+    "name": "CLIP",
+    "fullName": "Contrastive Language–Image Pre-training",
+    "category": "dl",
+    "family": "多模态模型",
+    "year": 2021,
+    "tags": [
+      "图文匹配",
+      "对比学习",
+      "零样本"
+    ],
+    "level": "进阶",
+    "summary": "把图片与文字映射到同一表示空间，比较它们是否描述同一内容。",
+    "overview": "CLIP 使用成对的图像与文本进行对比学习，同时训练图像编码器和文本编码器。模型通过匹配正确配对、区分不匹配内容，学习可迁移的视觉与语言表示。原论文还把类别名称写成文本提示，用图文相似度实现零样本分类。它提供的是匹配表示，并不是直接生成文字的图像描述模型。[1]",
+    "mechanism": "一个批次中的图像和文本分别经过各自编码器，得到归一化特征。训练提高真实图文配对的相似度，降低其他组合的相似度。推理时可以用文本检索图片，或把候选类别写成描述，与图片表示逐一比较。[1]",
+    "architecture": [
+      {
+        "name": "图像编码",
+        "description": "卷积网络或 ViT 提取视觉表示。"
+      },
+      {
+        "name": "文本编码",
+        "description": "Transformer 编码文字描述。"
+      },
+      {
+        "name": "对比目标",
+        "description": "拉近真实配对并区分批次中的其他组合。"
+      },
+      {
+        "name": "相似度应用",
+        "description": "进行图文检索或基于文本的分类。"
+      }
+    ],
+    "strengths": [
+      "同一表示可用于多种图文匹配任务",
+      "类别可通过自然语言描述",
+      "预训练模型便于迁移和检索"
+    ],
+    "limitations": [
+      "对提示措辞和领域差异敏感",
+      "细粒度数量或空间关系可能难以区分",
+      "相似度不是事实正确性证明"
+    ],
+    "useCases": [
+      "以文搜图与以图搜文",
+      "零样本图像分类",
+      "多模态检索的基础特征"
+    ],
+    "inputs": "图片、文本或图文对",
+    "outputs": "共享空间表示和相似度",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "vit",
+      "bert",
+      "dinov2"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Learning Transferable Visual Models From Natural Language Supervision",
+        "authors": "Alec Radford et al.",
+        "year": 2021,
+        "venue": "ICML",
+        "url": "https://proceedings.mlr.press/v139/radford21a.html",
+        "pdfUrl": "https://arxiv.org/pdf/2103.00020",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-clip.png",
+      "caption": "原论文 CLIP 对比预训练与零样本图文分类流程",
+      "figureNumber": "Figure 1",
+      "page": 2,
+      "paperTitle": "Learning Transferable Visual Models From Natural Language Supervision",
+      "sourceUrl": "https://proceedings.mlr.press/v139/radford21a.html",
+      "pdfUrl": "https://arxiv.org/pdf/2103.00020",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "yolo",
+    "name": "YOLOv1",
+    "fullName": "You Only Look Once",
+    "category": "dl",
+    "family": "目标检测",
+    "year": 2016,
+    "tags": [
+      "目标检测",
+      "单阶段",
+      "实时视觉"
+    ],
+    "level": "入门",
+    "summary": "用一个网络从整张图同时预测物体的位置和类别。",
+    "overview": "原始 YOLO 将目标检测写成统一的回归问题，用一次网络计算预测图像中的边界框和类别。图像被划分为网格，各网格根据目标中心位置承担预测责任。这里专门介绍 CVPR 2016 的 YOLOv1；后续以 YOLO 命名的版本来自不同作者与实现，其骨干、损失和检测头需要单独核对。[1]",
+    "mechanism": "卷积网络从整图提取特征，输出每个网格的框位置、置信度与类别信息。训练同时优化定位和分类相关目标，推理阶段结合置信度与非极大值抑制筛选预测框。单次网络计算简化了检测流程，但网格责任分配也带来表达限制。[1]",
+    "architecture": [
+      {
+        "name": "整图输入",
+        "description": "统一缩放后的图像进入卷积骨干。"
+      },
+      {
+        "name": "网格预测",
+        "description": "在各网格输出候选框和类别信息。"
+      },
+      {
+        "name": "联合训练",
+        "description": "同时优化位置、置信度与分类。"
+      },
+      {
+        "name": "结果筛选",
+        "description": "合并分数并去掉重复检测框。"
+      }
+    ],
+    "strengths": [
+      "完整检测流程容易端到端训练",
+      "一次前向可得到多目标预测",
+      "适合学习单阶段检测的基本思想"
+    ],
+    "limitations": [
+      "原始网格设计对密集小目标有限制",
+      "框定位与分类需要联合权衡",
+      "不可把后续版本性能归到初代论文"
+    ],
+    "useCases": [
+      "实时目标检测的基础研究",
+      "工业图像中的物体定位",
+      "检测模型教学与版本演进对照"
+    ],
+    "inputs": "整张图像",
+    "outputs": "物体边界框、置信度和类别",
+    "complexity": "中",
+    "dataNeed": "大量",
+    "related": [
+      "cnn",
+      "resnet",
+      "sam"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "You Only Look Once: Unified, Real-Time Object Detection",
+        "authors": "Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi",
+        "year": 2016,
+        "venue": "CVPR",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2016/html/Redmon_You_Only_Look_CVPR_2016_paper.html",
+        "pdfUrl": "https://arxiv.org/pdf/1506.02640",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-yolo.png",
+      "caption": "原论文 YOLOv1 卷积检测网络结构",
+      "figureNumber": "Figure 3",
+      "page": 3,
+      "paperTitle": "You Only Look Once: Unified, Real-Time Object Detection",
+      "sourceUrl": "https://openaccess.thecvf.com/content_cvpr_2016/html/Redmon_You_Only_Look_CVPR_2016_paper.html",
+      "pdfUrl": "https://arxiv.org/pdf/1506.02640",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "sam",
+    "name": "SAM",
+    "fullName": "Segment Anything Model",
+    "category": "dl",
+    "family": "视觉基础模型",
+    "year": 2023,
+    "tags": [
+      "交互分割",
+      "提示",
+      "图像"
+    ],
+    "level": "进阶",
+    "summary": "根据点、框等提示，从图像中生成对应目标的分割掩码。",
+    "overview": "SAM 面向可提示的图像分割：用户给出点、框或已有掩码等提示，模型产生与之相符的分割结果。原论文提出提示式任务、分割模型和数据采集流程，并构建大规模分割数据。本条限定为 2023 年的 SAM，不把后续面向视频的版本结构混入初代模型。[1]",
+    "mechanism": "图像编码器先计算整张图的表示，提示编码器把点、框或掩码变成提示特征，轻量掩码解码器融合两者生成结果。同一图像表示可以被多个提示复用。对于含义不明确的提示，模型可以返回多个候选掩码及质量估计。[1]",
+    "architecture": [
+      {
+        "name": "图像编码器",
+        "description": "预先提取可复用的视觉特征。"
+      },
+      {
+        "name": "提示编码器",
+        "description": "表示点、框及掩码等输入。"
+      },
+      {
+        "name": "掩码解码器",
+        "description": "融合图像与提示生成候选分割。"
+      },
+      {
+        "name": "质量估计",
+        "description": "给出候选掩码的相对质量评分。"
+      }
+    ],
+    "strengths": [
+      "交互提示便于人工控制目标区域",
+      "一张图可重复使用不同提示",
+      "适合辅助标注与分割流程"
+    ],
+    "limitations": [
+      "提示不充分时目标可能存在歧义",
+      "专门领域和细小结构仍需验证",
+      "掩码本身不自动提供准确语义类别"
+    ],
+    "useCases": [
+      "交互式图像分割",
+      "视觉数据标注辅助",
+      "其他视觉系统中的候选区域生成"
+    ],
+    "inputs": "图像及点、框或掩码提示",
+    "outputs": "一个或多个分割掩码及质量估计",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "unet",
+      "vit",
+      "yolo"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Segment Anything",
+        "authors": "Alexander Kirillov et al.",
+        "year": 2023,
+        "venue": "ICCV",
+        "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html",
+        "pdfUrl": "https://arxiv.org/pdf/2304.02643",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-sam.png",
+      "caption": "原论文提示式分割任务、SAM 模型与数据流程",
+      "figureNumber": "Figure 1",
+      "page": 1,
+      "paperTitle": "Segment Anything",
+      "sourceUrl": "https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html",
+      "pdfUrl": "https://arxiv.org/pdf/2304.02643",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "dit",
+    "name": "DiT",
+    "fullName": "Diffusion Transformer",
+    "category": "dl",
+    "family": "生成模型",
+    "year": 2023,
+    "tags": [
+      "扩散模型",
+      "Transformer",
+      "潜空间"
+    ],
+    "level": "前沿",
+    "summary": "用 Transformer 处理带噪潜变量中的图像块，替换常见的 U-Net 去噪骨干。",
+    "overview": "DiT 研究以 Transformer 作为扩散模型的去噪网络。原论文在潜空间扩散框架中，将带噪图像潜变量分块，送入 Transformer，并比较不同条件注入方式及模型规模。它保留扩散的生成过程，改变的是负责预测去噪信息的网络骨干，不是完全替代扩散机制。[1]",
+    "mechanism": "带噪潜变量被切成图像块并嵌入为序列，Transformer 模块结合时间步和类别等条件更新表示，再把输出还原为潜空间中的噪声或相关预测。论文重点研究了自适应归一化等条件设计，以及宽度、深度和词元数量的扩展。[1]",
+    "architecture": [
+      {
+        "name": "潜变量分块",
+        "description": "把带噪潜空间表示转成序列。"
+      },
+      {
+        "name": "条件嵌入",
+        "description": "编码噪声时间步与类别等条件。"
+      },
+      {
+        "name": "Transformer 去噪",
+        "description": "在图像块之间交换信息。"
+      },
+      {
+        "name": "还原预测",
+        "description": "将序列映射回潜空间并进行扩散采样。"
+      }
+    ],
+    "strengths": [
+      "可以使用规则的 Transformer 模块扩展规模",
+      "便于研究全局图像块关系",
+      "与潜空间压缩框架兼容"
+    ],
+    "limitations": [
+      "较长图像块序列提高注意力成本",
+      "大模型训练需要较多数据和算力",
+      "多步生成成本仍然存在"
+    ],
+    "useCases": [
+      "条件图像生成",
+      "扩散骨干结构研究",
+      "生成模型规模与计算效率对照"
+    ],
+    "inputs": "带噪潜变量、时间步与条件",
+    "outputs": "去噪预测及最终生成图像",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "ddpm",
+      "latent-diffusion",
+      "vit"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Scalable Diffusion Models with Transformers",
+        "authors": "William Peebles, Saining Xie",
+        "year": 2023,
+        "venue": "ICCV",
+        "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Peebles_Scalable_Diffusion_Models_with_Transformers_ICCV_2023_paper.html",
+        "pdfUrl": "https://arxiv.org/pdf/2212.09748",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-dit.png",
+      "caption": "原论文 DiT 潜空间去噪结构与条件模块",
+      "figureNumber": "Figure 3",
+      "page": 3,
+      "paperTitle": "Scalable Diffusion Models with Transformers",
+      "sourceUrl": "https://openaccess.thecvf.com/content/ICCV2023/html/Peebles_Scalable_Diffusion_Models_with_Transformers_ICCV_2023_paper.html",
+      "pdfUrl": "https://arxiv.org/pdf/2212.09748",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "graphsage",
+    "name": "GraphSAGE",
+    "fullName": "Graph Sample and Aggregate",
+    "category": "dl",
+    "family": "图神经网络",
+    "year": 2017,
+    "tags": [
+      "图数据",
+      "归纳学习",
+      "邻域采样"
+    ],
+    "level": "进阶",
+    "summary": "学习如何采样和汇总邻居，让新节点也能获得表示。",
+    "overview": "GraphSAGE 学习一个从节点属性及其局部邻域生成表示的函数，而不是只为训练图中的每个节点单独保存一个向量。它通过邻域采样与可学习聚合器，在训练后为未见节点或新图生成嵌入。原论文比较了多种聚合方式，并在归纳节点分类等任务中检验这一框架。[1]",
+    "mechanism": "对目标节点逐层采样固定数量的邻居，先计算外层节点表示，再逐层向目标聚合。每层把邻居信息与节点自身表示结合，再做变换和归一化。采样控制了一次计算涉及的图规模，但也会引入随机性并丢失部分邻域信息。[1]",
+    "architecture": [
+      {
+        "name": "邻域采样",
+        "description": "限定各层访问的邻居数量。"
+      },
+      {
+        "name": "特征聚合",
+        "description": "汇总采样邻居的表示。"
+      },
+      {
+        "name": "自邻融合",
+        "description": "结合自身属性与邻域信息。"
+      },
+      {
+        "name": "节点嵌入",
+        "description": "生成可用于分类或检索的向量。"
+      }
+    ],
+    "strengths": [
+      "能够为新节点计算表示",
+      "采样使大图小批量训练更可行",
+      "聚合器可按任务替换"
+    ],
+    "limitations": [
+      "采样策略影响方差和信息覆盖",
+      "多跳邻域仍可能快速膨胀",
+      "新图属性分布变化可能削弱泛化"
+    ],
+    "useCases": [
+      "不断增长的关系网络",
+      "推荐和内容图中的节点表示",
+      "训练与测试图不同的归纳任务"
+    ],
+    "inputs": "图结构、节点特征与目标节点",
+    "outputs": "节点嵌入或任务输出",
+    "complexity": "中",
+    "dataNeed": "中等",
+    "related": [
+      "gcn",
+      "gat"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Inductive Representation Learning on Large Graphs",
+        "authors": "William L. Hamilton, Rex Ying, Jure Leskovec",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "url": "https://arxiv.org/abs/1706.02216",
+        "pdfUrl": "https://arxiv.org/pdf/1706.02216",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/dl-graphsage.png",
+      "caption": "原论文 GraphSAGE 邻域采样与聚合流程",
+      "figureNumber": "Figure 1",
+      "page": 2,
+      "paperTitle": "Inductive Representation Learning on Large Graphs",
+      "sourceUrl": "https://arxiv.org/abs/1706.02216",
+      "pdfUrl": "https://arxiv.org/pdf/1706.02216",
+      "license": "原图版权归作者或出版方；用于论文结构的学术解读",
+      "verified": true
+    },
+    "figureNote": "原论文图像裁切，仅去除页边及周围正文，图内结构、文字与配色保持原样。"
+  },
+  {
+    "id": "kan",
+    "name": "KAN",
+    "fullName": "Kolmogorov–Arnold Network",
+    "category": "dl",
+    "family": "基础网络",
+    "year": 2025,
+    "tags": [
+      "可学习函数",
+      "样条",
+      "科学建模"
+    ],
+    "level": "前沿",
+    "summary": "让连接边学习一元函数，再把这些函数的输出相加组合。",
+    "overview": "KAN 受 Kolmogorov–Arnold 表示定理启发，用可学习的一元函数构造网络。在论文的主要实现中，边上的函数通过样条参数化，节点对输入函数值求和，与常见 MLP 中固定激活函数和线性权重的组织方式不同。论文于 2024 年公开，并发表于 ICLR 2025；理论动机不等于任何任务上都优于 MLP。[1]",
+    "mechanism": "一层 KAN 对每条输入输出连接学习一个一元函数，将同一输出节点收到的函数值相加。多层组合获得更复杂映射，网格细化可以增加样条表示能力。训练后还可研究剪枝和符号化近似，但获得简洁表达式需要额外检验。[1]",
+    "architecture": [
+      {
+        "name": "边函数",
+        "description": "以样条等形式表示可学习的一元变换。"
+      },
+      {
+        "name": "节点求和",
+        "description": "合并来自不同输入的函数值。"
+      },
+      {
+        "name": "层级组合",
+        "description": "堆叠多层函数映射。"
+      },
+      {
+        "name": "结构分析",
+        "description": "按需要细化网格、剪枝或分析函数。"
+      }
+    ],
+    "strengths": [
+      "边函数便于直观查看局部响应",
+      "适合探索函数结构与科学关系",
+      "可按需要调整函数表示精细程度"
+    ],
+    "limitations": [
+      "样条计算可能带来额外开销",
+      "高维和大规模问题需要专门优化",
+      "可视化容易理解不等于获得可靠因果规律"
+    ],
+    "useCases": [
+      "中低维函数拟合",
+      "科学机器学习结构探索",
+      "与 MLP 对照的可解释表示研究"
+    ],
+    "inputs": "固定长度数值向量",
+    "outputs": "回归值、向量或任务预测",
+    "complexity": "高",
+    "dataNeed": "中等",
+    "related": [
+      "mlp",
+      "pinn",
+      "deeponet"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "KAN: Kolmogorov-Arnold Networks",
+        "authors": "Ziming Liu et al.",
+        "year": 2025,
+        "venue": "ICLR",
+        "url": "https://arxiv.org/abs/2404.19756",
+        "pdfUrl": "https://arxiv.org/pdf/2404.19756",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "moe",
+    "name": "MoE（稀疏专家）",
+    "fullName": "Sparsely-Gated Mixture of Experts",
+    "category": "dl",
+    "family": "条件计算",
+    "year": 2017,
+    "tags": [
+      "专家混合",
+      "路由",
+      "语言模型"
+    ],
+    "level": "前沿",
+    "summary": "准备多个专家网络，每次只激活其中少数几个来处理输入。",
+    "overview": "稀疏 MoE 层由多个专家子网络和一个路由器组成。路由器为每个输入选择少量专家，使总参数容量与每次实际参与的计算不必同步增加。2017 年论文研究可训练稀疏门控；DeepSeek-V3 技术报告则给出了结合 MoE 与其他结构的大模型实例，二者的路由与负载平衡细节不能直接等同。[1][2]",
+    "mechanism": "路由器从输入表示得到专家分数，选择少量专家计算结果，再按权重组合。训练还需避免负载过分集中，并处理专家之间的数据通信。现代语言模型常把 MoE 放入部分前馈模块；总参数量、激活参数量和实际推理成本是不同概念。[1][2]",
+    "architecture": [
+      {
+        "name": "路由评分",
+        "description": "估计当前输入适合哪些专家。"
+      },
+      {
+        "name": "稀疏选择",
+        "description": "只激活一部分专家子网络。"
+      },
+      {
+        "name": "专家计算",
+        "description": "各被选专家独立处理输入。"
+      },
+      {
+        "name": "结果合并",
+        "description": "按路由权重组合并继续后续网络。"
+      }
+    ],
+    "strengths": [
+      "可以扩大总容量而不同比例增加激活计算",
+      "不同输入可使用不同参数组合",
+      "便于探索分工和条件计算"
+    ],
+    "limitations": [
+      "分布式通信和负载平衡较复杂",
+      "大量总参数仍需存储",
+      "路由不稳定或专家集中会影响训练"
+    ],
+    "useCases": [
+      "大规模语言模型",
+      "计算预算受限的模型扩容研究",
+      "条件计算与专家分工分析"
+    ],
+    "inputs": "词元或样本的隐藏表示",
+    "outputs": "稀疏专家融合后的表示",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "gpt",
+      "transformer",
+      "mamba2"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+        "authors": "Noam Shazeer et al.",
+        "year": 2017,
+        "venue": "ICLR",
+        "url": "https://arxiv.org/abs/1701.06538",
+        "pdfUrl": "https://arxiv.org/pdf/1701.06538",
+        "publicationType": "已发表"
+      },
+      {
+        "id": 2,
+        "title": "DeepSeek-V3 Technical Report",
+        "authors": "DeepSeek-AI et al.",
+        "year": 2024,
+        "venue": "arXiv 技术报告",
+        "url": "https://arxiv.org/abs/2412.19437",
+        "pdfUrl": "https://arxiv.org/pdf/2412.19437",
+        "publicationType": "预印本"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  },
+  {
+    "id": "dinov2",
+    "name": "DINOv2",
+    "fullName": "DINOv2 Self-Supervised Visual Features",
+    "category": "dl",
+    "family": "视觉基础模型",
+    "year": 2024,
+    "tags": [
+      "自监督",
+      "视觉特征",
+      "ViT"
+    ],
+    "level": "前沿",
+    "summary": "通过大规模自监督训练，获得可迁移到多种视觉任务的图像表示。",
+    "overview": "DINOv2 研究在经过整理的大规模图像数据上学习通用视觉特征。它结合自监督训练目标、稳定训练技术与知识蒸馏，训练 ViT 并得到不同规模的模型。这里的“无监督”主要指不依赖人工语义标签的预训练目标，不表示数据收集、筛选和训练流程不需要设计。[1]",
+    "mechanism": "教师和学生网络从图像的不同视图学习一致表示，训练同时关注图像级及图像块级信息。教师参数按训练过程更新，所得大模型还可以蒸馏到较小网络。下游可以冻结特征并训练简单预测头，也可以针对任务进行适配。[1]",
+    "architecture": [
+      {
+        "name": "多视图输入",
+        "description": "对图像生成不同裁剪和扰动。"
+      },
+      {
+        "name": "教师学生",
+        "description": "通过自监督目标对齐表示。"
+      },
+      {
+        "name": "图像与图像块",
+        "description": "同时学习全局和局部特征。"
+      },
+      {
+        "name": "迁移使用",
+        "description": "用冻结特征或适配后的骨干完成任务。"
+      }
+    ],
+    "strengths": [
+      "预训练特征可复用于多类视觉任务",
+      "不需要为预训练图像提供完整语义标签",
+      "不同规模模型便于部署选择"
+    ],
+    "limitations": [
+      "从头预训练仍需要大量图像和计算",
+      "领域差异会影响特征质量",
+      "特征本身仍需匹配下游任务和评价"
+    ],
+    "useCases": [
+      "图像分类与检索特征",
+      "密集视觉任务的骨干",
+      "标注有限时的预训练表示利用"
+    ],
+    "inputs": "图像或图像块",
+    "outputs": "通用视觉嵌入和图像块特征",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "vit",
+      "clip",
+      "sam"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "DINOv2: Learning Robust Visual Features without Supervision",
+        "authors": "Maxime Oquab et al.",
+        "year": 2024,
+        "venue": "Transactions on Machine Learning Research",
+        "url": "https://openreview.net/forum?id=a68SUt6zFt",
+        "pdfUrl": "https://arxiv.org/pdf/2304.07193",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "本条暂未收录完成核验的论文结构图；可通过下方原论文阅读其结构描述。"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "model-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A paper-grounded Chinese machine learning knowledge base",
+  "scripts": {
+    "check": "node scripts/validate.mjs"
+  },
+  "type": "module"
+}

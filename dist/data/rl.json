@@ -1,0 +1,1685 @@
+[
+  {
+    "id": "q-learning",
+    "name": "Q-learning",
+    "fullName": "Q-learning",
+    "category": "rl",
+    "family": "基础价值学习",
+    "year": 1992,
+    "tags": [
+      "离散动作",
+      "时序决策",
+      "表格方法"
+    ],
+    "level": "入门",
+    "summary": "记录每个状态下各个动作的长期收益，再逐步修正这张表。",
+    "overview": "Q-learning 用动作价值 Q(s,a) 表示：在某个状态采取某个动作，之后继续选择合适动作，预计能得到多少累计奖励。它不必先知道环境转移规律，可直接从交互经验更新价值；采样时使用的探索策略与被学习的贪心策略可以不同。Watkins 与 Dayan 的论文给出了离散表示和充分采样等条件下的收敛结果。[1]",
+    "mechanism": "每次取得当前状态、动作、奖励和下一状态，先用“即时奖励加下一状态最大动作价值”构造目标，再把当前 Q 值向目标移动一小步。终止状态不再叠加后续价值。表格版本直接存储数值；替换成神经网络后，原有表格收敛结论不能直接照搬。[1]",
+    "architecture": [
+      {
+        "name": "状态编码",
+        "description": "将可观测情形表示为有限状态。"
+      },
+      {
+        "name": "动作价值表",
+        "description": "保存每个状态与动作组合的累计收益估计。"
+      },
+      {
+        "name": "探索选择",
+        "description": "在当前最好动作与随机尝试之间取舍。"
+      },
+      {
+        "name": "时序差分更新",
+        "description": "利用新奖励和下一状态价值修正估计。[1]"
+      }
+    ],
+    "strengths": [
+      "原理直观，适合建立强化学习基本概念",
+      "不需要预先建好环境动力学模型",
+      "可复用不同探索策略产生的经验"
+    ],
+    "limitations": [
+      "状态与动作很多时表格迅速膨胀",
+      "探索不足会留下大量不可靠的价值估计",
+      "函数逼近与自举结合后可能不稳定"
+    ],
+    "useCases": [
+      "小型网格导航",
+      "有限状态设备调度仿真",
+      "离散决策教学基线"
+    ],
+    "inputs": "状态、动作、奖励、下一状态",
+    "outputs": "动作价值表及贪心策略",
+    "complexity": "低",
+    "dataNeed": "中等",
+    "related": [
+      "sarsa",
+      "dqn",
+      "double-dqn"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Q-learning",
+        "authors": "Christopher J. C. H. Watkins; Peter Dayan",
+        "year": 1992,
+        "venue": "Machine Learning 8, 279–292",
+        "url": "https://www.gatsby.ucl.ac.uk/~dayan/papers/wd92.html",
+        "pdfUrl": "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "sarsa",
+    "name": "SARSA",
+    "fullName": "State–Action–Reward–State–Action",
+    "category": "rl",
+    "family": "基础价值学习",
+    "year": 1994,
+    "tags": [
+      "离散动作",
+      "同策略",
+      "表格方法"
+    ],
+    "level": "入门",
+    "summary": "学习当前探索方式实际会带来的回报。",
+    "overview": "SARSA 是同策略时序差分控制方法。它用当前策略实际选择的下一动作来更新当前动作价值，因此价值估计包含了探索行为本身的影响。名称对应一次更新需要的五项信息：状态、动作、奖励、下一状态、下一动作。Sutton 与 Barto 的教材对该方法、与 Q-learning 的区别以及探索路径示例作了系统说明。[1] 其早期在线更新形式可追溯至 1994 年的技术报告。[2]",
+    "mechanism": "先按当前策略选择动作并执行，再在下一状态按同一策略选出下一动作。更新目标使用这一实际下一动作的 Q 值，而不是所有动作中的最大值。策略改变后，价值也随之调整；持续探索时，它评估的是仍包含探索的行为方式。[1]",
+    "architecture": [
+      {
+        "name": "当前状态与动作",
+        "description": "按探索策略确定本次行为。"
+      },
+      {
+        "name": "环境反馈",
+        "description": "取得奖励与下一状态。"
+      },
+      {
+        "name": "下一动作选择",
+        "description": "继续按同一探索策略选择动作。"
+      },
+      {
+        "name": "价值更新",
+        "description": "利用这五项信息更新当前 Q 值。[1]"
+      }
+    ],
+    "strengths": [
+      "更新逻辑简单，容易与 Q-learning 对照理解",
+      "价值估计直接反映训练时的探索行为",
+      "适合研究探索对路径选择的影响"
+    ],
+    "limitations": [
+      "持续随机探索可能降低最终回报",
+      "表格实现难以覆盖高维状态",
+      "策略和采样紧密耦合，旧数据复用受限制"
+    ],
+    "useCases": [
+      "网格世界与路径规划教学",
+      "有限离散动作控制",
+      "探索策略对照实验"
+    ],
+    "inputs": "状态、动作、奖励、下一状态、下一动作",
+    "outputs": "当前策略的动作价值及改进策略",
+    "complexity": "低",
+    "dataNeed": "中等",
+    "related": [
+      "q-learning",
+      "reinforce",
+      "a3c"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Reinforcement Learning: An Introduction, second edition, Chapter 6",
+        "authors": "Richard S. Sutton; Andrew G. Barto",
+        "year": 2018,
+        "venue": "MIT Press",
+        "url": "https://mitpress.mit.edu/9780262039246/reinforcement-learning/",
+        "pdfUrl": "http://incompleteideas.net/book/RLbook2020.pdf",
+        "publicationType": "专著"
+      },
+      {
+        "id": 2,
+        "title": "On-line Q-learning using connectionist systems",
+        "authors": "G. A. Rummery; M. Niranjan",
+        "year": 1994,
+        "venue": "Cambridge University Engineering Department, Technical Report CUED/F-INFENG/TR 166",
+        "url": "https://groups.google.com/g/comp.ai.neural-nets/c/GtWN2rmxvME",
+        "pdfUrl": "",
+        "publicationType": "技术报告"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "reinforce",
+    "name": "REINFORCE",
+    "fullName": "REINFORCE policy-gradient algorithms",
+    "category": "rl",
+    "family": "策略梯度",
+    "year": 1992,
+    "tags": [
+      "策略梯度",
+      "随机策略",
+      "轨迹学习"
+    ],
+    "level": "入门",
+    "summary": "提高获得高回报的动作序列的出现概率。",
+    "overview": "REINFORCE 直接学习随机策略：给定状态，输出各动作的概率，而不是先找出一张完整的动作价值表。Williams 通过对动作对数概率与奖励信号建立联系，给出一类沿期望强化信号梯度更新参数的方法。常见回合式实现以实际累计回报作为学习信号，也可引入与动作无关的基线来降低波动。[1]",
+    "mechanism": "运行策略收集轨迹，计算各时间步之后的累计奖励，再用这些回报对已执行动作的对数概率梯度加权。回报高于基线的动作获得更大概率，低于基线的动作概率减小。蒙特卡洛回报避免价值自举，但随机轨迹会使梯度方差较大。[1]",
+    "architecture": [
+      {
+        "name": "策略网络",
+        "description": "从状态得到动作概率分布。"
+      },
+      {
+        "name": "轨迹采样",
+        "description": "按概率执行动作并记录奖励。"
+      },
+      {
+        "name": "回报计算",
+        "description": "累计未来奖励，必要时减去基线。"
+      },
+      {
+        "name": "策略更新",
+        "description": "用回报加权的对数概率梯度调整参数。[1]"
+      }
+    ],
+    "strengths": [
+      "可以直接学习随机策略",
+      "适合说明策略梯度的核心机制",
+      "不需要枚举完整状态转移模型"
+    ],
+    "limitations": [
+      "回报估计方差通常较大",
+      "长回合和稀疏奖励使训练困难",
+      "常见回合式实现要等待足够长的轨迹"
+    ],
+    "useCases": [
+      "简单控制任务教学",
+      "随机决策与策略梯度研究",
+      "Actor–Critic 方法的基础对照"
+    ],
+    "inputs": "状态轨迹、已执行动作、奖励",
+    "outputs": "随机动作策略",
+    "complexity": "中",
+    "dataNeed": "大量",
+    "related": [
+      "a3c",
+      "trpo",
+      "ppo"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Simple statistical gradient-following algorithms for connectionist reinforcement learning",
+        "authors": "Ronald J. Williams",
+        "year": 1992,
+        "venue": "Machine Learning 8, 229–256",
+        "url": "https://doi.org/10.1007/BF00992696",
+        "pdfUrl": "https://people.cs.umass.edu/~barto/courses/cs687/williams92simple.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "dqn",
+    "name": "DQN",
+    "fullName": "Deep Q-Network",
+    "category": "rl",
+    "family": "深度价值学习",
+    "year": 2015,
+    "tags": [
+      "离散动作",
+      "经验回放",
+      "视觉决策"
+    ],
+    "level": "入门",
+    "summary": "用神经网络代替 Q 表，让智能体从图像中估计动作价值。",
+    "overview": "DQN 把深度神经网络与 Q-learning 结合，用网络从观测中预测每个离散动作的长期价值。Nature 论文以 Atari 游戏画面为输入，采用卷积网络提取视觉特征，并用经验回放和目标网络缓解相关样本及不断移动的训练目标带来的问题。它学习的是动作价值，动作通常由价值最大项与探索机制决定。[1]",
+    "mechanism": "交互产生的状态转移存入回放池，训练时随机抽取批次。在线网络预测当前动作价值，目标网络提供下一状态的自举目标；目标网络参数隔一段时间才同步。两者的时间差降低目标变化速度，随机回放则减弱连续样本间的强相关。[1]",
+    "architecture": [
+      {
+        "name": "观测编码器",
+        "description": "将图像或状态转换成特征。"
+      },
+      {
+        "name": "Q 值输出头",
+        "description": "为每个离散动作给出价值。"
+      },
+      {
+        "name": "经验回放池",
+        "description": "保存并随机抽取过去的状态转移。"
+      },
+      {
+        "name": "目标网络",
+        "description": "计算相对稳定的时序差分训练目标。[1]"
+      }
+    ],
+    "strengths": [
+      "可处理图像等高维状态",
+      "回放池允许重复利用经验",
+      "离散动作决策结构清晰"
+    ],
+    "limitations": [
+      "难以直接处理连续动作",
+      "价值可能被最大化操作高估",
+      "训练仍需大量交互并对奖励设计敏感"
+    ],
+    "useCases": [
+      "Atari 等离散动作游戏",
+      "仿真中的离散调度与资源分配",
+      "视觉决策基准研究"
+    ],
+    "inputs": "图像或状态，以及动作奖励转移",
+    "outputs": "每个离散动作的 Q 值",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "double-dqn",
+      "dueling-dqn",
+      "rainbow"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Human-level control through deep reinforcement learning",
+        "authors": "Volodymyr Mnih et al.",
+        "year": 2015,
+        "venue": "Nature 518, 529–533",
+        "url": "https://doi.org/10.1038/nature14236",
+        "pdfUrl": "https://storage.googleapis.com/deepmind-media/dqn/DQNNaturePaper.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/rl-dqn.jpg",
+      "caption": "论文 Fig. 1：DQN 的视觉特征提取与离散动作价值输出。输入画面依次经过卷积和全连接层，最终得到各动作的价值估计。",
+      "figureNumber": "Figure 1",
+      "sourceUrl": "https://www.nature.com/articles/nature14236/figures/1",
+      "page": 2,
+      "license": "原论文版权；原图用于论文解读，未声明开放复用许可",
+      "paperTitle": "Human-level control through deep reinforcement learning",
+      "pdfUrl": "https://storage.googleapis.com/deepmind-media/dqn/DQNNaturePaper.pdf",
+      "verified": true,
+      "authors": "Volodymyr Mnih et al."
+    },
+    "figureNote": ""
+  },
+  {
+    "id": "double-dqn",
+    "name": "Double DQN",
+    "fullName": "Deep Reinforcement Learning with Double Q-learning",
+    "category": "rl",
+    "family": "深度价值学习",
+    "year": 2016,
+    "tags": [
+      "离散动作",
+      "价值高估",
+      "经验回放"
+    ],
+    "level": "进阶",
+    "summary": "把“选择最好动作”和“评价这个动作”交给不同网络。",
+    "overview": "Double DQN 针对 DQN 中动作价值可能被高估的问题改造目标值计算。若同一组带误差的估计既负责选最大值又负责评价，较大的随机误差容易被选中。该方法让在线网络选择下一动作，再让目标网络评价这一动作，在保留 DQN 基本训练框架的同时减弱这种选择与评价的耦合。[1]",
+    "mechanism": "先在下一状态查询在线网络，找出其认为价值最高的动作；然后只读取目标网络对这个动作的估值，并与即时奖励相加形成目标。当前网络仍通过时序差分误差学习，经验回放和目标参数同步仍然存在。它并不要求再额外增加第三个网络。[1]",
+    "architecture": [
+      {
+        "name": "在线 Q 网络",
+        "description": "同时承担行为价值估计和下一动作选择。"
+      },
+      {
+        "name": "目标 Q 网络",
+        "description": "评价已经选中的下一动作。"
+      },
+      {
+        "name": "经验回放",
+        "description": "从过去交互中抽取训练批次。"
+      },
+      {
+        "name": "分离目标计算",
+        "description": "组合奖励与目标网络估值进行更新。[1]"
+      }
+    ],
+    "strengths": [
+      "在 DQN 上改动较小",
+      "针对价值高估有明确机制",
+      "可以与 Dueling 和优先回放结合"
+    ],
+    "limitations": [
+      "不能保证完全消除估计偏差",
+      "仍受离散动作与交互成本限制",
+      "超参数和探索不足仍会影响结果"
+    ],
+    "useCases": [
+      "DQN 价值高估明显的任务",
+      "离散控制算法对照",
+      "Rainbow 组件消融"
+    ],
+    "inputs": "状态转移与离散动作集合",
+    "outputs": "修正目标下的动作价值",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "dqn",
+      "dueling-dqn",
+      "rainbow"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Deep Reinforcement Learning with Double Q-Learning",
+        "authors": "Hado van Hasselt; Arthur Guez; David Silver",
+        "year": 2016,
+        "venue": "AAAI 2016",
+        "url": "https://doi.org/10.1609/aaai.v30i1.10295",
+        "pdfUrl": "https://arxiv.org/pdf/1509.06461",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "dueling-dqn",
+    "name": "Dueling DQN",
+    "fullName": "Dueling Network Architectures for Deep Reinforcement Learning",
+    "category": "rl",
+    "family": "深度价值学习",
+    "year": 2016,
+    "tags": [
+      "离散动作",
+      "双分支",
+      "结构改进"
+    ],
+    "level": "进阶",
+    "summary": "分开判断局面本身好不好，以及某个动作比其他动作好多少。",
+    "overview": "Dueling 网络把动作价值的表示拆成状态价值分支 V(s) 与动作优势分支 A(s,a)，再组合成 Q(s,a)。这是一种 Q 网络结构改进，可接入已有价值学习算法。对某些状态，各动作结果相差不大，网络仍可学习局面的共同价值，减少把每个动作价值都完全独立估计的负担。[1]",
+    "mechanism": "前部编码器共享特征，后部分成一个标量价值头和一个按动作输出的优势头。组合时通常从优势中减去所有动作优势的均值，再加上状态价值，以消除分解不唯一的问题。最终仍输出各动作的 Q 值，可用 DQN 或 Double DQN 的目标训练。[1]",
+    "architecture": [
+      {
+        "name": "共享编码器",
+        "description": "抽取状态中共同的信息。"
+      },
+      {
+        "name": "状态价值分支",
+        "description": "估计当前局面总体的长期价值。"
+      },
+      {
+        "name": "动作优势分支",
+        "description": "估计各动作相对其他动作的差异。"
+      },
+      {
+        "name": "聚合层",
+        "description": "对优势进行中心化并与价值合成 Q 值。[1]"
+      }
+    ],
+    "strengths": [
+      "把状态共同价值与动作差异明确分开",
+      "可与多种 Q-learning 改进组合",
+      "适合包含许多相近动作价值的状态"
+    ],
+    "limitations": [
+      "结构拆分不自动解决探索困难",
+      "额外分支未必对所有任务都有收益",
+      "不能把优势数值直接当作因果解释"
+    ],
+    "useCases": [
+      "离散游戏控制",
+      "动作差异较小的状态密集任务",
+      "价值网络结构消融"
+    ],
+    "inputs": "状态特征",
+    "outputs": "各动作 Q 值及内部价值、优势估计",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "dqn",
+      "double-dqn",
+      "rainbow"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Dueling Network Architectures for Deep Reinforcement Learning",
+        "authors": "Ziyu Wang et al.",
+        "year": 2016,
+        "venue": "ICML 2016, PMLR 48",
+        "url": "https://proceedings.mlr.press/v48/wangf16.html",
+        "pdfUrl": "https://proceedings.mlr.press/v48/wangf16.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/rl-dueling.png",
+      "caption": "论文 Fig. 1：上方为单分支 Q 网络，下方为 Dueling 结构。共享特征后分出状态价值与动作优势，再聚合为各动作的 Q 值。由正式论文 PDF 裁取，图内内容未重绘。",
+      "figureNumber": "Figure 1",
+      "sourceUrl": "https://proceedings.mlr.press/v48/wangf16.pdf#page=1",
+      "page": 1,
+      "license": "原论文作者版权；原图用于论文解读",
+      "paperTitle": "Dueling Network Architectures for Deep Reinforcement Learning",
+      "pdfUrl": "https://proceedings.mlr.press/v48/wangf16.pdf",
+      "verified": true,
+      "authors": "Ziyu Wang et al."
+    },
+    "figureNote": ""
+  },
+  {
+    "id": "prioritized-replay",
+    "name": "Prioritized Replay",
+    "fullName": "Prioritized Experience Replay",
+    "category": "rl",
+    "family": "经验采样机制",
+    "year": 2016,
+    "tags": [
+      "经验回放",
+      "采样策略",
+      "算法组件"
+    ],
+    "level": "进阶",
+    "summary": "让当前更值得学习的旧经验更频繁地进入训练。",
+    "overview": "优先经验回放是一种训练数据采样机制，不是独立的决策网络。它按照状态转移的学习价值分配采样概率，论文使用时序差分误差构造优先级，让尚未被充分解释的经验更常参与更新。为保留样本覆盖并处理非均匀抽样带来的偏差，方法同时引入随机优先采样与重要性采样权重。[1]",
+    "mechanism": "每条转移保存优先级；采样后依据优先级得到概率，并用重要性权重修正损失。网络更新后重新计算该批样本的时序差分误差，从而更新优先级。实践中还需避免零优先级使样本永远失去被选中的机会，并控制极端误差的影响。[1]",
+    "architecture": [
+      {
+        "name": "经验存储",
+        "description": "保留过去的状态转移。"
+      },
+      {
+        "name": "优先级",
+        "description": "由时序差分误差等信号估计学习价值。"
+      },
+      {
+        "name": "加权采样",
+        "description": "提高重要经验的被选概率。"
+      },
+      {
+        "name": "偏差修正与刷新",
+        "description": "使用重要性权重并更新样本优先级。[1]"
+      }
+    ],
+    "strengths": [
+      "可减少平均采样对少数有用经验的忽略",
+      "能作为组件接入 DQN 类方法",
+      "优先级可随学习状态动态改变"
+    ],
+    "limitations": [
+      "噪声样本可能长期占据较高优先级",
+      "需要维护采样结构和额外参数",
+      "重要性修正与探索不足仍需单独处理"
+    ],
+    "useCases": [
+      "奖励稀疏的离散控制",
+      "经验复用效率研究",
+      "Rainbow 组件与消融实验"
+    ],
+    "inputs": "含优先级的状态转移集合",
+    "outputs": "训练批次与重要性权重",
+    "complexity": "中",
+    "dataNeed": "大量",
+    "related": [
+      "dqn",
+      "double-dqn",
+      "rainbow"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Prioritized Experience Replay",
+        "authors": "Tom Schaul; John Quan; Ioannis Antonoglou; David Silver",
+        "year": 2016,
+        "venue": "ICLR 2016",
+        "url": "https://arxiv.org/abs/1511.05952",
+        "pdfUrl": "https://arxiv.org/pdf/1511.05952",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "a3c",
+    "name": "A3C",
+    "fullName": "Asynchronous Advantage Actor-Critic",
+    "category": "rl",
+    "family": "策略梯度",
+    "year": 2016,
+    "tags": [
+      "Actor–Critic",
+      "异步训练",
+      "并行环境"
+    ],
+    "level": "进阶",
+    "summary": "多个智能体同时探索，再共同更新策略和价值估计。",
+    "overview": "A3C 用多个并行的环境实例收集不同轨迹，并异步更新共享网络。Actor 输出动作策略，Critic 估计状态价值，二者通过优势信号连接。Mnih 等人的论文把异步训练用于多种强化学习算法；其中优势 Actor–Critic 结合多步回报与策略熵项，让并行采样成为降低数据相关性的途径。[1]",
+    "mechanism": "每个工作进程从共享参数取得本地副本，在自己的环境中运行若干步，再用多步奖励和末端价值估计计算优势。本地梯度异步应用到共享参数。策略头和价值头可共享前部编码器；异步更新意味着不同工作进程看到的参数可能略有滞后。[1]",
+    "architecture": [
+      {
+        "name": "并行工作进程",
+        "description": "在多个环境副本中收集经验。"
+      },
+      {
+        "name": "共享特征与双头",
+        "description": "分别输出动作分布和状态价值。"
+      },
+      {
+        "name": "优势估计",
+        "description": "用多步回报减去状态价值。"
+      },
+      {
+        "name": "异步优化",
+        "description": "把各工作进程的梯度汇入共享网络。[1]"
+      }
+    ],
+    "strengths": [
+      "能并行利用多个环境与 CPU 资源",
+      "无需依赖大型经验回放池",
+      "同一框架可处理视觉与向量状态"
+    ],
+    "limitations": [
+      "异步执行使复现和调试更复杂",
+      "参数滞后可能引入额外波动",
+      "环境交互量通常仍很大"
+    ],
+    "useCases": [
+      "并行游戏环境",
+      "Actor–Critic 入门进阶实验",
+      "多环境仿真控制"
+    ],
+    "inputs": "并行轨迹、奖励、状态",
+    "outputs": "随机策略与状态价值",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "reinforce",
+      "ppo",
+      "sac"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Asynchronous Methods for Deep Reinforcement Learning",
+        "authors": "Volodymyr Mnih et al.",
+        "year": 2016,
+        "venue": "ICML 2016, PMLR 48",
+        "url": "https://proceedings.mlr.press/v48/mniha16.html",
+        "pdfUrl": "https://proceedings.mlr.press/v48/mniha16.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "trpo",
+    "name": "TRPO",
+    "fullName": "Trust Region Policy Optimization",
+    "category": "rl",
+    "family": "策略梯度",
+    "year": 2015,
+    "tags": [
+      "同策略",
+      "信赖域",
+      "稳定更新"
+    ],
+    "level": "进阶",
+    "summary": "每次改进策略时，限制它偏离旧策略太远。",
+    "overview": "TRPO 在改善期望回报的同时，对新旧策略之间的差异施加约束。论文从策略改进界限出发，构造带信赖域的优化方法，并给出适合神经网络策略的实际近似算法。核心思想是避免单次参数变化让动作分布剧烈改变；理论推导的保证与有限样本、近似求解的实际实现需要区分。[1]",
+    "mechanism": "先按旧策略采集轨迹并估计优势，再构建用新旧动作概率比加权的目标。用 KL 散度度量策略差异，通过共轭梯度等数值步骤求出受约束的更新方向，并进行回溯线搜索。价值函数通常另行拟合，为后续优势估计提供基线。[1]",
+    "architecture": [
+      {
+        "name": "轨迹与优势估计",
+        "description": "根据当前策略采集数据并评价动作。"
+      },
+      {
+        "name": "概率比目标",
+        "description": "估计候选新策略的收益变化。"
+      },
+      {
+        "name": "KL 约束",
+        "description": "限制新旧动作分布的平均差异。"
+      },
+      {
+        "name": "近似求解与线搜索",
+        "description": "选择满足约束的更新步长。[1]"
+      }
+    ],
+    "strengths": [
+      "策略更新幅度有明确约束",
+      "是理解 PPO 的重要基础",
+      "适合研究策略优化稳定性"
+    ],
+    "limitations": [
+      "二阶近似与线搜索实现较复杂",
+      "约束满足仍受样本估计误差影响",
+      "对昂贵真实环境的数据利用有限"
+    ],
+    "useCases": [
+      "连续控制研究基线",
+      "策略优化算法比较",
+      "信赖域方法与理论分析"
+    ],
+    "inputs": "当前策略轨迹、优势估计",
+    "outputs": "受 KL 约束改进后的策略",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "ppo",
+      "reinforce",
+      "a3c"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Trust Region Policy Optimization",
+        "authors": "John Schulman et al.",
+        "year": 2015,
+        "venue": "ICML 2015, PMLR 37",
+        "url": "https://proceedings.mlr.press/v37/schulman15.html",
+        "pdfUrl": "https://proceedings.mlr.press/v37/schulman15.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "ppo",
+    "name": "PPO",
+    "fullName": "Proximal Policy Optimization",
+    "category": "rl",
+    "family": "策略梯度",
+    "year": 2017,
+    "tags": [
+      "同策略",
+      "剪切目标",
+      "通用控制"
+    ],
+    "level": "进阶",
+    "summary": "用易实现的目标函数约束策略改动幅度。",
+    "overview": "PPO 是一组使用一阶优化更新策略的方法。常见的 PPO-Clip 根据新旧策略的动作概率比，剪切过度改变带来的目标收益，降低更新过猛的倾向。原论文同时讨论了 KL 惩罚版本，并在采样后对同一批数据进行多轮小批量优化。剪切目标并不等于对实际 KL 散度施加严格硬约束。[1]",
+    "mechanism": "先用旧策略收集轨迹并估计优势，记录旧动作概率。更新时计算新旧概率比，取原始优势目标与剪切目标中较保守的一项，再与价值损失和可选熵奖励组合。完成有限轮优化后重新采集轨迹，避免把陈旧样本无限重复使用。[1]",
+    "architecture": [
+      {
+        "name": "策略与价值网络",
+        "description": "输出动作分布及状态价值。"
+      },
+      {
+        "name": "轨迹缓存",
+        "description": "保存本轮采样与旧动作概率。"
+      },
+      {
+        "name": "优势计算",
+        "description": "估计动作相对平均行为的收益。"
+      },
+      {
+        "name": "剪切优化",
+        "description": "限制极端概率比对目标的推动作用。[1]"
+      }
+    ],
+    "strengths": [
+      "实现相对直接，便于建立控制基线",
+      "可处理离散与连续动作策略",
+      "容易与并行环境采样配合"
+    ],
+    "limitations": [
+      "同策略采样通常较耗交互数据",
+      "奖励尺度和实现细节会明显影响训练",
+      "剪切不保证训练一定稳定或单调改进"
+    ],
+    "useCases": [
+      "通用控制仿真",
+      "机器人技能学习基线",
+      "语言模型基于奖励的后训练研究"
+    ],
+    "inputs": "当前策略产生的轨迹与奖励",
+    "outputs": "改进后的动作或文本生成策略",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "trpo",
+      "a3c",
+      "grpo"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Proximal Policy Optimization Algorithms",
+        "authors": "John Schulman; Filip Wolski; Prafulla Dhariwal; Alec Radford; Oleg Klimov",
+        "year": 2017,
+        "venue": "arXiv:1707.06347",
+        "url": "https://arxiv.org/abs/1707.06347",
+        "pdfUrl": "https://arxiv.org/pdf/1707.06347",
+        "publicationType": "预印本"
+      }
+    ],
+    "figure": null,
+    "figureNote": "原始文献为预印本；本版保留算法文字解读与原文入口，未用自绘图替代论文图。"
+  },
+  {
+    "id": "ddpg",
+    "name": "DDPG",
+    "fullName": "Deep Deterministic Policy Gradient",
+    "category": "rl",
+    "family": "连续动作控制",
+    "year": 2016,
+    "tags": [
+      "连续动作",
+      "Actor–Critic",
+      "离策略"
+    ],
+    "level": "进阶",
+    "summary": "策略直接输出连续动作，价值网络指导动作该怎样调整。",
+    "overview": "DDPG 把确定性策略梯度与深度网络结合，用 Actor 直接生成连续动作，用 Critic 评价状态与动作的长期回报。论文借鉴 DQN 的经验回放和目标网络，以处理连续控制中的训练稳定性问题。由于不能像小型离散动作集合那样逐个枚举动作，Actor 充当可学习的动作优化器。[1]",
+    "mechanism": "Critic 根据回放样本学习时序差分目标，Actor 则沿 Critic 对动作的梯度提高预计价值。Actor 与 Critic 各有慢速更新的目标副本。确定性策略本身不提供充分探索，训练时需要加入行为噪声等探索机制，并处理动作范围的限制。[1]",
+    "architecture": [
+      {
+        "name": "Actor",
+        "description": "根据状态输出一个连续动作向量。"
+      },
+      {
+        "name": "Critic",
+        "description": "评估状态与动作对应的价值。"
+      },
+      {
+        "name": "经验回放",
+        "description": "复用过去的交互数据。"
+      },
+      {
+        "name": "目标副本",
+        "description": "通过缓慢参数更新提供训练目标。[1]"
+      }
+    ],
+    "strengths": [
+      "适合直接输出多维连续控制量",
+      "经验回放提高交互数据复用率",
+      "提供理解 TD3 和 SAC 的基础结构"
+    ],
+    "limitations": [
+      "对价值误差和超参数较敏感",
+      "确定性策略探索需要额外设计",
+      "Critic 误差可能被 Actor 放大利用"
+    ],
+    "useCases": [
+      "仿真机械臂控制",
+      "连续力矩与速度调节",
+      "连续控制算法基线"
+    ],
+    "inputs": "状态与连续动作转移",
+    "outputs": "确定性连续控制策略",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "td3",
+      "sac",
+      "ppo"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Continuous control with deep reinforcement learning",
+        "authors": "Timothy P. Lillicrap et al.",
+        "year": 2016,
+        "venue": "ICLR 2016",
+        "url": "https://arxiv.org/abs/1509.02971",
+        "pdfUrl": "https://arxiv.org/pdf/1509.02971",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "td3",
+    "name": "TD3",
+    "fullName": "Twin Delayed Deep Deterministic Policy Gradient",
+    "category": "rl",
+    "family": "连续动作控制",
+    "year": 2018,
+    "tags": [
+      "连续动作",
+      "双 Critic",
+      "延迟更新"
+    ],
+    "level": "进阶",
+    "summary": "用两个价值评估者与更缓慢的策略更新，缓解误差累积。",
+    "overview": "TD3 分析 Actor–Critic 中函数逼近误差如何导致价值高估，并在 DDPG 基础上组合三项改动：双 Critic 取较小目标值、延迟 Actor 更新、目标动作平滑。它仍然学习确定性连续动作策略，重点在于降低策略利用错误价值峰值的机会，使价值评估有更多时间改善。[1]",
+    "mechanism": "两个 Critic 同时学习，计算目标时取二者较小估值。给目标 Actor 的动作加入受限噪声，让目标价值在邻近动作范围内更平滑。Critic 更新更频繁，Actor 与目标网络隔若干次才更新，避免在价值估计尚未稳定时快速改变策略。[1]",
+    "architecture": [
+      {
+        "name": "Actor",
+        "description": "输出确定性连续动作。"
+      },
+      {
+        "name": "双 Critic",
+        "description": "独立估计同一状态动作的价值。"
+      },
+      {
+        "name": "平滑目标",
+        "description": "对目标动作加受限噪声并取较小价值。"
+      },
+      {
+        "name": "延迟更新",
+        "description": "降低 Actor 与目标网络的更新频率。[1]"
+      }
+    ],
+    "strengths": [
+      "对 DDPG 的误差来源有针对性修正",
+      "可复用经验并处理连续动作",
+      "适合作为连续控制对照基线"
+    ],
+    "limitations": [
+      "两个 Critic 增加训练成本",
+      "确定性探索仍需额外噪声",
+      "保守取值也可能导致低估"
+    ],
+    "useCases": [
+      "机器人连续控制仿真",
+      "连续动作基准比较",
+      "Actor–Critic 估计偏差研究"
+    ],
+    "inputs": "连续控制状态转移",
+    "outputs": "确定性策略与双重价值估计",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "ddpg",
+      "sac",
+      "cql"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Addressing Function Approximation Error in Actor-Critic Methods",
+        "authors": "Scott Fujimoto; Herke van Hoof; David Meger",
+        "year": 2018,
+        "venue": "ICML 2018, PMLR 80",
+        "url": "https://proceedings.mlr.press/v80/fujimoto18a.html",
+        "pdfUrl": "https://proceedings.mlr.press/v80/fujimoto18a/fujimoto18a.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "sac",
+    "name": "SAC",
+    "fullName": "Soft Actor-Critic",
+    "category": "rl",
+    "family": "连续动作控制",
+    "year": 2018,
+    "tags": [
+      "最大熵",
+      "随机策略",
+      "离策略"
+    ],
+    "level": "进阶",
+    "summary": "同时追求高回报与适度探索的随机策略。",
+    "overview": "SAC 在累计奖励之外加入策略熵，鼓励智能体在高价值动作附近保留一定选择多样性。它采用离策略 Actor–Critic 框架，可从回放数据中学习随机策略。原始 ICML 论文给出软策略迭代及其深度近似实现；后续常用实现采用双 Q 网络和自动熵系数，但这些细节不应混作所有 SAC 版本共有的定义。[1]",
+    "mechanism": "Critic 学习包含熵项的软价值目标，Actor 在提高动作价值与保持策略熵之间权衡。连续动作通常从参数化分布中采样，再进行范围变换。回放池复用旧转移，目标网络稳定价值更新；熵系数控制对随机性的鼓励程度。[1]",
+    "architecture": [
+      {
+        "name": "随机 Actor",
+        "description": "输出动作分布并进行采样。"
+      },
+      {
+        "name": "软价值评估",
+        "description": "把未来奖励和策略熵纳入价值目标。"
+      },
+      {
+        "name": "经验回放",
+        "description": "对旧的状态转移重复训练。"
+      },
+      {
+        "name": "目标更新",
+        "description": "使用缓慢更新的参数构造自举目标。[1]"
+      }
+    ],
+    "strengths": [
+      "探索机制与优化目标直接结合",
+      "能复用离策略数据",
+      "适合连续动作和多种可行行为"
+    ],
+    "limitations": [
+      "熵设置不当会造成过度随机或探索不足",
+      "实现涉及分布、动作变换及数值细节",
+      "真实部署前仍需验证策略约束"
+    ],
+    "useCases": [
+      "连续控制与机器人仿真",
+      "存在多个有效动作的任务",
+      "离策略控制算法比较"
+    ],
+    "inputs": "状态、动作、奖励与下一状态",
+    "outputs": "随机连续动作策略及软价值",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "td3",
+      "ddpg",
+      "cql"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+        "authors": "Tuomas Haarnoja; Aurick Zhou; Pieter Abbeel; Sergey Levine",
+        "year": 2018,
+        "venue": "ICML 2018, PMLR 80",
+        "url": "https://proceedings.mlr.press/v80/haarnoja18b.html",
+        "pdfUrl": "https://proceedings.mlr.press/v80/haarnoja18b/haarnoja18b.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "rainbow",
+    "name": "Rainbow",
+    "fullName": "Rainbow: Combining Improvements in Deep Reinforcement Learning",
+    "category": "rl",
+    "family": "深度价值学习",
+    "year": 2018,
+    "tags": [
+      "离散动作",
+      "组合算法",
+      "回报分布"
+    ],
+    "level": "进阶",
+    "summary": "把多项互补的 DQN 改进组合成一个完整训练方案。",
+    "overview": "Rainbow 研究六种 DQN 扩展的组合：Double Q-learning、优先回放、Dueling 网络、多步学习、分布式回报表示和带噪参数。它不是一种全新的单独网络层，而是将价值表示、训练目标、采样与探索一起设计的算法方案。原论文同时进行消融实验，分析组件在特定 Atari 评测设置中的作用。[1]",
+    "mechanism": "网络采用价值与优势分支，并输出回报分布；多步奖励构成学习目标。训练批次由优先回放选取，Double 机制帮助分离动作选择与评价，参数噪声参与探索。这里建模的是回报的概率分布。[1]",
+    "architecture": [
+      {
+        "name": "Dueling 与分布输出",
+        "description": "分别建模状态价值、动作差异和回报分布。"
+      },
+      {
+        "name": "多步目标",
+        "description": "把若干步奖励纳入更新。"
+      },
+      {
+        "name": "优先回放",
+        "description": "更频繁使用高学习价值经验。"
+      },
+      {
+        "name": "Double 与参数噪声",
+        "description": "分别处理估值偏差和探索。[1]"
+      }
+    ],
+    "strengths": [
+      "提供组合改进的完整参考",
+      "适合分析多个组件是否互补",
+      "能在单一框架中比较不同价值学习机制"
+    ],
+    "limitations": [
+      "实现与调试成本较高",
+      "组件收益依赖具体任务和配置",
+      "不适合直接照搬到连续动作任务"
+    ],
+    "useCases": [
+      "Atari 等离散决策研究",
+      "DQN 组件消融",
+      "价值分布与探索机制比较"
+    ],
+    "inputs": "离散动作交互经验",
+    "outputs": "动作回报分布与决策策略",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "dqn",
+      "dueling-dqn",
+      "prioritized-replay"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Rainbow: Combining Improvements in Deep Reinforcement Learning",
+        "authors": "Matteo Hessel et al.",
+        "year": 2018,
+        "venue": "AAAI 2018",
+        "url": "https://doi.org/10.1609/aaai.v32i1.11796",
+        "pdfUrl": "https://cdn.aaai.org/ojs/11796/11796-13-15324-1-2-20201228.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "alphazero",
+    "name": "AlphaZero",
+    "fullName": "AlphaZero",
+    "category": "rl",
+    "family": "搜索与世界模型",
+    "year": 2018,
+    "tags": [
+      "自我对弈",
+      "树搜索",
+      "棋类"
+    ],
+    "level": "前沿",
+    "summary": "让神经网络引导搜索，再用搜索产生的对局继续训练网络。",
+    "overview": "AlphaZero 把策略价值网络、蒙特卡洛树搜索和自我对弈结合起来。网络为当前棋盘提供动作先验与胜负价值，搜索利用已知游戏规则展开候选步骤，再产生比单次网络预测更充分的动作分布。训练从自我对弈结果获得监督信号，论文在国际象棋、将棋和围棋中检验这一通用方案。[1]",
+    "mechanism": "每步先调用网络预测动作概率和局面价值，再进行树搜索，把计算资源更多分配给有希望的分支。根据搜索访问次数选择落子，完整对局结束后以胜负训练价值头，以搜索分布训练策略头。环境规则参与搜索，训练数据无需由人类棋谱直接给出。[1]",
+    "architecture": [
+      {
+        "name": "策略价值网络",
+        "description": "输出动作先验和当前局面价值。"
+      },
+      {
+        "name": "蒙特卡洛树搜索",
+        "description": "依据游戏规则模拟后续决策。"
+      },
+      {
+        "name": "自我对弈",
+        "description": "用当前系统生成对局。"
+      },
+      {
+        "name": "双目标训练",
+        "description": "拟合搜索策略和最终对局结果。[1]"
+      }
+    ],
+    "strengths": [
+      "搜索与学习形成相互改进循环",
+      "可利用明确规则进行长远规划",
+      "不依赖人工标注每一步最佳动作"
+    ],
+    "limitations": [
+      "自我对弈和搜索计算开销很大",
+      "需要可用于搜索的规则与状态推进",
+      "结果不能直接推广到不完全信息或连续系统"
+    ],
+    "useCases": [
+      "规则明确的棋类博弈",
+      "自我对弈与搜索研究",
+      "离散规划算法基线"
+    ],
+    "inputs": "棋盘状态、合法动作与游戏规则",
+    "outputs": "搜索后的动作策略与局面价值",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "muzero",
+      "dqn",
+      "ppo"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play",
+        "authors": "David Silver et al.",
+        "year": 2018,
+        "venue": "Science 362, 1140–1144",
+        "url": "https://doi.org/10.1126/science.aar6404",
+        "pdfUrl": "https://arxiv.org/pdf/1712.01815",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "muzero",
+    "name": "MuZero",
+    "fullName": "MuZero",
+    "category": "rl",
+    "family": "搜索与世界模型",
+    "year": 2020,
+    "tags": [
+      "学习动力学",
+      "潜在空间",
+      "树搜索"
+    ],
+    "level": "前沿",
+    "summary": "学习一个足够支持规划的内部模型，再在内部状态上搜索。",
+    "overview": "MuZero 通过表征、动力学和预测三个函数，学习用于规划的潜在状态。与依赖已知环境转移规则的搜索不同，它让网络预测奖励、价值与策略，并在学到的状态空间中展开搜索。论文在 Atari 与棋类任务中验证方法；模型关注决策相关量，不要求把每一步未来观测都逐像素重建出来。[1]",
+    "mechanism": "表征网络把已有观测编码为初始潜在状态，动力学网络接收潜在状态和动作，预测下一潜在状态与奖励；预测网络输出策略和价值。树搜索在这些内部状态上扩展候选动作，再用真实交互得到的奖励、回报和搜索策略训练各模块。[1]",
+    "architecture": [
+      {
+        "name": "表征函数",
+        "description": "将观测历史转换为内部状态。"
+      },
+      {
+        "name": "动力学函数",
+        "description": "预测采取动作后的内部状态与奖励。"
+      },
+      {
+        "name": "预测函数",
+        "description": "估计内部状态的策略与价值。"
+      },
+      {
+        "name": "搜索与联合训练",
+        "description": "使用内部模型规划，并由真实经验修正。[1]"
+      }
+    ],
+    "strengths": [
+      "可在没有显式转移模型时进行搜索",
+      "内部模型直接服务于决策目标",
+      "结合表示学习、价值学习与规划"
+    ],
+    "limitations": [
+      "模型误差可能在搜索中累积",
+      "训练和在线搜索成本都较高",
+      "调试需要同时检查多个学习组件"
+    ],
+    "useCases": [
+      "模型驱动的游戏决策",
+      "潜在空间规划研究",
+      "复杂离散控制仿真"
+    ],
+    "inputs": "观测历史、动作及真实奖励",
+    "outputs": "内部动力学模型与搜索策略",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "alphazero",
+      "dreamerv3",
+      "dqn"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Mastering Atari, Go, chess and shogi by planning with a learned model",
+        "authors": "Julian Schrittwieser et al.",
+        "year": 2020,
+        "venue": "Nature 588, 604–609",
+        "url": "https://doi.org/10.1038/s41586-020-03051-4",
+        "pdfUrl": "https://arxiv.org/pdf/1911.08265",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/rl-muzero.png",
+      "caption": "论文 Fig. 1：分别展示在学习到的内部状态中搜索、利用搜索选择动作，以及展开模型并训练的过程。h、g、f 对应表征、动力学与预测函数。",
+      "figureNumber": "Figure 1",
+      "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4/figures/1",
+      "page": null,
+      "license": "原论文版权；原图用于论文解读，未声明开放复用许可",
+      "paperTitle": "Mastering Atari, Go, chess and shogi by planning with a learned model",
+      "pdfUrl": "https://arxiv.org/pdf/1911.08265",
+      "verified": true,
+      "authors": "Julian Schrittwieser et al."
+    },
+    "figureNote": ""
+  },
+  {
+    "id": "dreamerv3",
+    "name": "DreamerV3",
+    "fullName": "DreamerV3 world-model agent",
+    "category": "rl",
+    "family": "搜索与世界模型",
+    "year": 2025,
+    "tags": [
+      "世界模型",
+      "想象轨迹",
+      "视觉控制"
+    ],
+    "level": "前沿",
+    "summary": "先学会预测环境，再在想象出的未来里训练行为。",
+    "overview": "DreamerV3 从真实交互中学习世界模型，再用该模型生成潜在空间中的想象轨迹，以训练 Actor 和 Critic。Nature 2025 论文讨论了归一化、损失平衡与数值变换等鲁棒学习设计，使同一套配置能用于多种任务。世界模型承担观测表示、状态演化、奖励与继续概率预测；策略优化主要在模型生成的轨迹上进行。[1]",
+    "mechanism": "编码器将观测变成离散潜在变量，循环状态汇总历史信息；解码与预测目标共同训练世界模型。随后从已学习的潜在状态出发采样未来动作和状态，Critic 估计想象回报，Actor 改进动作选择。真实环境经验持续刷新模型，避免只在自身想象中循环。[1]",
+    "architecture": [
+      {
+        "name": "观测编码与重建",
+        "description": "学习保留环境信息的潜在表征。"
+      },
+      {
+        "name": "循环世界模型",
+        "description": "结合动作预测未来潜在状态和奖励。"
+      },
+      {
+        "name": "想象展开",
+        "description": "在内部模型中生成多步轨迹。"
+      },
+      {
+        "name": "Actor 与 Critic",
+        "description": "利用想象回报训练行为策略与价值。[1]"
+      }
+    ],
+    "strengths": [
+      "可用内部模拟复用真实交互信息",
+      "适合研究视觉表征与控制的结合",
+      "世界模型提供检查预测行为的入口"
+    ],
+    "limitations": [
+      "世界模型、策略和价值训练相互影响",
+      "想象轨迹会受到模型偏差限制",
+      "代码与计算资源要求较高"
+    ],
+    "useCases": [
+      "视觉机器人控制仿真",
+      "复杂游戏与长时决策",
+      "世界模型与数据效率研究"
+    ],
+    "inputs": "观测序列、动作、奖励",
+    "outputs": "世界模型、动作策略与价值估计",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "muzero",
+      "sac",
+      "ppo"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Mastering diverse control tasks through world models",
+        "authors": "Danijar Hafner; Jurgis Pasukonis; Jimmy Ba; Timothy Lillicrap",
+        "year": 2025,
+        "venue": "Nature 640, 647–653",
+        "url": "https://doi.org/10.1038/s41586-025-08744-2",
+        "pdfUrl": "https://www.nature.com/articles/s41586-025-08744-2.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/rl-dreamerv3.png",
+      "caption": "论文 Fig. 1：左侧用真实观测训练世界模型；右侧在想象的潜在轨迹中训练 Actor 与 Critic。保留正式发表原图。",
+      "figureNumber": "Figure 1",
+      "sourceUrl": "https://www.nature.com/articles/s41586-025-08744-2/figures/1",
+      "page": 2,
+      "license": "CC BY 4.0；Hafner 等，Nature 2025；图像未修改",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "paperTitle": "Mastering diverse control tasks through world models",
+      "pdfUrl": "https://www.nature.com/articles/s41586-025-08744-2.pdf",
+      "verified": true,
+      "authors": "Danijar Hafner; Jurgis Pasukonis; Jimmy Ba; Timothy Lillicrap"
+    },
+    "figureNote": ""
+  },
+  {
+    "id": "cql",
+    "name": "CQL",
+    "fullName": "Conservative Q-Learning",
+    "category": "rl",
+    "family": "离线强化学习",
+    "year": 2020,
+    "tags": [
+      "离线数据",
+      "保守价值",
+      "分布偏移"
+    ],
+    "level": "进阶",
+    "summary": "对数据中缺乏支持的动作，避免给出过于乐观的价值。",
+    "overview": "CQL 面向固定数据集上的离线强化学习。在线算法可以通过新的交互纠正判断，而离线训练无法随时验证训练数据之外的动作，容易因价值高估而选择缺乏支持的行为。CQL 在常规贝尔曼误差外加入价值正则项，压低某些分布外动作估值，并相对保留数据动作的价值，以形成较保守的策略学习信号。[1]",
+    "mechanism": "从离线转移中构造标准价值学习目标，同时比较数据动作与其他候选动作的 Q 值，增加保守正则。该正则可以接入离散 Q-learning 或连续 Actor–Critic。论文给出的下界结论依赖相应假设和形式，不能把任意近似实现的估计都视为严格可靠下界。[1]",
+    "architecture": [
+      {
+        "name": "固定经验集",
+        "description": "使用已收集的状态动作奖励转移。"
+      },
+      {
+        "name": "价值函数",
+        "description": "学习长期回报估计。"
+      },
+      {
+        "name": "保守正则",
+        "description": "约束数据外动作的不合理高估。"
+      },
+      {
+        "name": "策略提取",
+        "description": "依据修正后的价值学习或选择动作。[1]"
+      }
+    ],
+    "strengths": [
+      "适合无法继续探索但已有历史数据的设置",
+      "直接针对离线分布偏移造成的高估",
+      "可接入多种已有价值学习框架"
+    ],
+    "limitations": [
+      "正则过强可能过度保守",
+      "数据覆盖不足仍限制可学行为",
+      "离线策略评估本身也存在困难"
+    ],
+    "useCases": [
+      "历史仿真轨迹再利用",
+      "固定机器人操作数据研究",
+      "离线 RL 算法对照"
+    ],
+    "inputs": "固定的历史状态动作奖励数据",
+    "outputs": "保守价值函数与离线策略",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "iql",
+      "decision-transformer",
+      "sac"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+        "authors": "Aviral Kumar; Aurick Zhou; George Tucker; Sergey Levine",
+        "year": 2020,
+        "venue": "NeurIPS 2020",
+        "url": "https://proceedings.neurips.cc/paper/2020/hash/0d2b2061826a5df3221116a5085a6052-Abstract.html",
+        "pdfUrl": "https://proceedings.neurips.cc/paper/2020/file/0d2b2061826a5df3221116a5085a6052-Paper.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "iql",
+    "name": "IQL",
+    "fullName": "Implicit Q-Learning",
+    "category": "rl",
+    "family": "离线强化学习",
+    "year": 2022,
+    "tags": [
+      "离线数据",
+      "期望分位回归",
+      "行为提取"
+    ],
+    "level": "进阶",
+    "summary": "从已有动作中强调较好的行为，减少直接评价未见动作。",
+    "overview": "IQL 在离线数据中隐式改进策略，避免在价值学习时显式寻找并评价数据外的最优动作。它通过期望分位回归学习偏向较高价值的状态价值，再训练动作价值函数，最后采用优势加权的行为克隆提取策略。这里的期望分位回归是非对称平方损失的 expectile，不等同于常见分位数回归的 pinball 损失。[1]",
+    "mechanism": "先用数据动作的 Q 值拟合状态价值，较高估值侧给予不同权重；再以即时奖励和下一状态价值构造 Q 学习目标。策略训练只拟合数据中出现的动作，但按其优势大小加权，让较好动作得到更强学习信号，减少离线策略盲目外推。[1]",
+    "architecture": [
+      {
+        "name": "状态价值网络",
+        "description": "通过 expectile 回归偏向高价值行为。"
+      },
+      {
+        "name": "Q 网络",
+        "description": "以已学习的状态价值构造更新目标。"
+      },
+      {
+        "name": "优势权重",
+        "description": "评价数据动作比状态基线好多少。"
+      },
+      {
+        "name": "行为策略",
+        "description": "按优势权重拟合数据中的动作。[1]"
+      }
+    ],
+    "strengths": [
+      "价值训练减少对未见动作的直接查询",
+      "策略提取过程接近加权监督学习",
+      "适合固定离线轨迹上的方法比较"
+    ],
+    "limitations": [
+      "依赖数据中存在足够好的行为",
+      "expectile 与温度参数会改变保守程度",
+      "高权重可能集中到少数样本"
+    ],
+    "useCases": [
+      "离线机器人轨迹学习",
+      "历史决策数据策略提取",
+      "与 CQL 的离线基准对照"
+    ],
+    "inputs": "固定轨迹中的状态、动作、奖励",
+    "outputs": "动作价值、状态价值与离线策略",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "cql",
+      "decision-transformer",
+      "sac"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Offline Reinforcement Learning with Implicit Q-Learning",
+        "authors": "Ilya Kostrikov; Ashvin Nair; Sergey Levine",
+        "year": 2022,
+        "venue": "ICLR 2022",
+        "url": "https://openreview.net/forum?id=68n2s9ZJWF8",
+        "pdfUrl": "https://openreview.net/pdf?id=68n2s9ZJWF8",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": null,
+    "figureNote": "尚未收录经过核对的原论文结构图，可通过下方参考文献查看原文。"
+  },
+  {
+    "id": "decision-transformer",
+    "name": "Decision Transformer",
+    "fullName": "Decision Transformer",
+    "category": "rl",
+    "family": "离线强化学习",
+    "year": 2021,
+    "tags": [
+      "Transformer",
+      "回报条件",
+      "序列建模"
+    ],
+    "level": "前沿",
+    "summary": "把目标回报与历史轨迹输入 Transformer，直接预测下一动作。",
+    "overview": "Decision Transformer 将离线决策写成带条件的序列建模：把目标剩余回报、状态和动作按时间排列，训练因果 Transformer 预测数据中的动作。推理时输入期望达到的回报及当前历史，模型生成动作。原论文不采用通常的贝尔曼自举或显式策略梯度目标，而从轨迹条件分布中学习决策规律。[1]",
+    "mechanism": "回报、状态和动作分别经过嵌入，加上时间信息后交错排列。因果注意力仅访问当前可用的历史，动作输出通过监督损失学习。执行动作得到奖励后，相应更新剩余回报条件并继续预测；希望达到的回报仍需要处于数据可支持的合理范围。[1]",
+    "architecture": [
+      {
+        "name": "轨迹切片",
+        "description": "组织回报、状态与动作的时间序列。"
+      },
+      {
+        "name": "模态嵌入",
+        "description": "将不同信息映射到共同特征维度。"
+      },
+      {
+        "name": "因果 Transformer",
+        "description": "在已有历史条件下建立关系。"
+      },
+      {
+        "name": "动作预测头",
+        "description": "生成下一步动作并滚动执行。[1]"
+      }
+    ],
+    "strengths": [
+      "可借用成熟的序列建模结构",
+      "显式使用历史和目标回报条件",
+      "训练形式较接近监督学习"
+    ],
+    "limitations": [
+      "受轨迹质量和回报覆盖范围限制",
+      "极高目标回报不保证能真正实现",
+      "长上下文与复杂观测增加计算开销"
+    ],
+    "useCases": [
+      "固定轨迹上的离线控制",
+      "长时依赖决策研究",
+      "序列建模与传统 RL 对照"
+    ],
+    "inputs": "目标剩余回报、历史状态与动作",
+    "outputs": "下一动作或动作序列",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "transformer",
+      "iql",
+      "cql"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+        "authors": "Lili Chen et al.",
+        "year": 2021,
+        "venue": "NeurIPS 2021",
+        "url": "https://proceedings.nips.cc/paper/2021/hash/7f489f642a0ddb10272b5c31057f0663-Abstract.html",
+        "pdfUrl": "https://proceedings.nips.cc/paper/2021/file/7f489f642a0ddb10272b5c31057f0663-Paper.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/rl-decision-transformer.png",
+      "caption": "论文 Fig. 1：剩余回报、状态和动作交错输入因果 Transformer，由对应输出预测下一动作。由 NeurIPS 正式论文 PDF 裁取，图内内容未重绘。",
+      "figureNumber": "Figure 1",
+      "sourceUrl": "https://proceedings.nips.cc/paper/2021/file/7f489f642a0ddb10272b5c31057f0663-Paper.pdf#page=1",
+      "page": 1,
+      "license": "原论文作者版权；原图用于论文解读",
+      "paperTitle": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+      "pdfUrl": "https://proceedings.nips.cc/paper/2021/file/7f489f642a0ddb10272b5c31057f0663-Paper.pdf",
+      "verified": true,
+      "authors": "Lili Chen et al."
+    },
+    "figureNote": ""
+  },
+  {
+    "id": "dpo",
+    "name": "DPO",
+    "fullName": "Direct Preference Optimization",
+    "category": "rl",
+    "family": "偏好优化",
+    "year": 2023,
+    "tags": [
+      "语言模型",
+      "偏好对齐",
+      "离线训练"
+    ],
+    "level": "前沿",
+    "summary": "直接用优选与劣选回答成对训练模型。",
+    "overview": "DPO 从带 KL 正则的奖励最大化问题推导出直接优化语言模型的偏好损失。它使用同一提示下的优选和劣选回答，以及参考模型的概率，提升模型对优选回答的相对偏好。DPO 属于偏好优化方法；尽管与 RLHF 目标有理论联系，原方法训练时不需要交互式强化学习循环，也不单独拟合显式奖励模型。[1]",
+    "mechanism": "对每一对回答计算当前策略与参考策略的对数概率比，再把优选与劣选回答的差异送入分类式目标。参数控制偏离参考策略的程度。训练数据提供相对偏好，模型并非在每次梯度更新中在线采样新回答、打分并进行策略梯度更新。[1]",
+    "architecture": [
+      {
+        "name": "偏好数据",
+        "description": "每个提示对应一个优选和一个劣选回答。"
+      },
+      {
+        "name": "当前策略与参考策略",
+        "description": "计算两种回答的相对概率。"
+      },
+      {
+        "name": "成对偏好损失",
+        "description": "提高优选回答相对劣选回答的优势。"
+      },
+      {
+        "name": "参数更新",
+        "description": "直接调整语言模型。[1]"
+      }
+    ],
+    "strengths": [
+      "训练管线比含独立奖励模型的 RLHF 更简洁",
+      "可以直接利用已有偏好对数据",
+      "容易与监督微调实验衔接"
+    ],
+    "limitations": [
+      "偏好标签中的偏差会进入模型",
+      "固定数据对分布外行为约束有限",
+      "相对偏好提升不等于所有能力同步提升"
+    ],
+    "useCases": [
+      "语言模型回答风格与偏好对齐",
+      "已有成对反馈数据的微调",
+      "偏好优化方法对比"
+    ],
+    "inputs": "提示、优选回答、劣选回答与参考模型",
+    "outputs": "经过偏好优化的语言模型",
+    "complexity": "高",
+    "dataNeed": "中等",
+    "related": [
+      "grpo",
+      "ppo",
+      "transformer"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+        "authors": "Rafael Rafailov et al.",
+        "year": 2023,
+        "venue": "NeurIPS 2023",
+        "url": "https://proceedings.nips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html",
+        "pdfUrl": "https://papers.neurips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
+        "publicationType": "已发表"
+      }
+    ],
+    "figure": {
+      "src": "assets/figures/rl-dpo.png",
+      "caption": "论文 Fig. 1：左侧展示先拟合奖励再进行强化学习的流程，右侧展示直接由偏好数据优化策略的 DPO 流程。由 NeurIPS 正式论文 PDF 裁取，图内内容未重绘。",
+      "figureNumber": "Figure 1",
+      "sourceUrl": "https://papers.neurips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf#page=2",
+      "page": 2,
+      "license": "原论文作者版权；原图用于论文解读",
+      "paperTitle": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "pdfUrl": "https://papers.neurips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
+      "verified": true,
+      "authors": "Rafael Rafailov et al."
+    },
+    "figureNote": ""
+  },
+  {
+    "id": "grpo",
+    "name": "GRPO",
+    "fullName": "Group Relative Policy Optimization",
+    "category": "rl",
+    "family": "语言模型强化学习",
+    "year": 2024,
+    "tags": [
+      "群组相对优势",
+      "语言模型",
+      "奖励学习"
+    ],
+    "level": "前沿",
+    "summary": "同一问题生成一组答案，用组内相对分数指导策略更新。",
+    "overview": "GRPO 在 DeepSeekMath 中提出，是针对语言模型训练的 PPO 变体。它对同一问题采样多个回答，用组内奖励构造相对优势，省去单独训练与策略同等规模的价值模型。原论文讨论结果监督和过程监督两种形式；它属于强化学习优化方法，底层语言模型结构仍可采用 Transformer 等网络。[1]",
+    "mechanism": "旧策略针对每个问题生成一组回答，奖励函数或模型给出得分。组内归一化得分形成优势信号，再通过新旧策略概率比与剪切目标更新策略，并加入相对参考策略的 KL 项。组内分数若几乎相同，能提供的有效区分信号就较弱。[1]",
+    "architecture": [
+      {
+        "name": "组内采样",
+        "description": "同一问题生成多个候选回答。"
+      },
+      {
+        "name": "奖励评分",
+        "description": "评估完整回答或中间过程。"
+      },
+      {
+        "name": "相对优势",
+        "description": "按组内奖励统计计算更新信号。"
+      },
+      {
+        "name": "剪切策略更新",
+        "description": "结合概率比与 KL 正则训练策略。[1]"
+      }
+    ],
+    "strengths": [
+      "不必额外训练独立价值模型",
+      "同题多答案提供直接的相对比较",
+      "适合存在自动可验证奖励的任务"
+    ],
+    "limitations": [
+      "每题采样多个回答仍有较高计算成本",
+      "奖励函数质量直接影响学习方向",
+      "奖励同质化和长度效应需要仔细检查"
+    ],
+    "useCases": [
+      "数学与程序验证类后训练",
+      "有可计算奖励的语言任务",
+      "PPO 与组内基线方法对照"
+    ],
+    "inputs": "问题、候选回答组、奖励与参考策略",
+    "outputs": "奖励优化后的生成策略",
+    "complexity": "高",
+    "dataNeed": "大量",
+    "related": [
+      "ppo",
+      "dpo",
+      "transformer"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+        "authors": "Zhihong Shao et al.",
+        "year": 2024,
+        "venue": "arXiv:2402.03300",
+        "url": "https://arxiv.org/abs/2402.03300",
+        "pdfUrl": "https://arxiv.org/pdf/2402.03300",
+        "publicationType": "预印本"
+      }
+    ],
+    "figure": null,
+    "figureNote": "原始文献为预印本；本版暂未收录正式发表论文中的 GRPO 结构图。"
+  }
+]

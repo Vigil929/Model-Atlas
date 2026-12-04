@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="从论文出发，读懂机器学习、深度学习与强化学习。模型原理、论文原图、优缺点与适用场景，一处查阅。">
+  <title>Model Atlas · 模型知识库</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('atlas-theme')||'light'}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a href="#explore" class="brand" aria-label="Model Atlas 首页">
+      <span class="brand-symbol"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 23V9l9 9 9-9v14"/><path d="m7 16 9 9 9-9" opacity=".5"/></svg></span>
+      <span><strong>Model Atlas</strong><small>模型知识库</small></span>
+    </a>
+    <button class="icon-button sidebar-close" id="menu-close" aria-label="关闭导航">✕</button>
+    <div class="sidebar-label">探索知识</div>
+    <nav id="main-nav"></nav>
+    <div class="sidebar-label secondary-label">我的学习</div>
+    <nav id="learning-nav"></nav>
+    <div class="sidebar-bottom">
+      <a class="source-note" href="#about"><span class="source-note-icon" id="source-note-icon"></span><strong>从原始论文出发</strong><p>介绍有引用，原图有出处。<br>让每一次阅读都有依据。</p><span class="text-link">了解收录原则</span></a>
+      <div class="sidebar-footer"><span class="mini-brand">M</span><span>保持好奇，持续学习</span></div>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="icon-button menu-button" id="menu-toggle" aria-label="展开导航"></button>
+      <div class="breadcrumb"><span>知识库</span><span class="crumb-divider">/</span><strong id="page-label">模型总览</strong></div>
+      <div class="topbar-actions">
+        <button class="header-search" id="open-search" aria-label="搜索模型"><span id="header-search-icon"></span><span>搜索模型</span><kbd>⌘ K</kbd></button>
+        <span class="topbar-divider"></span>
+        <button class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"></button>
+        <a class="icon-button github-button" href="https://github.com/Vigil929/Model-Atlas" target="_blank" rel="noopener noreferrer" aria-label="查看 GitHub 源码" title="查看 GitHub 源码" id="github-button"></a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><div class="loading-state"><div class="loading-orb"></div><h1>正在打开模型知识库</h1><p>从论文开始，理解每一种方法。</p></div></main>
+    <footer class="page-footer"><span>Model Atlas <span class="footer-dot">·</span> 把模型读明白</span><div><a href="#references">论文索引</a><a href="#about">关于知识库</a><span>内容核验 · 2026.12.04</span></div></footer>
+  </div>
+  <div id="compare-dock"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="search-dialog" class="search-dialog" aria-label="搜索模型"><div class="command-search"><span id="command-icon"></span><input id="command-input" type="search" autocomplete="off" placeholder="搜索模型、任务或关键词…" aria-label="搜索模型、任务或关键词"><button class="key-button" data-close-dialog="search-dialog">Esc</button></div><div id="command-results" class="command-results"></div><div class="command-footer"><span>支持中文、英文与模型缩写</span><span>Enter 查看全部结果</span></div></dialog>
+  <dialog id="figure-dialog" class="figure-dialog" aria-label="论文原图"><div class="figure-dialog-toolbar"><strong id="figure-dialog-title">论文原图</strong><button class="icon-button" data-close-dialog="figure-dialog" aria-label="关闭原图">✕</button></div><div id="figure-dialog-body"></div></dialog>
+  <noscript><div class="noscript">这个知识库需要启用 JavaScript 才能搜索与阅读模型条目。</div></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
