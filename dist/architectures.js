@@ -2,19 +2,22 @@
 const width = ['特征宽度',1,1024,32], heads = ['注意力头数',1,32,4];
 const ff = ['前馈层宽度',1,4096,128], vocab = ['词表大小',2,8192,128];
 const ch = ['输出通道',1,1024,32];
+const kernels={1:'1 × 1',3:'3 × 3',5:'5 × 5',7:'7 × 7'};
+const activationNames=['ReLU','GELU','SiLU'];
+const convPairFields={k1:['第一层卷积核',1,7,3,kernels],k2:['第二层卷积核',1,7,3,kernels],act:['卷积后激活',0,2,0,activationNames]};
 export const extraBlocks = {
   gelu:{name:'GELU',label:'平滑激活',group:'activation',hint:'用高斯累积分布平滑调制输入，可作为 ReLU 的替换实验。'},
   silu:{name:'SiLU',label:'门控激活',group:'activation',hint:'计算 x × sigmoid(x)，保留连续的负半轴响应。'},
   point:{name:'PointMLP',label:'共享逐点映射',group:'filter',hint:'把同一组线性权重应用到每个点，再逐点激活。',fields:{out:width}},
   pointmax:{name:'PointMax',label:'对称最大聚合',group:'reduce',hint:'沿点集维度取最大值，使分类表示与输入点顺序无关。'},
   pointmean:{name:'PointMean',label:'对称平均聚合',group:'reduce',hint:'用逐通道平均汇集点特征，可替换最大聚合作为对照。'},
-  residual:{name:'BasicBlock',label:'残差单元',group:'filter',hint:'两次同核卷积后与捷径相加。通道或步幅改变时，用 1×1 投影对齐捷径。',fields:{out:ch,s:['步幅',1,4,1],k:['主分支卷积核',1,7,3,{1:'1 × 1',3:'3 × 3',5:'5 × 5',7:'7 × 7'}],act:['激活函数',0,2,0,['ReLU','GELU','SiLU']]}},
+  residual:{name:'BasicBlock',label:'残差单元',group:'filter',hint:'主分支经过两次卷积，与捷径相加后激活。通道或步幅改变时，用 1×1 投影对齐捷径。',fields:{out:ch,s:['步幅',1,4,1],k:['主分支卷积核',1,7,3,kernels],act:['激活函数',0,2,0,activationNames],secondK:['第二层核',0,7,0,{0:'沿用主分支核',...kernels}],finalAct:['合并后激活',-1,2,-1,{'-1':'沿用主分支激活',...activationNames}]}},
   patch:{name:'PatchEmbedding',label:'图像块嵌入',group:'shape',hint:'把不重叠图块投影为词元，拼上分类词元并加入可学习的位置嵌入。',fields:{k:['图块边长',1,64,4],out:width}},
   attention:{name:'EncoderLayer',label:'自注意力编码层',group:'activation',hint:'各词元通过多头注意力交换信息，再经前馈网络与残差连接更新。',fields:{heads,ff}},
   cls:{name:'ClassToken',label:'读取分类词元',group:'reduce',hint:'取序列首位的分类词元并做层归一化，再送入分类头。'},
-  down:{name:'DownBlock',label:'编码并保存跳接',group:'filter',hint:'两次卷积提取细节，另存特征供解码器使用，主路经 2×2 池化。',fields:{out:ch}},
-  bridge:{name:'Bottleneck',label:'底部卷积',group:'filter',hint:'在最低空间分辨率上提取上下文，并保留尚待融合的跳接。',fields:{out:ch}},
-  up:{name:'UpBlock',label:'上采样与跳接拼接',group:'reduce',hint:'转置卷积上采样，取出最近保存的同尺度特征。拼接会增加通道，相加时用投影对齐通道。',fields:{out:ch,merge:['跳接融合',0,1,0,['通道拼接','逐元素相加']]}},
+  down:{name:'DownBlock',label:'编码并保存跳接',group:'filter',hint:'两次卷积提取细节，另存特征供解码器使用，主路经 2×2 池化。',fields:{out:ch,...convPairFields}},
+  bridge:{name:'Bottleneck',label:'底部卷积',group:'filter',hint:'在最低空间分辨率上提取上下文，并保留尚待融合的跳接。',fields:{out:ch,...convPairFields}},
+  up:{name:'UpBlock',label:'上采样与跳接拼接',group:'reduce',hint:'转置卷积上采样，取出最近保存的同尺度特征。拼接会增加通道，相加时用投影对齐通道。',fields:{out:ch,...convPairFields,merge:['跳接融合',0,1,0,['通道拼接','逐元素相加']]}},
   rnn:{name:'RNN',label:'循环单元',group:'filter',hint:'在时间轴上逐步更新隐藏状态，保留每步输出。',fields:{out:width}},
   gru:{name:'GRU',label:'门控循环单元',group:'filter',hint:'重置门与更新门控制历史信息的保留。',fields:{out:width}},
   lstm:{name:'LSTM',label:'长短期记忆单元',group:'filter',hint:'借助输入门、遗忘门和输出门更新记忆。',fields:{out:width}},
@@ -67,11 +70,12 @@ export function startingNetwork(id,make) {
 
 const helpers = {
 BasicBlock:`class BasicBlock(nn.Module):
-    def __init__(self, c, out, stride, kernel, activation):
+    def __init__(self, c, out, stride, kernel, activation, second_kernel=None, final_activation=None):
         super().__init__()
-        self.act = activation()
+        second_kernel = second_kernel or kernel
+        self.act = (final_activation or activation)()
         self.main = nn.Sequential(nn.Conv2d(c, out, kernel, stride, kernel // 2, bias=False), nn.BatchNorm2d(out),
-                                  activation(), nn.Conv2d(out, out, kernel, padding=kernel // 2, bias=False), nn.BatchNorm2d(out))
+                                  activation(), nn.Conv2d(out, out, second_kernel, padding=second_kernel // 2, bias=False), nn.BatchNorm2d(out))
         self.skip = nn.Identity() if c == out and stride == 1 else nn.Sequential(
             nn.Conv2d(c, out, 1, stride, bias=False), nn.BatchNorm2d(out))
 
@@ -110,33 +114,33 @@ Recurrent:`class Recurrent(nn.Module):
 
     def forward(self, x):
         return self.cell(x)[0]`,
-DoubleConv:`def double_conv(c, out):
-    return nn.Sequential(nn.Conv2d(c, out, 3, padding=1), nn.ReLU(),
-                         nn.Conv2d(out, out, 3, padding=1), nn.ReLU())`,
+DoubleConv:`def double_conv(c, out, k1=3, k2=3, act=nn.ReLU):
+    return nn.Sequential(nn.Conv2d(c, out, k1, padding=k1 // 2), act(),
+                         nn.Conv2d(out, out, k2, padding=k2 // 2), act())`,
 DownBlock:`class DownBlock(nn.Module):
-    def __init__(self, c, out):
+    def __init__(self, c, out, k1=3, k2=3, act=nn.ReLU):
         super().__init__()
-        self.conv = double_conv(c, out)
+        self.conv = double_conv(c, out, k1, k2, act)
 
     def forward(self, value):
         x, skips = value if isinstance(value, tuple) else (value, ())
         skip = self.conv(x)
         return nn.functional.max_pool2d(skip, 2), skips + (skip,)`,
 Bottleneck:`class Bottleneck(nn.Module):
-    def __init__(self, c, out):
+    def __init__(self, c, out, k1=3, k2=3, act=nn.ReLU):
         super().__init__()
-        self.conv = double_conv(c, out)
+        self.conv = double_conv(c, out, k1, k2, act)
 
     def forward(self, value):
         x, skips = value
         return self.conv(x), skips`,
 UpBlock:`class UpBlock(nn.Module):
-    def __init__(self, c, skip_channels, out, add):
+    def __init__(self, c, skip_channels, out, add, k1=3, k2=3, act=nn.ReLU):
         super().__init__()
         self.up = nn.ConvTranspose2d(c, out, 2, stride=2)
         self.add = add
         self.align = nn.Conv2d(skip_channels, out, 1) if add and skip_channels != out else nn.Identity()
-        self.fuse = double_conv(out if add else out + skip_channels, out)
+        self.fuse = double_conv(out if add else out + skip_channels, out, k1, k2, act)
 
     def forward(self, value):
         x, skips = value
@@ -171,14 +175,17 @@ export function applyExtra(layer,input,ctx) {
   const [c,h,w]=input, d=input.at(-1);
   const err=error=>({error});
   const row=(shape,params,code,...helpers)=>({input,shape,params,code,helpers});
-  const double=(cin,cout)=>(9*cin+1)*cout+(9*cout+1)*cout;
+  const double=(cin,cout)=>(layer.k1**2*cin+1)*cout+(layer.k2**2*cout+1)*cout;
+  const pairArgs=()=>`, ${layer.k1}, ${layer.k2}, nn.${activationNames[layer.act]}`;
   if(['residual','down','bridge','up','patch'].includes(type)&&input.length!==3)return err('此模块需要 C × H × W 特征图。');
   if(['point','pointmax','pointmean','rnn','gru','lstm','last','cls','attention','tokenout'].includes(type)&&input.length!==2)return err('此模块需要“序列长度 × 特征宽度”。');
   if(['encoder','decoder','attention'].includes(type)&&d%heads)return err('特征宽度必须能被注意力头数整除。');
   if(type==='residual'){
     const projection=c!==out||s!==1;
-    const act=['ReLU','GELU','SiLU'][layer.act];
-    return row([out,Math.ceil(h/s),Math.ceil(w/s)],k*k*c*out+k*k*out*out+4*out+(projection?c*out+2*out:0),`BasicBlock(${c}, ${out}, ${s}, ${k}, nn.${act})`,'BasicBlock');
+    const act=activationNames[layer.act];
+    const second=layer.secondK||k;
+    const overrides=layer.secondK||layer.finalAct>=0 ? `, ${second}, nn.${activationNames[layer.finalAct]||act}` : '';
+    return row([out,Math.ceil(h/s),Math.ceil(w/s)],k*k*c*out+second*second*out*out+4*out+(projection?c*out+2*out:0),`BasicBlock(${c}, ${out}, ${s}, ${k}, nn.${act}${overrides})`,'BasicBlock');
   }
   if(type==='patch'){
     if(h%k||w%k)return err('图像高宽应能被图块边长整除。');
@@ -187,16 +194,16 @@ export function applyExtra(layer,input,ctx) {
   }
   if(type==='down'){
     if(h%2||w%2)return err('带跳接的编码要求偶数高宽，使上采样后可与原尺度拼接。');
-    ctx.skips.push([out,h,w]);return row([out,h/2,w/2],double(c,out),`DownBlock(${c}, ${out})`,'DoubleConv','DownBlock');
+    ctx.skips.push([out,h,w]);return row([out,h/2,w/2],double(c,out),`DownBlock(${c}, ${out}${pairArgs()})`,'DoubleConv','DownBlock');
   }
   if(type==='bridge'||type==='up'){
     if(!ctx.skips.length)return err('需要上游 DownBlock 保存的跳接。');
-    if(type==='bridge')return row([out,h,w],double(c,out),`Bottleneck(${c}, ${out})`,'DoubleConv','Bottleneck');
+    if(type==='bridge')return row([out,h,w],double(c,out),`Bottleneck(${c}, ${out}${pairArgs()})`,'DoubleConv','Bottleneck');
     const [skip,sh,sw]=ctx.skips.pop();
     if(sh!==2*h||sw!==2*w)return err('上采样的高宽与跳接尺寸不一致。');
     const add=layer.merge===1;
     const alignment=add&&skip!==out?(skip+1)*out:0;
-    return row([out,sh,sw],4*c*out+out+alignment+double(add?out:skip+out,out),`UpBlock(${c}, ${skip}, ${out}, ${add?'True':'False'})`,'DoubleConv','UpBlock');
+    return row([out,sh,sw],4*c*out+out+alignment+double(add?out:skip+out,out),`UpBlock(${c}, ${skip}, ${out}, ${add?'True':'False'}${pairArgs()})`,'DoubleConv','UpBlock');
   }
   if(['rnn','gru','lstm'].includes(type)){
     const gates={rnn:1,gru:3,lstm:4}[type];

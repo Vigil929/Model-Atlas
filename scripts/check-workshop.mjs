@@ -1,4 +1,5 @@
 import {presetNotes} from '../dist/architectures.js';
+import './check-code-studio.mjs';
 import {architectureOf} from '../dist/model-studio.js';
 import {estimatorCode} from '../dist/estimator.js';
 import {curriculum} from '../dist/course.js';

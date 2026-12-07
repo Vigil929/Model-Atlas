@@ -191,3 +191,67 @@
 .inner-wiring div {display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .inner-wiring span {border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:2px 6px}
 .inner-wiring b {min-width:3.4em;color:var(--course-ink)}
+/* Source inspection and editable module hierarchies */
+.studio-switch .code-launch {justify-content:center;text-align:center;color:var(--course-ink)}
+.block-anatomy,.mechanism-parts {margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 12px}
+.block-anatomy>summary,.mechanism-parts>summary,.code-excerpt>summary {cursor:pointer;color:var(--course-ink);font-size:.9rem;font-weight:650;min-height:32px;align-content:center}
+.block-anatomy ol,.mechanism-parts ol {list-style:none;padding:0 0 0 12px;margin:8px 0;border-left:2px solid var(--line)}
+.block-anatomy li,.mechanism-parts li {position:relative;padding:6px 0 6px 8px}
+.block-anatomy li::before,.mechanism-parts li::before {content:'';position:absolute;left:-12px;top:17px;width:14px;height:2px;background:var(--line)}
+.block-anatomy li>strong {font-size:.86rem}
+.block-anatomy label,.mechanism-parts label {display:grid;gap:3px;font-size:.76rem;color:var(--muted);margin:5px 0}
+.block-anatomy select,.mechanism-parts input,.arg-row input,.code-board select {appearance:auto;min-width:0;width:100%;max-width:100%;border-radius:7px;border:1px solid var(--line);background:var(--surface-soft);color:var(--text);padding:6px 9px;font:inherit;min-height:36px}
+.block-anatomy select {width:fit-content;min-width:105px}
+.field-link,.source-jump {border:0;background:transparent;color:var(--course-ink);padding:5px 0;font-size:.82rem}
+.mechanism-parts .lab-tools {margin:5px 0}
+.code-entry,.code-board,.code-inspector {padding:clamp(15px,2.2vw,28px)}
+.code-entry textarea {width:100%;min-height:200px;max-height:65vh;resize:vertical;border-radius:12px;border:1px solid var(--line);background:var(--lab-canvas);color:var(--text);padding:14px 16px;tab-size:4;line-height:1.65;font-family:ui-monospace,Consolas,monospace;font-size:.86rem;white-space:pre}
+.code-actions {display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.code-actions [role=status],.code-hint,#parse-notes {font-size:.85rem;color:var(--muted)}
+.code-actions .lab-error {color:var(--lab-error)}
+.code-results {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:16px;align-items:start;margin-top:18px}
+.code-results[hidden],.code-results [hidden] {display:none!important}
+.code-board .assembly-title>label,#code-flow>label {font-size:.81rem;display:flex;align-items:center;gap:8px;min-width:0}
+.code-board select {max-width:230px;width:auto}
+.code-tabs {margin:12px 0}
+.code-tabs [aria-pressed=true] {background:var(--course-wash);color:var(--course-ink);border-color:var(--course-ink)}
+.module-tree,.module-tree ol {list-style:none;padding:0;margin:0}
+#code-tree {padding:12px;border-radius:12px;background:var(--lab-canvas);border:1px solid var(--line);overflow:auto;max-height:70vh}
+.module-tree ol {margin:4px 0 6px 12px;padding-left:12px;border-left:2px solid var(--line)}
+.module-tree li {margin:5px 0}
+.module-tree summary,.tree-leaf {display:flex;align-items:center;flex-wrap:wrap;gap:7px;width:100%;text-align:left;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;font-size:.82rem}
+.module-tree summary::before {content:'▸';color:var(--course-ink)}
+.module-tree details[open]>summary::before {content:'▾'}
+.module-tree summary::-webkit-details-marker {display:none}
+.module-tree .unit-icon {width:26px;height:26px;border-radius:7px;color:color-mix(in srgb,var(--block) 70%,var(--text))}
+.module-tree .unit-icon svg {width:16px;height:16px}
+.module-tree span {color:var(--course-ink);overflow-wrap:anywhere}
+.module-tree strong,.module-tree small,.code-inspector code {overflow-wrap:anywhere}
+.module-tree small {margin-left:auto;color:var(--muted);font-family:ui-monospace,monospace}
+.module-tree [aria-current=true],.dag-node[aria-pressed=true] {border-color:var(--course-ink);box-shadow:inset 0 0 0 1px var(--course-ink)}
+.code-inspector h3 {font-size:1.08rem;margin:12px 0 4px;overflow-wrap:anywhere}
+.code-inspector h4 {margin:9px 0 4px}
+.code-inspector p {font-size:.86rem;overflow-wrap:anywhere}
+.code-inspector .node-note {padding:8px;background:var(--course-wash);border-radius:6px}
+.arg-row {margin:7px 0}
+.arg-row label {display:grid;gap:3px;font: .84rem ui-monospace,Consolas,monospace}
+.arg-row small {color:var(--muted)}
+.arg-feedback {color:var(--lab-error)}
+.code-excerpt {margin:12px 0}
+.code-excerpt pre {border-radius:8px;background:var(--surface-soft);padding:10px;overflow:auto;max-height:250px;font-size:.8rem}
+.flow-viewport {max-height:68vh;overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--lab-canvas)}
+.code-dag {position:relative;margin:0 auto}
+.code-dag svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.code-dag svg g {fill:none;stroke:var(--course-ink);stroke-width:1.7}
+.code-dag marker path {fill:var(--course-ink)}
+.dag-node {position:absolute;display:grid;align-content:center;gap:2px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-align:center}
+.dag-node small {font: .71rem ui-monospace,monospace;color:var(--muted)}
+.dag-node strong {text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:.87rem}
+.dag-node.annotated {border-style:dashed}
+#block-transfer:not(:empty) {margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+#block-transfer>p {margin:4px 0;color:var(--muted);font-size:.85rem}
+#block-transfer>button {margin-top:12px}
+#block-transfer>.lab-error {color:var(--lab-error)}
+[data-show-module] {display:block;margin:8px 0}
+@media(max-width:850px){.code-results{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.code-entry textarea{min-height:150px}.code-board select{max-width:62vw}.module-tree ol{margin-left:5px;padding-left:7px}.code-tabs button,.tree-leaf,.module-tree summary,.mechanism-parts button{min-height:44px}.code-actions{align-items:flex-start;flex-direction:column}}

@@ -1,3 +1,4 @@
+import {designParts} from './module-parts.js';
 import {controlFor} from './model-options.js';
 import {estimatorCode} from './estimator.js';
 
@@ -23,7 +24,7 @@ export function studioHeader(model,models,summary){
     <header class="studio-header"><div><p class="studio-family">${safe(model.family)} · 模型实验室</p><h1>${safe(model.name)}</h1><p>${safe(summary)}</p></div>
     <div class="studio-switch"><label>切换实验模型<select aria-label="切换实验模型" id="studio-model">
       ${Object.entries({dl:'深度学习',ml:'机器学习',rl:'强化学习'}).map(([cat,title])=>`<optgroup label="${title}">${[...models.values()].filter(m=>m.category===cat).map(m=>`<option value="${m.id}" ${m.id===model.id?'selected':''}>${safe(m.name)}</option>`).join('')}</optgroup>`).join('')}
-      </select></label><a href="${labHref(model.id)}" target="_blank" rel="noopener">独立窗口打开 ↗</a></div></header>`;
+      </select></label><a class="button code-launch" href="${labHref(model.id)}&amp;view=code">从代码生成模块 ↗</a><a href="${labHref(model.id)}" target="_blank" rel="noopener">独立窗口打开 ↗</a></div></header>`;
 }
 export function bindModelSwitch(main){
   main.querySelector('#studio-model').onchange=e=>{location.hash=labHref(e.target.value)};
@@ -46,6 +47,19 @@ const extra=[
   {key:'extra/fuse',name:'特征融合',description:'将附加特征与当前表示融合。实现时需要对齐维度与坐标。',control:{label:'融合方式',values:['拼接投影','加权求和','交叉注意力']}},
   {key:'extra/aux',name:'辅助监督',description:'在中间模块接入额外的训练目标，比较主任务和辅助任务的表现。',control:{label:'损失权重',values:['0.1','0.5','1']}}
 ];
+const childList=row=>row.parts??designParts(row.key,row.value);
+function validParts(list,depth=0){
+  return Array.isArray(list)&&list.length<=100&&depth<=9&&list.every(p=>p&&typeof p.name==='string'&&typeof p.detail==='string'&&Array.isArray(p.children)&&(!p.children.length||validParts(p.children,depth+1)));
+}
+function partRows(list,prefix=''){
+  return '<ol>'+list.map((p,i)=>{
+    const path=prefix?prefix+'.'+i:String(i);
+    return `<li><label>子模块名称<input maxlength="90" data-part-text="name" data-path="${path}" value="${safe(p.name)}"></label>
+      <label>操作或参数<input maxlength="350" data-part-text="detail" data-path="${path}" value="${safe(p.detail)}"></label>
+      <span class="lab-tools">${path.split('.').length<8?`<button data-part-add="${path}">＋ 下一级</button>`:''}<button data-part-remove="${path}">移除</button></span>
+      ${p.children?.length?partRows(p.children,path):''}</li>`;
+  }).join('')+'</ol>';
+}
 const sessions=new Map();
 
 export function renderDesign(main,model,models) {
@@ -59,7 +73,7 @@ export function renderDesign(main,model,models) {
   let draft=fresh(), selected=0, undo;
   try {
     const stored=sessions.get(storage)??JSON.parse(localStorage.getItem(storage));
-    if(Array.isArray(stored)&&stored.every(r=>r?.key===customKey?typeof r.name==='string'&&typeof r.value==='string':byKey.get(r?.key)?.control?.values.includes(r.value)))draft=stored;
+    if(Array.isArray(stored)&&stored.every(r=>r?.key===customKey?typeof r.name==='string'&&typeof r.value==='string':byKey.get(r?.key)?.control?.values.includes(r.value)))draft=stored.map(r=>r.parts&&!validParts(r.parts)?{...r,parts:undefined}:r);
   } catch { /* The design remains editable in memory. */ }
   main.innerHTML=studioHeader(model,models,model.summary)+`
   <div class="studio-design"><section class="design-board workshop-panel"><div class="assembly-title"><h2>模型结构</h2><div class="lab-tools"><button data-action="reset">还原基线</button><button data-action="undo">撤销</button></div></div>
@@ -77,15 +91,19 @@ export function renderDesign(main,model,models) {
       const n=byKey.get(row.key), j=base.findIndex(b=>b.key===row.key);
       if(!available.delete(row.key)) out.push(`第 ${i+1} 位加入「${title(row)}」`);
       else if(i!==j) out.push(`「${n.name}」从第 ${j+1} 位移至第 ${i+1} 位`);
+      if(row.parts)out.push(`「${title(row)}」的子模块结构已修改`);
       if(row.value!==n.control.values[0])out.push(`${title(row)} · ${n.control.label}从 ${n.control.values[0]} 改为 ${row.value}`);
     });
     for(const key of available)out.push(`移除「${byKey.get(key).name}」`);
     return out;
   }
   function code(){
-    return draft.length===base.length&&draft.every((r,i)=>r.key===base[i].key)?estimatorCode(model.id,draft.map(r=>r.value)):'';
+    return draft.length===base.length&&draft.every((r,i)=>r.key===base[i].key&&!r.parts)?estimatorCode(model.id,draft.map(r=>r.value)):'';
   }
+  function editableParts(row){return row.parts??=structuredClone(designParts(row.key,row.value));}
+  function branch(list,path){return path===''?list:path.split('.').reduce((arr,i)=>arr[Number(i)].children, list);}
   function draw(){
+    const open=q('.mechanism-parts')?.open;
     selected=Math.min(Math.max(0,selected),draft.length-1);
     q('.design-chain').innerHTML=draft.map((r,i)=>{
       const n=byKey.get(r.key), tone=tones[(base.indexOf(n)>=0?base.indexOf(n):i)%4];
@@ -95,6 +113,11 @@ export function renderDesign(main,model,models) {
     const r=draft[selected], n=r&&byKey.get(r.key);
     q('#module-settings').innerHTML=n?`<h3>${safe(title(r))}</h3><p>${safe(n.description.replace(/\[\d+\]/g,''))}</p>${r.key===customKey?`<label class="design-field">组件名称<input id="custom-name" maxlength="80" value="${safe(r.name)}"></label><label class="design-field">结构或参数<textarea id="custom-config" maxlength="1000" rows="3">${safe(r.value)}</textarea></label>`:`<label class="design-field">${safe(n.control.label)}<select id="module-value">${n.control.values.map(v=>`<option ${r.value===v?'selected':''}>${safe(v)}</option>`).join('')}</select></label>
       <small>教学基线 · ${safe(n.control.values[0])}</small>`}<div class="lab-tools"><button data-action="up" ${selected===0?'disabled':''}>↑ 上移</button><button data-action="down" ${selected===draft.length-1?'disabled':''}>↓ 下移</button><button data-action="remove">移除</button></div>`:'<p>添加模块后，可在这里编辑。</p>';
+    if(r){
+      const parts=childList(r);
+      q('#module-settings').insertAdjacentHTML('beforeend',`<details class="mechanism-parts" ${open?'open':''}><summary>${parts.length?'展开子模块 · '+parts.length:'细化这个模块'}</summary>
+        ${partRows(parts)}<div class="lab-tools"><button data-part-add="">＋ 添加子模块</button><button data-part-reset ${r.parts?'':'hidden'}>还原子模块</button></div></details>`);
+    }
     const diffs=changes();
     q('#model-changes').innerHTML=diffs.length?`<ul>${diffs.map(d=>'<li>'+safe(d)+'</li>').join('')}</ul>`:'<p>当前方案与教学基线一致。</p>';
     q('[data-action=undo]').disabled=!undo;q('[data-action=replace]').disabled=!r;
@@ -106,6 +129,15 @@ export function renderDesign(main,model,models) {
   function store(){sessions.set(storage,draft);try{localStorage.setItem(storage,JSON.stringify(draft));}catch{}}
   function move(from,to){if(from===to)return;remember();draft.splice(to,0,draft.splice(from,1)[0]);selected=to;store();draw();q(`[data-select="${to}"]`)?.focus({preventScroll:true});}
   host.oninput=e=>{
+    if(e.target.dataset.partText){
+      const el=e.target;if(!el.dataset.started){remember();el.dataset.started='1';}
+      let arr=editableParts(draft[selected]);const path=el.dataset.path.split('.');
+      for(const idx of path.slice(0,-1))arr=arr[Number(idx)].children;
+      arr[Number(path.at(-1))][el.dataset.partText]=el.value;
+      store();q('[data-part-reset]').hidden=false;q('[data-action=py]').hidden=true;q('[data-action=undo]').disabled=false;
+      q('#export-scope').textContent='子模块改动将包含在导出的结构方案中。';
+      q('#model-changes').innerHTML='<ul>'+changes().map(d=>'<li>'+safe(d)+'</li>').join('')+'</ul>';return;
+    }
     if(!['custom-name','custom-config'].includes(e.target.id))return;
     const row=draft[selected];if(row?.key!==customKey)return;
     if(!e.target.dataset.started){remember();e.target.dataset.started='1';}
@@ -120,9 +152,21 @@ export function renderDesign(main,model,models) {
   host.onchange=e=>{if(e.target.id==='module-value'){remember();draft[selected].value=e.target.value;store();draw();q('#module-value').focus({preventScroll:true});}};
   host.onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-part-add')||b.hasAttribute('data-part-remove')||b.hasAttribute('data-part-reset')){
+      remember();const row=draft[selected];let focus='';
+      if(b.hasAttribute('data-part-reset'))delete row.parts;
+      else if(b.hasAttribute('data-part-add')){
+        const path=b.dataset.partAdd, arr=branch(editableParts(row),path);
+        if(arr.length>=100)return;
+        focus=(path?path+'.':'')+arr.length;arr.push({name:'新子模块',detail:'',children:[]});
+      }else{
+        const path=b.dataset.partRemove.split('.'),index=Number(path.pop());branch(editableParts(row),path.join('.')).splice(index,1);
+      }
+      store();draw();if(focus){const input=q(`[data-part-text="name"][data-path="${focus}"]`);input.focus();input.select();}return;
+    }
     if(b.hasAttribute('data-select')){selected=Number(b.dataset.select);draw();q(`[data-select="${selected}"]`).focus({preventScroll:true});return;}
     switch(b.dataset.action){
-      case 'json':downloadText(JSON.stringify({version:1,model:model.id,inputs:model.inputs,outputs:model.outputs,modules:draft.map(r=>{const n=byKey.get(r.key);return {source:n.key,module:title(r),setting:n.control.label,value:r.value};}),changes:changes()},null,2),model.id+'-variant.json','application/json');return;
+      case 'json':downloadText(JSON.stringify({version:1,model:model.id,inputs:model.inputs,outputs:model.outputs,modules:draft.map(r=>{const n=byKey.get(r.key);return {source:n.key,module:title(r),setting:n.control.label,value:r.value,children:childList(r)};}),changes:changes()},null,2),model.id+'-variant.json','application/json');return;
       case 'py':{const py=code();if(py)downloadText(py,model.id.replaceAll('-','_')+'.py','text/plain');return;}
       case 'up':move(selected,selected-1);return;
       case 'down':move(selected,selected+1);return;

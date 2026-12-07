@@ -1,3 +1,5 @@
+import {readImported,saveImported} from './import-network.js';
+import {networkParts} from './module-parts.js';
 import {specsFor, blocks, makeBlock, example, analyze, toPython} from './cnn.js';
 
 import {presetNotes} from './architectures.js';
@@ -20,12 +22,31 @@ function numberFields(specs, values, scope) {
     ${choices?`<select data-field="${key}" data-scope="${scope}">${Object.entries(choices).map(([val,text])=>`<option value="${val}" ${Number(val)===values[key]?'selected':''}>${text}</option>`).join('')}</select>`:`<input type="number" data-field="${key}" data-scope="${scope}" step="1" min="${min}" max="${max}" required value="${Number.isFinite(values[key]) ? values[key] : ''}">`} </label>`).join('');
 }
 
-export function renderLab(main,model,models) {
+function innerOnly(type,key){
+  return type==='residual'?['secondK','finalAct'].includes(key):['down','up','bridge'].includes(type)&&['act','k1','k2'].includes(key);
+}
+function partsHTML(parts,layer,i){
+  return '<ol>'+parts.map(p=>{
+    const spec=blocks[layer.type].fields?.[p.field];
+    const field=spec?.[4]?`<label>${spec[0]} <select data-inner="${p.field}" data-layer="${i}">${Object.entries(spec[4]).map(([v,t])=>`<option value="${v}" ${Number(v)===layer[p.field]?'selected':''}>${t}</option>`).join('')}</select></label>`:
+      spec?`<button class="field-link" data-focus-field="${p.field}" data-layer="${i}">调节${spec[0]} →</button>`:'';
+    return `<li><strong>${escapeText(p.name)}</strong>${p.detail?`<p>${escapeText(p.detail)}</p>`:''}${field}${p.children?.length?partsHTML(p.children,layer,i):''}</li>`;
+  }).join('')+'</ol>';
+}
+export function renderLab(main,model,models,view) {
   if (!model) {main.innerHTML='<div class="page-heading"><div><h1>未找到实验模型</h1><a class="button" href="#models">返回模型库</a></div></div>';return;}
-  if (!Object.hasOwn(presetNotes,model.id)) return renderDesign(main,model,models);
-  const id=model.id, baseline=example(id), baselineSize=analyze(baseline).total;
+  if (view==='code') {
+    const loading=document.createElement('p');loading.textContent='正在载入 Python 解析器…';main.replaceChildren(loading);
+    import('./code-studio.js').then(({renderCodeStudio})=>{if(loading.isConnected)renderCodeStudio(main,model);})
+      .catch(()=>{if(loading.isConnected)loading.textContent='代码解析器未能载入，请刷新后重试。';});
+    return;
+  }
+  const imported=view==='blocks'?readImported():null;
+  if(view==='blocks'&&!imported){main.innerHTML='<h1>导入的积木</h1><a class="button" href="#lab?view=code">粘贴代码并生成模块</a>';return;}
+  if (!imported&&!Object.hasOwn(presetNotes,model.id)) return renderDesign(main,model,models);
+  const id=model.id, baseline=imported?imported.base:example(id), baselineSize=analyze(baseline).total;
   const storageKey=id==='cnn'?'atlas-cnn-draft-v1':'atlas-network-v1-'+id;
-  let draft = restore(id,storageKey);
+  let draft = imported?structuredClone(imported.draft):restore(id,storageKey);
   const imageTypes=['conv','relu','gelu','silu','norm','pool','gap','flatten','linear','dropout'];
   const types=[...new Set([...baseline.layers.map(l=>l.type),
     ...(id==='pointnet'?['pointmean','pointmax']:[]),
@@ -33,7 +54,7 @@ export function renderLab(main,model,models) {
     ...(baseline.input.kind?['relu','gelu','silu','linear','dropout']:imageTypes)])];
   let selected = draft.layers.length ? 0 : -1;
   let undo;
-  main.innerHTML = studioHeader(model,models,presetNotes[id])+`
+  main.innerHTML = (imported?`<a class="detail-back" href="#lab?model=${id}&amp;view=code">← 返回代码结构</a><header class="studio-header"><div><p class="studio-family">模型实验室</p><h1>导入的顺序网络</h1><p>基线来自你粘贴的代码。修改积木后可以导出新的 PyTorch 定义。</p></div></header>`:studioHeader(model,models,presetNotes[id]))+`
     <div class="lab-layout">
       <aside class="lab-library workshop-panel"><h2>模块库</h2><p>点击追加到末尾，或拖到指定层前。</p>
         <div class="lab-palette">${types.map(type=>[type,blocks[type]]).map(([type,b]) => `<button draggable="true" data-add="${type}" class="palette-block tone-${b.group}" title="${b.hint}">${unitIcon(b.group,b.label)}<span><strong>${b.label}</strong><small>${b.name}</small></span><b aria-hidden="true">+</b></button>`).join('')}</div>
@@ -51,16 +72,17 @@ export function renderLab(main,model,models) {
           <div class="lab-metrics" aria-live="polite"><div><small>输出形状（单样本）</small><strong id="lab-output"></strong></div><div><small>可训练参数</small><strong id="lab-params"></strong></div></div>
           <p id="lab-delta"></p><p id="lab-status" role="status"></p>
           <div class="lab-export"><button class="button primary" data-act="export">下载 PyTorch 模型 (.py)</button>
-          <details id="lab-source"><summary>查看代码</summary><pre><code></code></pre></details></div>
+          <button class="button" data-act="inspect-code">把当前模型代码转成模块图</button><details id="lab-source"><summary>查看代码</summary><pre><code></code></pre></details></div>
         </section>
       </div>
     </div>`;
-  bindModelSwitch(main);
+  if(!imported)bindModelSwitch(main);
   const host = main.querySelector('.lab-layout');
   const find = s => host.querySelector(s);
   const chain = find('#lab-chain');
   let drag = null;
   function persist() {
+    if(imported){saveImported(baseline,draft);return;}
     sessions.set(storageKey,draft);
     try { localStorage.setItem(storageKey, JSON.stringify(draft)); } catch { /* Keep sessionDraft. */ }
   }
@@ -71,6 +93,8 @@ export function renderLab(main,model,models) {
     result.rows.forEach((row,i) => {
       const node = chain.children[i];
       node.classList.toggle('invalid', Boolean(row.error));
+      const detail=node.querySelector('[data-part-list]');
+      if(detail)detail.innerHTML=partsHTML(networkParts(draft.layers[i],row),draft.layers[i],i);
       node.querySelector('.tensor-line').textContent = row.shape
         ? `${format(row.input)} → ${format(row.shape)}` : row.error || '等待上游尺寸修正';
       node.querySelector('.block-params').textContent = row.shape ? count(row.params) + ' 参数' : '';
@@ -85,6 +109,7 @@ export function renderLab(main,model,models) {
       : result.ready ? `${draft.layers.length} 层已连通。导出的模型保留批次维 N。`
       : result.pending || '选择一个模块，开始搭建网络。';
     find('[data-act="export"]').disabled = !result.ready;
+    find('[data-act="inspect-code"]').disabled = !result.ready;
     find('#lab-source code').textContent = result.ready ? toPython(draft,result) : '完成有效连接后可查看模型代码。';
     find('[data-act="undo"]').disabled = !undo;
   }
@@ -99,7 +124,7 @@ export function renderLab(main,model,models) {
           ${unitIcon(b.group,b.label)}<span class="block-index">${i+1}</span><span class="block-name"><strong>${b.name}</strong><small>${b.label}</small></span></button>
           <div class="block-tools">${[['up','↑','上移',i===0],['down','↓','下移',i===draft.layers.length-1],['remove','×','移除',false]].map(([act,char,label,disabled]) => `<button data-act="${act}" data-i="${i}" aria-label="${label}第 ${i+1} 层 ${b.name}" title="${label}" ${disabled?'disabled':''}>${char}</button>`).join('')}</div></div>
         <div class="block-shape"><span class="tensor-line"></span><small class="block-params"></small></div>
-        <div id="layer-editor-${i}" class="block-editor" ${active?'':'hidden'}>${layer.type==='residual'?'<div class="inner-wiring" aria-label="残差单元内部连接"><div><b>主分支</b><span>卷积 + BN</span> → <span>激活</span> → <span>卷积 + BN</span></div><div><b>捷径</b><span>恒等 / 1×1 投影</span> → <strong>两路相加 → 激活</strong></div></div>':''}<p>${b.hint}</p><label class="swap-label">替换模块<select data-swap="${i}">${types.map(t=>`<option value="${t}" ${layer.type===t?'selected':''}>${blocks[t].name} · ${blocks[t].label}</option>`).join('')}</select></label>${b.fields ? `<div class="lab-fields">${numberFields(b.fields,layer,i)}</div>` : ''}</div>
+        <div id="layer-editor-${i}" class="block-editor" ${active?'':'hidden'}>${active && networkParts(layer).length ? '<details class="block-anatomy"><summary>展开子模块</summary><div data-part-list></div></details>' : ''}<p>${b.hint}</p><label class="swap-label">替换模块<select data-swap="${i}">${types.map(t=>`<option value="${t}" ${layer.type===t?'selected':''}>${blocks[t].name} · ${blocks[t].label}</option>`).join('')}</select></label>${b.fields ? `<div class="lab-fields">${numberFields(Object.fromEntries(Object.entries(b.fields).filter(([key])=>!innerOnly(layer.type,key))),layer,i)}</div>` : ''}</div>
       </li>`;
     }).join('');
     refresh();
@@ -127,6 +152,12 @@ export function renderLab(main,model,models) {
     edited();
   }
   host.addEventListener('change',event=>{
+    if(event.target.matches('[data-inner]')){
+      const el=event.target,i=Number(el.dataset.layer),key=el.dataset.inner;
+      remember();draft.layers[i][key]=Number(el.value);
+      const linked=chain.querySelector(`[data-scope="${i}"][data-field="${key}"]`);if(linked)linked.value=el.value;
+      refresh();persist();chain.querySelector(`[data-layer="${i}"][data-inner="${key}"]`)?.focus({preventScroll:true});return;
+    }
     if(event.target.matches('select[data-field]')){
       remember();draft.layers[Number(event.target.dataset.scope)][event.target.dataset.field]=Number(event.target.value);
       refresh();persist();return;
@@ -150,6 +181,9 @@ export function renderLab(main,model,models) {
   host.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
+    if (button.dataset.focusField) {
+      chain.querySelector(`[data-field="${button.dataset.focusField}"][data-scope="${button.dataset.layer}"]`)?.focus();return;
+    }
     if (button.hasAttribute('data-jump')){
       selected=Number(button.dataset.jump);draw();
       const current=chain.querySelector(`[data-edit="${selected}"]`);
@@ -174,17 +208,20 @@ export function renderLab(main,model,models) {
         break;
       case 'example':
       case 'blank':
-        remember(); draft = example(id);
+        remember(); draft = structuredClone(baseline);
         if (button.dataset.act === 'blank') draft.layers = [];
         selected = draft.layers.length ? 0 : -1; edited(); break;
       case 'undo':
         if (undo) { draft = undo.draft; selected = undo.selected; undo = null; edited(); }
         break;
+      case 'inspect-code': {
+        const code=toPython(draft);if(code)import('./code-studio.js').then(m=>{if(host.isConnected)m.openModelCode(id,code);});break;
+      }
       case 'export': {
         const code = toPython(draft);
         if (!code) break;
         const url = URL.createObjectURL(new Blob([code],{type:'text/plain;charset=utf-8'}));
-        const a = document.createElement('a'); a.href = url; a.download = 'atlas_'+id+'.py'; a.click();
+        const a = document.createElement('a'); a.href = url; a.download = imported?'imported_network.py':'atlas_'+id+'.py'; a.click();
         setTimeout(() => URL.revokeObjectURL(url),1000); break;
       }
     }
