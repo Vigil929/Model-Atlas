@@ -1,3 +1,5 @@
+import {extraBlocks, inputLayouts, applyExtra, pythonHelpers, startingNetwork} from './architectures.js';
+
 // Shapes omit the leading batch dimension, which every block preserves.
 const outputChannels = ['输出通道', 1, 2048, 16];
 const kernel = ['核大小', 1, 31, 3];
@@ -7,6 +9,7 @@ export const inputFields = {
   c: ['通道 C', 1, 2048, 3], h: ['高度 H', 1, 2048, 32], w: ['宽度 W', 1, 2048, 32]
 };
 export const blocks = {
+  ...extraBlocks,
   conv: {name:'Conv2d', label:'卷积', group:'filter', hint:'核大小决定每次看多大一块区域，步幅决定每次移动几格，填充是在边缘补零的圈数。每个输出通道学习一组卷积权重。', fields:{out:outputChannels, k:kernel, s:stride, p:padding}},
   relu: {name:'ReLU', label:'激活', group:'activation', hint:'对每个值计算 max(0, x)。负数变为零，正数和张量形状保持不变。'},
   norm: {name:'BatchNorm2d', label:'批归一化', group:'activation', hint:'按通道归一化，并学习每个通道的缩放与偏移。'},
@@ -22,23 +25,28 @@ export function makeBlock(type) {
   return {type, ...Object.fromEntries(fields.map(([key, spec]) => [key, spec[3]]))};
 }
 
-export function example() {
-  return {input:{c:3,h:32,w:32}, layers:['conv','relu','pool','flatten','linear'].map(makeBlock)};
+export function example(id='cnn') {
+  return startingNetwork(id,makeBlock);
 }
 
 function invalidField(values, fields) {
-  for (const [key, [name, min, max]] of Object.entries(fields || {})) {
+  for (const [key, [name, min, max,, choices]] of Object.entries(fields || {})) {
     const n = values[key];
+    if (choices && !Object.hasOwn(choices,n)) return name + '需要使用给定选项。';
     if (!Number.isInteger(n) || n < min || n > max) return name + '须为 ' + min + ' 至 ' + max + ' 的整数。';
   }
   return '';
 }
 
-function applyBlock(layer, input) {
+function applyBlock(layer, input, ctx) {
   const {type, out, k, s} = layer;
   const {name, fields} = blocks[type];
   const error = invalidField(layer, fields);
   if (error) return {error};
+  if (ctx.skips.length && !['down','bridge','up'].includes(type)) return {error:'还有待融合的跳接。请先加入 UpBlock，或在此处使用 Bottleneck。'};
+  if (ctx.mode === 'tokens' && type !== 'pair') return {error:'整数词元需要先嵌入为向量。'};
+  if (ctx.mode === 'paired' && !['encoder','decoder'].includes(type)) return {error:'源与目标序列需要通过 Encoder 或 Decoder，再读出预测。'};
+  if (Object.hasOwn(extraBlocks,type)) return applyExtra(layer,input,ctx);
   const [c,h,w] = input;
   if (['conv','pool','gap','norm'].includes(type) && input.length !== 3) {
     return {error:name + ' 需要 C × H × W 特征图。请把它移到展平层之前。'};
@@ -73,38 +81,50 @@ function applyBlock(layer, input) {
   return {input, shape, params, code:`nn.${name}(${args})`};
 }
 
+export const specsFor = input => inputLayouts[input.kind] || inputFields;
 export function analyze({input, layers}) {
-  const inputError = invalidField(input, inputFields);
-  let shape = inputError ? null : [input.c, input.h, input.w];
+  const specs = specsFor(input);
+  const inputError = invalidField(input, specs);
+  const initial = input.kind === 'pair' ? [2,input.t] : Object.keys(specs).map(key=>input[key]);
+  let shape = inputError ? null : initial;
+  const ctx = {skips:[], mode:input.kind === 'pair' ? 'tokens' : 'tensor', vocab:input.v};
   let total = 0;
   const rows = layers.map(layer => {
     if (!shape) return {blocked:true};
-    const row = applyBlock(layer, shape);
+    const row = applyBlock(layer, shape, ctx);
     shape = row.shape || null;
     total += row.params || 0;
     return row;
   });
-  return {rows, inputError, total, shape, ready:Boolean(shape && layers.length)};
+  const pending = ctx.skips.length ? '仍有跳接等待融合，请补上 UpBlock。' : ctx.mode !== 'tensor' ? '需要完成目标序列的解码。' : '';
+  return {rows, inputError, total, shape, pending, ready:Boolean(shape && layers.length && !pending)};
+}
+
+export function networkDefinition(result, name='build_model') {
+  const helpers = pythonHelpers(result.rows);
+  return `${helpers ? helpers + '\n\n\n' : ''}def ${name}():
+    return nn.Sequential(
+${result.rows.map(row => '        ' + row.code + ',').join('\n')}
+    )`;
 }
 
 export function toPython(draft, result = analyze(draft)) {
   if (!result.ready) return '';
-  const {c,h,w} = draft.input;
+  const input = draft.input;
+  const shape = result.rows[0].input.join(', ');
+  const tensor = input.kind === 'pair' ? `torch.zeros(1, ${shape}, dtype=torch.long)` : `torch.empty(1, ${shape})`;
   return `import torch
 from torch import nn
 
 
-def build_model():
-    return nn.Sequential(
-${result.rows.map(row => '        ' + row.code + ',').join('\n')}
-    )
+${networkDefinition(result)}
 
 
 if __name__ == "__main__":
     # PyTorch 2.x: verify shapes without allocating the weights or activations.
     with torch.device("meta"):
         model = build_model().eval()
-        x = torch.empty(1, ${c}, ${h}, ${w})
+        x = ${tensor}
         print("Output (N, ...):", tuple(model(x).shape))
         print("Parameters:", sum(p.numel() for p in model.parameters()))
 `;

@@ -1,58 +1,67 @@
-import {inputFields, blocks, makeBlock, example, analyze, toPython} from './cnn.js';
+import {specsFor, blocks, makeBlock, example, analyze, toPython} from './cnn.js';
 
-const storageKey = 'atlas-cnn-draft-v1';
-let sessionDraft;
+import {presetNotes} from './architectures.js';
+import {studioHeader,bindModelSwitch,unitIcon,renderDesign,escapeText} from './model-studio.js';
+const sessions = new Map();
 const format = shape => shape.join(' × ');
 const count = n => n.toLocaleString('zh-CN');
 
-function restore() {
-  if (sessionDraft) return sessionDraft;
+function restore(id,storageKey) {
+  if (sessions.has(storageKey)) return sessions.get(storageKey);
   try {
     const data = JSON.parse(localStorage.getItem(storageKey));
-    if (data?.input && typeof data.input === 'object' && !Array.isArray(data.input) && Array.isArray(data.layers) && data.layers.every(layer => Object.hasOwn(blocks,layer?.type))) return data;
+    if (data?.input && typeof data.input === 'object' && !Array.isArray(data.input) && Array.isArray(data.layers) && data.layers.every(layer => Object.hasOwn(blocks,layer?.type))) return {...data,layers:data.layers.map(l=>({...makeBlock(l.type),...l}))};
   } catch { /* The editor also works in a memory-only session. */ }
-  return example();
+  return example(id);
 }
 
 function numberFields(specs, values, scope) {
-  return Object.entries(specs || {}).map(([key,[label,min,max]]) => `<label>${label}
-    <input type="number" data-field="${key}" data-scope="${scope}" step="1" min="${min}" max="${max}" required value="${Number.isFinite(values[key]) ? values[key] : ''}"></label>`).join('');
+  return Object.entries(specs || {}).map(([key,[label,min,max,,choices]]) => `<label>${label}
+    ${choices?`<select data-field="${key}" data-scope="${scope}">${Object.entries(choices).map(([val,text])=>`<option value="${val}" ${Number(val)===values[key]?'selected':''}>${text}</option>`).join('')}</select>`:`<input type="number" data-field="${key}" data-scope="${scope}" step="1" min="${min}" max="${max}" required value="${Number.isFinite(values[key]) ? values[key] : ''}">`} </label>`).join('');
 }
 
-export function renderLab(main) {
-  let draft = restore();
+export function renderLab(main,model,models) {
+  if (!model) {main.innerHTML='<div class="page-heading"><div><h1>未找到实验模型</h1><a class="button" href="#models">返回模型库</a></div></div>';return;}
+  if (!Object.hasOwn(presetNotes,model.id)) return renderDesign(main,model,models);
+  const id=model.id, baseline=example(id), baselineSize=analyze(baseline).total;
+  const storageKey=id==='cnn'?'atlas-cnn-draft-v1':'atlas-network-v1-'+id;
+  let draft = restore(id,storageKey);
+  const imageTypes=['conv','relu','gelu','silu','norm','pool','gap','flatten','linear','dropout'];
+  const types=[...new Set([...baseline.layers.map(l=>l.type),
+    ...(id==='pointnet'?['pointmean','pointmax']:[]),
+    ...(['rnn','gru','lstm'].includes(id)?['rnn','gru','lstm']:[]),
+    ...(baseline.input.kind?['relu','gelu','silu','linear','dropout']:imageTypes)])];
   let selected = draft.layers.length ? 0 : -1;
   let undo;
-  main.innerHTML = `
-    <header class="page-heading"><div><h1>模型实验室</h1>
-      <p>把网络层拼成一个 CNN，沿着数据流查看特征尺寸与可训练参数。</p></div>
-      <a class="button" href="#lab" target="_blank" rel="noopener">独立窗口打开 ↗</a></header>
+  main.innerHTML = studioHeader(model,models,presetNotes[id])+`
     <div class="lab-layout">
       <aside class="lab-library workshop-panel"><h2>模块库</h2><p>点击追加到末尾，或拖到指定层前。</p>
-        <div class="lab-palette">${Object.entries(blocks).map(([type,b]) => `<button draggable="true" data-add="${type}" class="palette-block tone-${b.group}" title="${b.hint}"><i aria-hidden="true"></i><span><strong>${b.label}</strong><small>${b.name}</small></span><b aria-hidden="true">+</b></button>`).join('')}</div>
-        <a class="text-link" href="#model/cnn">阅读 CNN 原理 ↗</a>
+        <div class="lab-palette">${types.map(type=>[type,blocks[type]]).map(([type,b]) => `<button draggable="true" data-add="${type}" class="palette-block tone-${b.group}" title="${b.hint}">${unitIcon(b.group,b.label)}<span><strong>${b.label}</strong><small>${b.name}</small></span><b aria-hidden="true">+</b></button>`).join('')}</div>
+        <a class="text-link" href="#model/${id}">阅读 ${escapeText(model.name)} 原理 ↗</a>
       </aside>
       <div class="lab-work">
         <section class="workshop-panel assembly"><header class="assembly-title"><h2>网络结构</h2>
-          <div class="lab-tools"><button data-act="blank">从空白开始</button><button data-act="example">载入 CNN 示例</button><button data-act="undo" disabled>撤销操作</button></div></header>
-          <div class="input-block"><div class="input-title"><h3>输入图像</h3><small>每个样本 · C × H × W</small></div><div class="lab-fields" id="lab-input"></div><p class="lab-error" id="input-error"></p></div>
+          <div class="lab-tools"><button data-act="blank">从空白开始</button><button data-act="example">还原模型基线</button><button data-act="undo" disabled>撤销操作</button></div></header>
+          <div class="flow-strip" aria-label="模块导航"></div>
+          <div class="input-block"><div class="input-title"><h3>${({vector:'输入向量',seq:'输入序列',pair:'源与目标词元',points:'输入点集'})[baseline.input.kind]||'输入图像'}</h3><small>单个样本</small></div><div class="lab-fields" id="lab-input"></div><p class="lab-error" id="input-error"></p></div>
           <ol class="lab-chain" id="lab-chain" aria-label="按执行顺序排列的网络层"></ol>
           <div class="lab-drop-end" data-end>从模块库添加，或拖到这里追加一层</div>
         </section>
         <section class="workshop-panel lab-result"><h2>组装结果</h2>
           <div class="lab-metrics" aria-live="polite"><div><small>输出形状（单样本）</small><strong id="lab-output"></strong></div><div><small>可训练参数</small><strong id="lab-params"></strong></div></div>
-          <p id="lab-status" role="status"></p>
+          <p id="lab-delta"></p><p id="lab-status" role="status"></p>
           <div class="lab-export"><button class="button primary" data-act="export">下载 PyTorch 模型 (.py)</button>
           <details id="lab-source"><summary>查看代码</summary><pre><code></code></pre></details></div>
         </section>
       </div>
     </div>`;
+  bindModelSwitch(main);
   const host = main.querySelector('.lab-layout');
   const find = s => host.querySelector(s);
   const chain = find('#lab-chain');
   let drag = null;
   function persist() {
-    sessionDraft = draft;
+    sessions.set(storageKey,draft);
     try { localStorage.setItem(storageKey, JSON.stringify(draft)); } catch { /* Keep sessionDraft. */ }
   }
   function refresh() {
@@ -66,28 +75,31 @@ export function renderLab(main) {
         ? `${format(row.input)} → ${format(row.shape)}` : row.error || '等待上游尺寸修正';
       node.querySelector('.block-params').textContent = row.shape ? count(row.params) + ' 参数' : '';
     });
+    const diff=result.total-baselineSize;
+    find('#lab-delta').textContent=result.ready ? `基线 ${count(baselineSize)} 个参数 · 当前差值 ${diff>0?'+':''}${count(diff)}` : '';
     find('#lab-output').textContent = result.ready ? format(result.shape) : '—';
     find('#lab-params').textContent = result.ready ? count(result.total) : '—';
     const badIndex = result.rows.findIndex(row => row.error);
-    find('#lab-status').textContent = result.inputError ? '请修正输入图像尺寸。' : badIndex >= 0
+    find('#lab-status').textContent = result.inputError ? '请修正输入尺寸。' : badIndex >= 0
       ? `第 ${badIndex+1} 层需要调整。${result.rows[badIndex].error}`
       : result.ready ? `${draft.layers.length} 层已连通。导出的模型保留批次维 N。`
-      : '选择一个模块，开始搭建网络。';
+      : result.pending || '选择一个模块，开始搭建网络。';
     find('[data-act="export"]').disabled = !result.ready;
     find('#lab-source code').textContent = result.ready ? toPython(draft,result) : '完成有效连接后可查看模型代码。';
     find('[data-act="undo"]').disabled = !undo;
   }
   function draw() {
-    find('#lab-input').innerHTML = numberFields(inputFields,draft.input,'input');
+    find('#lab-input').innerHTML = numberFields(specsFor(draft.input),draft.input,'input');
+    find('.flow-strip').innerHTML=draft.layers.map((layer,i)=>`<button class="flow-stop tone-${blocks[layer.type].group}" data-jump="${i}" aria-label="编辑第 ${i+1} 层 ${blocks[layer.type].name}">${blocks[layer.type].name}</button>`).join('');
     chain.innerHTML = draft.layers.map((layer,i) => {
       const b = blocks[layer.type];
       const active = i === selected;
       return `<li class="network-block tone-${b.group}${active ? ' editing' : ''}" data-row="${i}">
         <div class="block-main"><button class="block-select" draggable="true" data-edit="${i}" aria-controls="layer-editor-${i}" aria-expanded="${active}">
-          <span class="block-index">${i+1}</span><span class="block-name"><strong>${b.name}</strong><small>${b.label}</small></span></button>
+          ${unitIcon(b.group,b.label)}<span class="block-index">${i+1}</span><span class="block-name"><strong>${b.name}</strong><small>${b.label}</small></span></button>
           <div class="block-tools">${[['up','↑','上移',i===0],['down','↓','下移',i===draft.layers.length-1],['remove','×','移除',false]].map(([act,char,label,disabled]) => `<button data-act="${act}" data-i="${i}" aria-label="${label}第 ${i+1} 层 ${b.name}" title="${label}" ${disabled?'disabled':''}>${char}</button>`).join('')}</div></div>
         <div class="block-shape"><span class="tensor-line"></span><small class="block-params"></small></div>
-        <div id="layer-editor-${i}" class="block-editor" ${active?'':'hidden'}><p>${b.hint}</p>${b.fields ? `<div class="lab-fields">${numberFields(b.fields,layer,i)}</div>` : ''}</div>
+        <div id="layer-editor-${i}" class="block-editor" ${active?'':'hidden'}>${layer.type==='residual'?'<div class="inner-wiring" aria-label="残差单元内部连接"><div><b>主分支</b><span>卷积 + BN</span> → <span>激活</span> → <span>卷积 + BN</span></div><div><b>捷径</b><span>恒等 / 1×1 投影</span> → <strong>两路相加 → 激活</strong></div></div>':''}<p>${b.hint}</p><label class="swap-label">替换模块<select data-swap="${i}">${types.map(t=>`<option value="${t}" ${layer.type===t?'selected':''}>${blocks[t].name} · ${blocks[t].label}</option>`).join('')}</select></label>${b.fields ? `<div class="lab-fields">${numberFields(b.fields,layer,i)}</div>` : ''}</div>
       </li>`;
     }).join('');
     refresh();
@@ -114,6 +126,15 @@ export function renderLab(main) {
     selected = to;
     edited();
   }
+  host.addEventListener('change',event=>{
+    if(event.target.matches('select[data-field]')){
+      remember();draft.layers[Number(event.target.dataset.scope)][event.target.dataset.field]=Number(event.target.value);
+      refresh();persist();return;
+    }
+    if(!event.target.matches('[data-swap]'))return;
+    remember();selected=Number(event.target.dataset.swap);
+    draft.layers[selected]=makeBlock(event.target.value);edited();
+  });
   host.addEventListener('focusin', event => {
     if (event.target.matches('input[data-field]')) event.target.dataset.initial = event.target.value;
   });
@@ -129,6 +150,11 @@ export function renderLab(main) {
   host.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
+    if (button.hasAttribute('data-jump')){
+      selected=Number(button.dataset.jump);draw();
+      const current=chain.querySelector(`[data-edit="${selected}"]`);
+      current.focus({preventScroll:true});current.scrollIntoView({block:'center'});return;
+    }
     if (button.dataset.add) { insert(button.dataset.add, draft.layers.length); return; }
     if (button.hasAttribute('data-edit')) {
       const index = Number(button.dataset.edit);
@@ -148,7 +174,7 @@ export function renderLab(main) {
         break;
       case 'example':
       case 'blank':
-        remember(); draft = example();
+        remember(); draft = example(id);
         if (button.dataset.act === 'blank') draft.layers = [];
         selected = draft.layers.length ? 0 : -1; edited(); break;
       case 'undo':
@@ -158,7 +184,7 @@ export function renderLab(main) {
         const code = toPython(draft);
         if (!code) break;
         const url = URL.createObjectURL(new Blob([code],{type:'text/plain;charset=utf-8'}));
-        const a = document.createElement('a'); a.href = url; a.download = 'atlas_cnn.py'; a.click();
+        const a = document.createElement('a'); a.href = url; a.download = 'atlas_'+id+'.py'; a.click();
         setTimeout(() => URL.revokeObjectURL(url),1000); break;
       }
     }

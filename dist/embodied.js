@@ -1,87 +1,179 @@
-// A single tabletop task follows the information available to the robot at each stage.
+import {curriculum} from './course.js';
+
 export const stages = [
   {
-    id: 'image', label: '2D 感知', title: '从一句指令找到画面中的杯子',
-    question: '机器人看到两个杯子。听到“拿起蓝杯”后，它要先把指令对应到正确的像素区域。',
-    input: '相机 RGB 图像 + 目标描述或点提示', output: '目标掩膜、像素坐标与置信度',
-    mechanism: '先用 YOLO 建立检测基线，再以框或点提示 SAM 获得轮廓。DINOv2 的稠密特征可用于跨视角匹配。若要直接接受文字指令，还要把语言描述与候选目标对齐。',
-    frontier: '开放词汇目标定位与遮挡后的目标保持。让杯子离开画面再出现，检查 SAM 2 的视频记忆能否继续跟住同一只杯子。',
-    experiment: '录两段桌面 RGB 视频，分别改变光照和背景。为间隔抽取的帧画目标掩膜，用相同的首帧提示比较逐帧分割与视频传播。',
-    measure: '记录平均掩膜 IoU、重新出现后跟错对象的次数，以及每帧推理耗时。',
-    models: ['yolo','sam','dinov2','clip'],
-    sources: [['SAM 2 · 视频分割与记忆','https://arxiv.org/abs/2408.00714'],['DAVIS · 带掩膜的视频基准','https://davischallenge.org/']]
+    "id": "image",
+    "label": "2D 感知",
+    "frontier": "开放词汇目标定位与遮挡后的目标保持。让杯子离开画面再出现，检查 SAM 2 的视频记忆能否继续跟住同一只杯子。",
+    "measure": "记录平均掩膜 IoU、重新出现后跟错对象的次数，以及每帧推理耗时。",
+    "models": [
+      "yolo",
+      "sam",
+      "dinov2",
+      "clip"
+    ],
+    "sources": [
+      [
+        "SAM 2 · 视频分割与记忆",
+        "https://arxiv.org/abs/2408.00714"
+      ],
+      [
+        "DAVIS · 带掩膜的视频基准",
+        "https://davischallenge.org/"
+      ]
+    ]
   },
   {
-    id: 'space', label: '3D 几何', title: '把杯子的像素换成桌面上的位置',
-    question: '机械臂需要以基座为参考的三维位置。两个落在同一像素方向的物体，距离可以完全不同。',
-    input: '目标掩膜 + RGB-D 或多视图 + 相机标定', output: '目标点云、空间位置与场景表示',
-    mechanism: '用深度和相机内参把掩膜内像素反投影为点，再用相机外参换到基座坐标。PointNet 可以读取这些点。NeRF 与 3DGS 提供另一条多视图路线，分别用隐式辐射场和显式高斯表示场景外观。',
-    frontier: '少视角几何与尺度恢复。VGGT 可从图像预测相机参数、点图和深度。研究时可加入一个已知长度，检验学到的相对几何能否支持厘米级定位。',
-    experiment: '拍摄静止杯子的多个视角，留出一台相机作验证。以 RGB-D 反投影为基线，与经尺度对齐的多视图估计比较，并把点重投影到留出图像。',
-    measure: '分别报告目标中心误差（cm）、重投影误差（px）和新视角画质。画质提升后，再用前两项检验定位是否随之改善。',
-    models: ['pointnet','nerf','3dgs'],
-    sources: [['VGGT · 前馈多视图几何','https://vgg-t.github.io/'],['NeRF · 作者项目与数据','https://www.matthewtancik.com/nerf']]
+    "id": "space",
+    "label": "3D 几何",
+    "frontier": "少视角几何与尺度恢复。VGGT 可从图像预测相机参数、点图和深度。研究时可加入一个已知长度，检验学到的相对几何能否支持厘米级定位。",
+    "measure": "分别报告目标中心误差（cm）、重投影误差（px）和新视角画质。画质提升后，再用前两项检验定位是否随之改善。",
+    "models": [
+      "pointnet",
+      "nerf",
+      "3dgs"
+    ],
+    "sources": [
+      [
+        "VGGT · 前馈多视图几何",
+        "https://vgg-t.github.io/"
+      ],
+      [
+        "NeRF · 作者项目与数据",
+        "https://www.matthewtancik.com/nerf"
+      ]
+    ]
   },
   {
-    id: 'motion', label: '4D 视觉', title: '杯子被推走时，追踪它的三维运动',
-    question: '相机也可能在移动。机器人需要分辨杯子真的移动了多少，以及画面中有多少变化来自相机自身。',
-    input: '带时间戳的多视图或 RGB-D 序列与相机位姿', output: '跨帧点轨迹、可见性或随时间变化的三维场景',
-    mechanism: '这里的 4D 指三维空间加时间。先用 CoTracker 在图像上建立二维点轨迹，再结合深度和相机运动还原三维轨迹。4D-GS 则学习随时间形变的高斯，可回放动态场景。',
-    frontier: '研究遮挡期间的对应关系与物体恒常性。对同一段序列分别建模相机自运动和物体运动，检验遮挡结束后能否恢复到正确物体。',
-    experiment: '标出杯沿和杯柄上的点，让夹爪经过并遮住它们。比较只用 RGB 的跟踪与加入深度、位姿后的三维轨迹，分别统计可见和重现时刻。',
-    measure: '报告可见点三维位置误差、遮挡判断准确率，以及重现后轨迹接回原目标的比例。可在 TAPVid-3D 上复核跟踪结果。',
-    models: ['4d-gs','3dgs'],
-    sources: [['CoTracker · 联合二维点跟踪','https://co-tracker.github.io/'],['TAPVid-3D · 三维点轨迹评测','https://tapvid3d.github.io/'],['4D-GS · 动态场景回放','https://guanjunwu.github.io/4dgs/']]
+    "id": "motion",
+    "label": "4D 视觉",
+    "frontier": "研究遮挡期间的对应关系与物体恒常性。对同一段序列分别建模相机自运动和物体运动，检验遮挡结束后能否恢复到正确物体。",
+    "measure": "报告可见点三维位置误差、遮挡判断准确率，以及重现后轨迹接回原目标的比例。可在 TAPVid-3D 上复核跟踪结果。",
+    "models": [
+      "4d-gs",
+      "3dgs"
+    ],
+    "sources": [
+      [
+        "CoTracker · 联合二维点跟踪",
+        "https://co-tracker.github.io/"
+      ],
+      [
+        "TAPVid-3D · 三维点轨迹评测",
+        "https://tapvid3d.github.io/"
+      ],
+      [
+        "4D-GS · 动态场景回放",
+        "https://guanjunwu.github.io/4dgs/"
+      ]
+    ]
   },
   {
-    id: 'world', label: '世界模型', title: '预测向左推和向右推各会发生什么',
-    question: '从相同观测出发，把候选动作换掉，模型对杯子未来位置的预测也应随之改变。',
-    input: '观测历史或潜在状态 + 候选动作序列', output: '未来观测、潜在状态或候选动作的目标代价',
-    mechanism: '从视觉历史估计状态，再学习动作条件转移。DreamerV3 在学到的潜在动力学中想象轨迹并学习策略。V-JEPA 2-AC 则用机器人交互数据训练动作条件预测器，可用于图像目标规划。',
-    frontier: '如何判断模型学到了动作后果？DreamDojo 研究如何借助人类视频预训练机器人世界模型。可重点检验接触时刻、未见动作和长时滚动中的误差累积。',
-    experiment: '在模拟器固定初始状态，分别执行左推、右推和静止，保留真实未来作对照。加入总预测“保持原位”的基线，并打乱动作标签，观察预测对动作的敏感程度。',
-    measure: '按预测步长画目标位置误差曲线，另报推向正确方向的比例。用预测挑选动作后，在模拟器中执行，记录实际到达目标的成功率。',
-    models: ['dreamerv3','muzero'],
-    sources: [['V-JEPA 2 / 2-AC · 表征预测与规划','https://arxiv.org/abs/2506.09985'],['DreamDojo · 人类视频与机器人世界模型（2026）','https://dreamdojo-world.github.io/']]
+    "id": "world",
+    "label": "世界模型",
+    "frontier": "如何判断模型学到了动作后果？DreamDojo 研究如何借助人类视频预训练机器人世界模型。可重点检验接触时刻、未见动作和长时滚动中的误差累积。",
+    "measure": "按预测步长画目标位置误差曲线，另报推向正确方向的比例。用预测挑选动作后，在模拟器中执行，记录实际到达目标的成功率。",
+    "models": [
+      "dreamerv3",
+      "muzero"
+    ],
+    "sources": [
+      [
+        "V-JEPA 2 / 2-AC · 表征预测与规划",
+        "https://arxiv.org/abs/2506.09985"
+      ],
+      [
+        "DreamDojo · 人类视频与机器人世界模型（2026）",
+        "https://dreamdojo-world.github.io/"
+      ]
+    ]
   },
   {
-    id: 'action', label: '闭环行动', title: '执行抓放动作，并在抓偏后纠正',
-    question: '从相机看到偏差，到下一步改变动作，视觉才真正进入闭环。此时需要同时考察成功率与推理延迟。',
-    input: '图像历史、可选本体状态或语言指令', output: '单步动作或动作块，以及执行后的新观测',
-    mechanism: 'Diffusion Policy 学习连续动作块，执行一部分就接收新观测。OpenVLA 将图像与指令映射为动作词元。世界模型预测候选动作的后果，策略直接给出要执行的动作，两种组件也可以组合。',
-    frontier: '跨场景泛化和视频—动作联合建模。DreamZero 同时建模未来视频与动作。可研究视觉预测是否提升遇到新物体或外部扰动时的恢复能力。',
-    experiment: '在 robomimic 的 Lift 任务先跑视觉模仿基线。保持演示和控制频率一致，改变相机视角或给物体小幅位移，比较单步控制与动作块控制。',
-    measure: '报告各条件的成功次数 / 总次数、失误后恢复比例及每次决策耗时。将目标识别错误与已识别目标但抓取失败分开计数。',
-    models: ['diffusion-policy','openvla'],
-    sources: [['robomimic · 操作演示与基线','https://robomimic.github.io/'],['DROID · 多场景机器人交互数据','https://droid-dataset.github.io/'],['DreamZero · 联合视频与动作建模（2026）','https://dreamzero0.github.io/']]
+    "id": "action",
+    "label": "闭环行动",
+    "frontier": "跨场景泛化和视频—动作联合建模。DreamZero 同时建模未来视频与动作。可研究视觉预测是否提升遇到新物体或外部扰动时的恢复能力。",
+    "measure": "报告各条件的成功次数 / 总次数、失误后恢复比例及每次决策耗时。将目标识别错误与已识别目标但抓取失败分开计数。",
+    "models": [
+      "diffusion-policy",
+      "openvla"
+    ],
+    "sources": [
+      [
+        "robomimic · 操作演示与基线",
+        "https://robomimic.github.io/"
+      ],
+      [
+        "DROID · 多场景机器人交互数据",
+        "https://droid-dataset.github.io/"
+      ],
+      [
+        "DreamZero · 联合视频与动作建模（2026）",
+        "https://dreamzero0.github.io/"
+      ]
+    ]
   }
 ];
 
-export function renderEmbodied(main, activeId, models) {
-  const index = Math.max(0, stages.findIndex(stage => stage.id === activeId));
-  const stage = stages[index];
-  const href = item => '#embodied?stage=' + item.id;
-  main.innerHTML = `
-    <header class="page-heading"><div><h1>具身智能学习路径</h1>
-      <p>跟着一只桌面上的杯子，从相机像素走到机器人的闭环动作。</p></div></header>
-    <div class="course-layout">
-      <nav class="course-menu workshop-panel" aria-label="具身智能学习阶段"><h2>学习顺序</h2>
-        ${stages.map((item, i) => `<a href="${href(item)}" ${i === index ? 'aria-current="step"' : ''}><span class="stage-mark">${i + 1}</span>${item.label}</a>`).join('')}
-      </nav>
-      <article class="course-lesson workshop-panel">
-        <div class="lesson-heading"><span class="lesson-phase">阶段 ${index + 1} / ${stages.length} · ${stage.label}</span>
-          <h2>${stage.title}</h2><p>${stage.question}</p></div>
-        <div class="course-io"><div><strong>视觉系统读入</strong><p>${stage.input}</p></div>
-          <span aria-hidden="true">→</span><div><strong>交给下一步</strong><p>${stage.output}</p></div></div>
-        <section><h3>计算机视觉在这里做什么</h3><p>${stage.mechanism}</p>
-          <div class="course-links">${stage.models.map(id => `<a href="#model/${id}">${models.get(id).name} ↗</a>`).join('')}</div></section>
-        <section><h3>前沿研究问题</h3><p>${stage.frontier}</p></section>
-        <section class="lesson-experiment"><h3>动手实验</h3><p>${stage.experiment}</p><h4>怎样判断做得好</h4><p>${stage.measure}</p></section>
-        <section><h3>论文与实验资源</h3><ul>${stage.sources.map(([label,url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`).join('')}</ul></section>
-        <nav class="course-pagination" aria-label="切换学习阶段">
-          <a href="${index ? href(stages[index-1]) : '#paths'}">← ${index ? stages[index-1].label : '全部路径'}</a>
-          <a href="${index+1 < stages.length ? href(stages[index+1]) : '#lab'}">${index+1 < stages.length ? stages[index+1].label : '进入模型实验室'} →</a>
-        </nav>
-      </article>
-    </div>`;
+const progressKey='atlas-embodied-completed-v2';
+let completed;
+function getCompleted(){
+  if(!completed){
+    try{completed=new Set(JSON.parse(localStorage.getItem(progressKey)||'[]'));}catch{completed=new Set();}
+  }
+  return completed;
+}
+const href=id=>'#embodied?stage='+id;
+const notebook='assets/embodied-starter.ipynb';
+const colab='https://colab.research.google.com/github/Vigil929/Model-Atlas/blob/main/dist/assets/embodied-starter.ipynb';
+
+function thresholdPractice(node){
+  const data=[];
+  for(let y=0;y<8;y++)for(let x=0;x<12;x++){
+    const truth=x>=4&&x<8&&y>=2&&y<5;
+    data.push({truth,red:truth?150+10*((x+y)%4):40+15*((x+2*y)%5)});
+  }
+  node.innerHTML=`<h3>现在试一遍：用红色通道提取方块</h3><p>左图是原始像素，右图中亮格表示被选中的像素。目标在第 3–5 行、第 5–8 列，共 12 格。</p>
+  <div class="mask-demo"><figure><div class="pixel-grid">${data.map(p=>`<i style="background:rgb(${p.red},60,55)"></i>`).join('')}</div><figcaption>输入 RGB · 12 × 8</figcaption></figure><figure><div class="pixel-grid mask-grid"></div><figcaption>预测掩膜 · 红色通道 ≥ 阈值</figcaption></figure></div>
+  <label class="threshold-control">阈值 <output></output><input aria-label="红色通道阈值" type="range" min="0" max="255" value="75"></label><p class="threshold-score" aria-live="polite"></p>`;
+  const slider=node.querySelector('input'),grid=node.querySelector('.mask-grid');
+  grid.innerHTML='<i></i>'.repeat(data.length);
+  function paint(){
+    const t=Number(slider.value);let tp=0,fp=0;
+    data.forEach((p,i)=>{const on=p.red>=t;grid.children[i].classList.toggle('on',on);if(on){if(p.truth)tp++;else fp++;}});
+    node.querySelector('output').textContent=t;
+    node.querySelector('.threshold-score').textContent=`选中 ${tp+fp} 格 · 误选 ${fp} · 漏选 ${12-tp} · IoU ${(tp/(12+fp)).toFixed(2)}`;
+  }
+  slider.oninput=paint;paint();
+}
+export function renderEmbodied(main,activeId,models){
+  const saved=getCompleted();
+  const firstPending=curriculum.find(c=>!saved.has(c.id))||curriculum[0];
+  const index=activeId ? Math.max(0,curriculum.findIndex(c=>c.id===activeId)) : curriculum.indexOf(firstPending);
+  const lesson=curriculum[index], further=stages.find(c=>c.id===lesson.id), ids=lesson.models||further?.models||[];
+  const sources=[...(lesson.links||[]),...(lesson.reading||[]),...(further?.sources||[])];
+  const list=arr=>arr.map(t=>`<li>${t}</li>`).join('');
+  main.innerHTML=`<header class="page-heading"><div><h1>具身智能学习路径</h1><p>从一张图像出发，亲手做出能看、能定位、能预测动作后果的桌面控制实验。</p></div></header>
+    <section class="course-start workshop-panel"><div><h2>从哪一课开始？</h2><p>按你的基础选起点。九课共用一本 CPU 练习册，基础练习使用合成桌面数据。</p></div>
+      <nav aria-label="按基础选择起点"><a href="${href('start')}">刚开始学 Python <b>图像与张量 →</b></a><a href="${href('space')}">已能训练视觉网络 <b>相机与三维 →</b></a><a href="${href('action')}">已会坐标变换和闭环 <b>从演示学动作 →</b></a></nav>
+    </section>
+    <div class="course-layout"><nav class="course-menu workshop-panel" aria-label="学习顺序"><h2>课程目录</h2><p id="course-count"></p>
+      ${curriculum.map((c,i)=>`<a href="${href(c.id)}" data-course="${c.id}" ${i===index?'aria-current="step"':''}><span class="stage-mark">${saved.has(c.id)?'✓':i+1}</span>${c.name}</a>`).join('')}
+    </nav><article class="course-lesson workshop-panel">
+      <header class="lesson-heading"><span class="lesson-phase">第 ${index+1} 课 / ${curriculum.length} · ${lesson.time}</span><h2>${lesson.title}</h2><p><strong>先修自查　</strong>${lesson.requires}</p></header>
+      <section><h3>这节课要学会什么</h3><ul>${list(lesson.learn)}</ul></section>
+      ${lesson.id==='start'?'<section class="lesson-practice"></section>':''}
+      <section class="lesson-experiment"><h3>跟着做</h3><ol>${list(lesson.do)}</ol><div class="course-links"><a href="${colab}" target="_blank" rel="noopener">在线打开练习册 · 第 ${index+1} 节 ↗</a><a href="${notebook}" download>下载 Jupyter 笔记本 ↓</a></div></section>
+      <section class="checkpoint"><div><h3>本课交付</h3><p>${lesson.deliver}</p></div><div><h3>过关标准</h3><p>${lesson.pass}</p></div></section>
+      <section><h3>教材与资料</h3><ul>${sources.map(([label,url])=>`<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`).join('')}</ul>
+      ${ids.length?`<div class="course-links">${ids.map(id=>`<a href="#model/${id}">${models.get(id).name} ↗</a>`).join('')}</div>`:''}
+      ${lesson.id==='train'?'<div class="course-links"><a href="#lab?model=cnn">打开 CNN 实验室 →</a></div>':''}</section>
+      ${further?`<details class="frontier-reading"><summary>进阶研读 · ${further.label}能做什么研究？</summary><p>${further.frontier}</p><h4>可以怎样验证</h4><p>${further.measure}</p></details>`:''}
+      <div class="lesson-finish"><p>${lesson.next}</p><button class="button" data-complete></button></div>
+      <nav class="course-pagination"><a href="${index?href(curriculum[index-1].id):'#paths'}">← ${index?curriculum[index-1].name:'全部路径'}</a><a href="${index+1<curriculum.length?href(curriculum[index+1].id):'#lab'}">${index+1<curriculum.length?curriculum[index+1].name:'进入模型实验室'} →</a></nav>
+    </article></div>`;
+  if(lesson.id==='start')thresholdPractice(main.querySelector('.lesson-practice'));
+  const done=main.querySelector('[data-complete]');
+  function progress(){done.textContent=saved.has(lesson.id)?'✓ 已完成本课 · 撤销':'标记本课已完成';done.setAttribute('aria-pressed',String(saved.has(lesson.id)));main.querySelector('#course-count').textContent=`已完成 ${curriculum.filter(c=>saved.has(c.id)).length} / ${curriculum.length} 课`;main.querySelector('[aria-current="step"] .stage-mark').textContent=saved.has(lesson.id)?'✓':index+1;}
+  done.onclick=()=>{if(saved.has(lesson.id))saved.delete(lesson.id);else saved.add(lesson.id);try{localStorage.setItem(progressKey,JSON.stringify([...saved]));}catch{}progress();};
+  progress();
 }
