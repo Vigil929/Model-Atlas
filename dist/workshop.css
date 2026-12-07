@@ -1,0 +1,101 @@
+/* Shared reading and assembly surfaces */
+.workshop-panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); min-width:0; }
+.workshop-panel h2 { font-size:1.2rem; line-height:1.4; }
+.course-layout,.lab-layout { display:grid; grid-template-columns:minmax(180px,.34fr) minmax(0,1fr); gap:20px; align-items:start; }
+.course-menu,.lab-library { padding:20px; }
+.course-menu h2,.lab-library h2 { margin-bottom:8px; }
+.course-menu a { display:flex; align-items:center; gap:12px; min-height:48px; padding:8px 10px; margin-top:4px; border-radius:12px; font-weight:600; }
+.course-menu a:hover,.course-menu [aria-current] { background:var(--blue-soft); }
+.course-menu [aria-current] { color:var(--course-ink); }
+.stage-mark { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--surface-soft); color:var(--muted); font-size:.8rem; }
+[aria-current]>.stage-mark { background:var(--course-ink); color:var(--surface); }
+:root { --course-ink:#176e78; --course-wash:#ebf5f4; --lab-canvas:#f7f9fc; --lab-error:#a52632; }
+:root[data-theme=dark] { --course-ink:#86d7d5; --course-wash:#203739; --lab-canvas:#1f222a; --lab-error:#ffacb4; }
+.course-lesson { overflow:hidden; padding:clamp(20px,3.2vw,40px); }
+.lesson-heading { margin:calc(-1 * clamp(20px,3.2vw,40px)) calc(-1 * clamp(20px,3.2vw,40px)) 16px; padding:clamp(22px,3.2vw,40px); background:var(--course-wash); }
+.lesson-phase { color:var(--course-ink); font-size:.82rem; font-weight:700; }
+.lesson-heading h2 { font-size:clamp(1.45rem,2.4vw,2rem); margin:8px 0; letter-spacing:-.035em; }
+.course-lesson p { line-height:1.85; }
+.course-io { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; padding:14px 0 20px; border-bottom:1px solid var(--line); font-size:.93rem; }
+.course-io strong { color:var(--course-ink); }
+.course-io>span { color:var(--muted); font-size:1.25rem; }
+.course-lesson section { margin-top:24px; }
+.course-lesson h3 { font-size:1.1rem; margin-bottom:5px; }
+.course-lesson h4 { margin:12px 0 4px; font-size:.92rem; }
+.course-links,.lab-tools { display:flex; gap:6px; flex-wrap:wrap; }
+.course-links { margin-top:12px; }
+.course-links a,.lab-tools button { background:var(--surface-soft); border:1px solid var(--line); border-radius:9px; min-height:36px; padding:6px 10px; font-size:.83rem; }
+.course-links a:hover,.lab-tools button:not(:disabled):hover { border-color:var(--blue); }
+.lesson-experiment { background:var(--surface-soft); border-left:3px solid var(--course-ink); padding:16px 18px; border-radius:0 12px 12px 0; }
+.course-lesson ul { margin:6px 0; }
+.course-lesson li { padding:3px 0; }
+.course-lesson li a,.course-pagination a,.workshop-entry a { color:var(--course-ink); font-weight:600; }
+.course-lesson a:hover,.workshop-entry a:hover { text-decoration:underline; }
+.course-pagination { display:flex; justify-content:space-between; gap:8px; padding-top:18px; border-top:1px solid var(--line); margin-top:22px; }
+.workshop-entry { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; padding:16px 20px; margin:0 0 18px; background:var(--course-wash); border-radius:14px; }
+.workshop-entry strong { margin-right:auto; }
+.lab-library>p,.block-editor p,.input-title small,.lab-result>p { font-size:.86rem; color:var(--muted); }
+.lab-palette { display:grid; gap:8px; margin:16px 0; }
+.palette-block { display:flex; align-items:center; gap:10px; text-align:left; background:var(--surface-soft); border:1px solid var(--line); border-radius:11px; padding:10px; min-height:52px; width:100%; }
+.palette-block:hover { border-color:var(--block); }
+.palette-block i { width:7px; height:27px; background:var(--block); border-radius:4px; flex:none; }
+.palette-block span,.block-name { display:grid; }
+.palette-block strong { font-size:.9rem; }
+.palette-block small,.block-name small,.block-params,.lab-metrics small { font-size:.77rem; color:var(--muted); }
+.palette-block small { overflow-wrap:anywhere; }
+.palette-block b { margin-left:auto; color:var(--muted); }
+.tone-filter { --block:#4589dd; } .tone-activation { --block:#a47bcf; } .tone-reduce { --block:#39a695; } .tone-shape { --block:#d08d49; }
+.lab-work { display:grid; gap:16px; min-width:0; }
+.assembly { padding:clamp(14px,2.3vw,26px); background-color:var(--lab-canvas); background-image:radial-gradient(var(--line) 1px,transparent 1px); background-size:14px 14px; }
+.assembly-title,.input-title,.block-main,.block-shape,.block-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.assembly-title { flex-wrap:wrap; margin-bottom:16px; }
+.input-block,.network-block { background:var(--surface); border:1px solid var(--line); border-radius:13px; }
+.input-block { padding:14px 16px; }
+.input-title { justify-content:flex-start; flex-wrap:wrap; }
+.input-title h3 { font-size:1rem; }
+.lab-fields { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.lab-fields label { flex:1 1 68px; min-width:0; color:var(--muted); font-size:.78rem; display:grid; gap:4px; }
+.lab-fields input { width:100%; border:1px solid var(--line); border-radius:7px; min-height:36px; padding:4px 8px; color:var(--text); background:var(--surface-soft); font-variant-numeric:tabular-nums; }
+.lab-fields [aria-invalid=true],.network-block.invalid { border-color:var(--lab-error); }
+.lab-error,.network-block.invalid .tensor-line { color:var(--lab-error); }
+.lab-error:not(:empty) { font-size:.85rem; margin-top:8px; }
+.lab-chain { list-style:none; margin:0; padding:0; }
+.network-block { position:relative; margin-top:14px; padding:8px 12px 10px; border-left:5px solid var(--block); }
+.network-block::before { content:''; position:absolute; width:2px; height:14px; top:-15px; left:23px; background:var(--block); }
+.network-block.editing { box-shadow:0 0 0 1px var(--block); }
+.block-select { padding:2px 0; display:flex; gap:10px; align-items:center; min-height:42px; background:transparent; text-align:left; }
+.block-index { display:grid; place-items:center; min-width:26px; height:26px; border-radius:7px; background:var(--surface-soft); font:600 .8rem ui-monospace,monospace; }
+.block-name strong,.lab-metrics strong,.tensor-line { font-family:ui-monospace,Consolas,monospace; }
+.block-name strong { font-size:1rem; overflow-wrap:anywhere; }
+.block-tools { gap:3px; flex:none; }
+.block-tools button { width:32px; height:34px; border-radius:7px; background:var(--surface-soft); font-size:1rem; }
+.block-tools button:not(:disabled):hover { background:var(--blue-soft); }
+.block-shape { flex-wrap:wrap; margin-top:5px; }
+.tensor-line { font-size:.85rem; overflow-wrap:anywhere; }
+.block-editor { border-top:1px solid var(--line); padding-top:9px; margin-top:9px; }
+.lab-drop-end { padding:10px 8px; margin-top:14px; border:1px dashed var(--faint); text-align:center; border-radius:10px; font-size:.8rem; color:var(--muted); }
+.drop-before { outline:3px dashed var(--blue); outline-offset:3px; }
+.lab-result { padding:20px; }
+.lab-metrics { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:14px 0; }
+.lab-metrics>div { display:grid; border-left:3px solid var(--block,var(--blue)); padding-left:12px; }
+.lab-metrics strong { font-size:1.25rem; overflow-wrap:anywhere; }
+.lab-export { margin-top:14px; }
+.lab-export summary { cursor:pointer; color:var(--course-ink); font-weight:600; width:fit-content; padding:10px 0; }
+.lab-export pre { border-radius:10px; font-size:.8rem; padding:12px; margin:0; overflow:auto; background:var(--surface-soft); }
+.sidebar { overflow-y:auto; }
+@media(max-width:1000px) {
+  .lab-layout,.course-layout { grid-template-columns:minmax(0,1fr); }
+  .lab-palette { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .course-menu { display:flex; gap:4px; flex-wrap:wrap; align-items:center; }
+  .course-menu h2 { width:100%; }
+  .course-menu a { margin:0; }
+}
+@media(max-width:600px) {
+  .lab-palette { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .course-menu,.lab-library,.lab-result { padding:15px; }
+  .course-menu a { font-size:.87rem; padding:6px 8px; gap:5px; }
+  .course-io { gap:8px; font-size:.84rem; }
+  .block-tools button { width:34px; height:44px; }
+  .lab-tools button,.lab-fields input { min-height:44px; }
+  .input-title { justify-content:space-between; }
+}

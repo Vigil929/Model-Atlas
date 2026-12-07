@@ -1,0 +1,193 @@
+import {inputFields, blocks, makeBlock, example, analyze, toPython} from './cnn.js';
+
+const storageKey = 'atlas-cnn-draft-v1';
+let sessionDraft;
+const format = shape => shape.join(' × ');
+const count = n => n.toLocaleString('zh-CN');
+
+function restore() {
+  if (sessionDraft) return sessionDraft;
+  try {
+    const data = JSON.parse(localStorage.getItem(storageKey));
+    if (data?.input && typeof data.input === 'object' && !Array.isArray(data.input) && Array.isArray(data.layers) && data.layers.every(layer => Object.hasOwn(blocks,layer?.type))) return data;
+  } catch { /* The editor also works in a memory-only session. */ }
+  return example();
+}
+
+function numberFields(specs, values, scope) {
+  return Object.entries(specs || {}).map(([key,[label,min,max]]) => `<label>${label}
+    <input type="number" data-field="${key}" data-scope="${scope}" step="1" min="${min}" max="${max}" required value="${Number.isFinite(values[key]) ? values[key] : ''}"></label>`).join('');
+}
+
+export function renderLab(main) {
+  let draft = restore();
+  let selected = draft.layers.length ? 0 : -1;
+  let undo;
+  main.innerHTML = `
+    <header class="page-heading"><div><h1>模型实验室</h1>
+      <p>把网络层拼成一个 CNN，沿着数据流查看特征尺寸与可训练参数。</p></div>
+      <a class="button" href="#lab" target="_blank" rel="noopener">独立窗口打开 ↗</a></header>
+    <div class="lab-layout">
+      <aside class="lab-library workshop-panel"><h2>模块库</h2><p>点击追加到末尾，或拖到指定层前。</p>
+        <div class="lab-palette">${Object.entries(blocks).map(([type,b]) => `<button draggable="true" data-add="${type}" class="palette-block tone-${b.group}" title="${b.hint}"><i aria-hidden="true"></i><span><strong>${b.label}</strong><small>${b.name}</small></span><b aria-hidden="true">+</b></button>`).join('')}</div>
+        <a class="text-link" href="#model/cnn">阅读 CNN 原理 ↗</a>
+      </aside>
+      <div class="lab-work">
+        <section class="workshop-panel assembly"><header class="assembly-title"><h2>网络结构</h2>
+          <div class="lab-tools"><button data-act="blank">从空白开始</button><button data-act="example">载入 CNN 示例</button><button data-act="undo" disabled>撤销操作</button></div></header>
+          <div class="input-block"><div class="input-title"><h3>输入图像</h3><small>每个样本 · C × H × W</small></div><div class="lab-fields" id="lab-input"></div><p class="lab-error" id="input-error"></p></div>
+          <ol class="lab-chain" id="lab-chain" aria-label="按执行顺序排列的网络层"></ol>
+          <div class="lab-drop-end" data-end>从模块库添加，或拖到这里追加一层</div>
+        </section>
+        <section class="workshop-panel lab-result"><h2>组装结果</h2>
+          <div class="lab-metrics" aria-live="polite"><div><small>输出形状（单样本）</small><strong id="lab-output"></strong></div><div><small>可训练参数</small><strong id="lab-params"></strong></div></div>
+          <p id="lab-status" role="status"></p>
+          <div class="lab-export"><button class="button primary" data-act="export">下载 PyTorch 模型 (.py)</button>
+          <details id="lab-source"><summary>查看代码</summary><pre><code></code></pre></details></div>
+        </section>
+      </div>
+    </div>`;
+  const host = main.querySelector('.lab-layout');
+  const find = s => host.querySelector(s);
+  const chain = find('#lab-chain');
+  let drag = null;
+  function persist() {
+    sessionDraft = draft;
+    try { localStorage.setItem(storageKey, JSON.stringify(draft)); } catch { /* Keep sessionDraft. */ }
+  }
+  function refresh() {
+    const result = analyze(draft);
+    find('#input-error').textContent = result.inputError;
+    for (const input of host.querySelectorAll('input')) input.setAttribute('aria-invalid', String(!input.validity.valid));
+    result.rows.forEach((row,i) => {
+      const node = chain.children[i];
+      node.classList.toggle('invalid', Boolean(row.error));
+      node.querySelector('.tensor-line').textContent = row.shape
+        ? `${format(row.input)} → ${format(row.shape)}` : row.error || '等待上游尺寸修正';
+      node.querySelector('.block-params').textContent = row.shape ? count(row.params) + ' 参数' : '';
+    });
+    find('#lab-output').textContent = result.ready ? format(result.shape) : '—';
+    find('#lab-params').textContent = result.ready ? count(result.total) : '—';
+    const badIndex = result.rows.findIndex(row => row.error);
+    find('#lab-status').textContent = result.inputError ? '请修正输入图像尺寸。' : badIndex >= 0
+      ? `第 ${badIndex+1} 层需要调整。${result.rows[badIndex].error}`
+      : result.ready ? `${draft.layers.length} 层已连通。导出的模型保留批次维 N。`
+      : '选择一个模块，开始搭建网络。';
+    find('[data-act="export"]').disabled = !result.ready;
+    find('#lab-source code').textContent = result.ready ? toPython(draft,result) : '完成有效连接后可查看模型代码。';
+    find('[data-act="undo"]').disabled = !undo;
+  }
+  function draw() {
+    find('#lab-input').innerHTML = numberFields(inputFields,draft.input,'input');
+    chain.innerHTML = draft.layers.map((layer,i) => {
+      const b = blocks[layer.type];
+      const active = i === selected;
+      return `<li class="network-block tone-${b.group}${active ? ' editing' : ''}" data-row="${i}">
+        <div class="block-main"><button class="block-select" draggable="true" data-edit="${i}" aria-controls="layer-editor-${i}" aria-expanded="${active}">
+          <span class="block-index">${i+1}</span><span class="block-name"><strong>${b.name}</strong><small>${b.label}</small></span></button>
+          <div class="block-tools">${[['up','↑','上移',i===0],['down','↓','下移',i===draft.layers.length-1],['remove','×','移除',false]].map(([act,char,label,disabled]) => `<button data-act="${act}" data-i="${i}" aria-label="${label}第 ${i+1} 层 ${b.name}" title="${label}" ${disabled?'disabled':''}>${char}</button>`).join('')}</div></div>
+        <div class="block-shape"><span class="tensor-line"></span><small class="block-params"></small></div>
+        <div id="layer-editor-${i}" class="block-editor" ${active?'':'hidden'}><p>${b.hint}</p>${b.fields ? `<div class="lab-fields">${numberFields(b.fields,layer,i)}</div>` : ''}</div>
+      </li>`;
+    }).join('');
+    refresh();
+  }
+  function remember() {
+    undo = {draft:structuredClone(draft),selected};
+  }
+  function edited() {
+    draw();
+    persist();
+    if (selected >= 0) chain.querySelector(`[data-edit="${selected}"]`)?.focus({preventScroll:true});
+  }
+  function insert(type,index) {
+    remember();
+    draft.layers.splice(index,0,makeBlock(type));
+    selected = index;
+    edited();
+  }
+  function move(from,to) {
+    if (from === to) return;
+    remember();
+    const [layer] = draft.layers.splice(from,1);
+    draft.layers.splice(to,0,layer);
+    selected = to;
+    edited();
+  }
+  host.addEventListener('focusin', event => {
+    if (event.target.matches('input[data-field]')) event.target.dataset.initial = event.target.value;
+  });
+  host.addEventListener('input', event => {
+    const input = event.target;
+    if (!input.matches('input[data-field]')) return;
+    if ('initial' in input.dataset) { remember(); delete input.dataset.initial; }
+    const target = input.dataset.scope === 'input' ? draft.input : draft.layers[Number(input.dataset.scope)];
+    target[input.dataset.field] = input.value === '' ? null : input.valueAsNumber;
+    refresh();
+    persist();
+  });
+  host.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.add) { insert(button.dataset.add, draft.layers.length); return; }
+    if (button.hasAttribute('data-edit')) {
+      const index = Number(button.dataset.edit);
+      selected = selected === index ? -1 : index;
+      draw();
+      chain.querySelector(`[data-edit="${index}"]`).focus({preventScroll:true});
+      return;
+    }
+    const i = Number(button.dataset.i);
+    switch (button.dataset.act) {
+      case 'up': move(i,i-1); break;
+      case 'down': move(i,i+1); break;
+      case 'remove':
+        remember(); draft.layers.splice(i,1);
+        selected = Math.min(i,draft.layers.length-1); edited();
+        if (selected < 0) find('[data-add]').focus({preventScroll:true});
+        break;
+      case 'example':
+      case 'blank':
+        remember(); draft = example();
+        if (button.dataset.act === 'blank') draft.layers = [];
+        selected = draft.layers.length ? 0 : -1; edited(); break;
+      case 'undo':
+        if (undo) { draft = undo.draft; selected = undo.selected; undo = null; edited(); }
+        break;
+      case 'export': {
+        const code = toPython(draft);
+        if (!code) break;
+        const url = URL.createObjectURL(new Blob([code],{type:'text/plain;charset=utf-8'}));
+        const a = document.createElement('a'); a.href = url; a.download = 'atlas_cnn.py'; a.click();
+        setTimeout(() => URL.revokeObjectURL(url),1000); break;
+      }
+    }
+  });
+  function clearDrop() { host.querySelector('.drop-before')?.classList.remove('drop-before'); }
+  host.addEventListener('dragstart', event => {
+    const source = event.target.closest('[data-add],[data-edit]');
+    if (!source) return;
+    drag = source.dataset.add ? {type:source.dataset.add} : {from:Number(source.dataset.edit)};
+    event.dataTransfer.effectAllowed = drag.type ? 'copy' : 'move';
+    event.dataTransfer.setData('text/plain',source.textContent.trim());
+  });
+  host.addEventListener('dragover', event => {
+    const target = event.target.closest('[data-row],[data-end]');
+    if (!drag || !target) { clearDrop(); return; }
+    event.preventDefault();
+    event.dataTransfer.dropEffect = drag.type ? 'copy' : 'move';
+    clearDrop(); target.classList.add('drop-before');
+  });
+  host.addEventListener('drop', event => {
+    const target = event.target.closest('[data-row],[data-end]');
+    if (!drag || !target) return;
+    event.preventDefault();
+    const before = target.hasAttribute('data-row') ? Number(target.dataset.row) : draft.layers.length;
+    clearDrop();
+    if (drag.type) insert(drag.type,before);
+    else move(drag.from, before > drag.from ? before-1 : before);
+    drag = null;
+  });
+  host.addEventListener('dragend', () => { drag = null; clearDrop(); });
+  draw();
+}

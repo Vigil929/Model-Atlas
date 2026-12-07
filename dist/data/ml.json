@@ -2970,5 +2970,99 @@
     },
     "figureNote": "",
     "collection": "q1-verified"
+  },
+  {
+    "id": "3dgs",
+    "name": "3D Gaussian Splatting",
+    "fullName": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+    "category": "ml",
+    "family": "三维场景表示",
+    "year": 2023,
+    "level": "进阶",
+    "tags": [
+      "3DGS",
+      "三维高斯泼溅",
+      "3D",
+      "显式辐射场"
+    ],
+    "summary": "用可优化的三维高斯表示场景，并将高斯投影到图像平面合成新视角。",
+    "overview": "原始 3DGS 以显式高斯基元拟合静态场景，主要学习对象是各基元的位置、外形、透明度和颜色系数。它适合与隐式 NeRF 对读，比较场景存储与渲染成本。[1][2]",
+    "mechanism": "从相机标定阶段恢复的稀疏点初始化高斯。优化过程中依据梯度和尺度增密或裁剪基元，再将各向异性高斯投影并按深度混合，与训练图像对齐。[1]",
+    "architecture": [
+      {
+        "name": "初始化",
+        "description": "使用稀疏场景点初始化高斯中心。"
+      },
+      {
+        "name": "优化与密度控制",
+        "description": "更新高斯参数，分裂、复制或移除基元。"
+      },
+      {
+        "name": "可微光栅化",
+        "description": "把可见高斯投到像平面并混合，生成目标视图。"
+      }
+    ],
+    "strengths": [
+      "训练后可高效切换视角",
+      "显式基元便于筛选和编辑",
+      "可把更多基元分配到细节密集的区域"
+    ],
+    "limitations": [
+      "基元数量增加会占用更多显存",
+      "静态假设限制移动物体的重建",
+      "高质量渲染仍可能伴随深度误差"
+    ],
+    "useCases": [
+      "机器人场景回放",
+      "静态桌面的新视角合成",
+      "同场景下比较画质、存储和帧率"
+    ],
+    "inputs": "有重叠视野的标定照片和初始稀疏点",
+    "outputs": "场景高斯参数及新视角图像",
+    "complexity": "高",
+    "dataNeed": "需要覆盖目标场景的多视角观测。",
+    "related": [
+      "nerf",
+      "4d-gs"
+    ],
+    "capabilities": [
+      "computer-vision"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+        "authors": "Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, George Drettakis",
+        "year": 2023,
+        "venue": "ACM Transactions on Graphics",
+        "url": "https://doi.org/10.1145/3592433",
+        "pdfUrl": "https://arxiv.org/pdf/2308.04079",
+        "publicationType": "已发表"
+      },
+      {
+        "id": 2,
+        "title": "A Survey on 3D Gaussian Splatting",
+        "authors": "Guikun Chen, Wenguan Wang",
+        "year": 2026,
+        "venue": "ACM Computing Surveys",
+        "url": "https://doi.org/10.1145/3807511",
+        "publicationType": "已发表",
+        "doi": "10.1145/3807511",
+        "journalKey": "acm-computing-surveys",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      }
+    ],
+    "figure": null,
+    "figureNote": "可从原始论文查看作者给出的结构与实验图。本站暂未收录该条目的 Q1 期刊配图。",
+    "collection": "q1-verified"
   }
 ]

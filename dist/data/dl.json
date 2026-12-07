@@ -6619,5 +6619,492 @@
     },
     "figureNote": "该面板是 μSAM 的工作流程，而非逐层网络结构图。它来自 Nature Methods 正式 PDF 第 2 页；不能冒充原始 SAM 论文配图。",
     "collection": "q1-verified"
+  },
+  {
+    "id": "pointnet",
+    "name": "PointNet",
+    "fullName": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation",
+    "category": "dl",
+    "family": "点云网络",
+    "year": 2017,
+    "level": "进阶",
+    "tags": [
+      "点云",
+      "三维视觉",
+      "3D",
+      "点集分割"
+    ],
+    "summary": "用共享的逐点网络和最大池化，从无序点集识别物体或标出每个点的类别。",
+    "overview": "点云中的点可以任意换序。PointNet 直接读取坐标，分类时为整个点集输出标签，分割时为各点输出标签。[1] 点云综述将它列为直接在点上学习的代表架构。[2]",
+    "mechanism": "共享多层感知机分别处理每个点，对称的最大池化聚合全局特征。分割分支把全局特征拼回逐点特征，恢复逐点预测所需的上下文。[1]",
+    "architecture": [
+      {
+        "name": "共享编码",
+        "description": "对每个点使用相同的可学习变换。"
+      },
+      {
+        "name": "对称聚合",
+        "description": "沿点的维度取最大值，得到与点顺序无关的全局描述。"
+      },
+      {
+        "name": "任务头",
+        "description": "分类头读取全局向量，分割头同时读取局部与全局特征。"
+      }
+    ],
+    "strengths": [
+      "可直接读取不规则点集",
+      "交换点的顺序仍能得到相同的分类结果",
+      "同一编码思路支持分类与逐点输出"
+    ],
+    "limitations": [
+      "对细粒度局部邻域的建模较弱",
+      "传感器噪声会影响输入坐标",
+      "严重遮挡时点云只能描述可见表面"
+    ],
+    "useCases": [
+      "三维物体分类",
+      "桌面点云语义分割",
+      "比较点集与体素编码器"
+    ],
+    "inputs": "N 个三维坐标，可含附加点特征",
+    "outputs": "整体类别或逐点类别",
+    "complexity": "中",
+    "dataNeed": "需要带物体或逐点标签的点云。",
+    "related": [
+      "mlp",
+      "nerf"
+    ],
+    "capabilities": [
+      "computer-vision"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation",
+        "authors": "Charles R. Qi, Hao Su, Kaichun Mo, Leonidas J. Guibas",
+        "year": 2017,
+        "venue": "CVPR",
+        "url": "https://openaccess.thecvf.com/content_cvpr_2017/html/Qi_PointNet_Deep_Learning_CVPR_2017_paper.html",
+        "pdfUrl": "https://arxiv.org/pdf/1612.00593",
+        "publicationType": "已发表"
+      },
+      {
+        "id": 2,
+        "title": "Deep Learning for 3D Point Clouds: A Survey",
+        "authors": "Yulan Guo, Hanyun Wang, Qingyong Hu, Hao Liu, Li Liu, Mohammed Bennamoun",
+        "year": 2021,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "url": "https://doi.org/10.1109/TPAMI.2020.3005434",
+        "publicationType": "已发表",
+        "doi": "10.1109/TPAMI.2020.3005434",
+        "journalKey": "tpami",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      }
+    ],
+    "figure": null,
+    "figureNote": "可从原始论文查看作者给出的结构与实验图。本站暂未收录该条目的 Q1 期刊配图。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "nerf",
+    "name": "NeRF",
+    "fullName": "Neural Radiance Fields",
+    "category": "dl",
+    "family": "三维场景表示",
+    "year": 2020,
+    "level": "进阶",
+    "tags": [
+      "辐射场",
+      "3D",
+      "新视角合成",
+      "多视图"
+    ],
+    "summary": "给定多张相机位姿已知的照片，学习一个可从新视角渲染的连续场景。",
+    "overview": "NeRF 用一个场景专属网络描述静态场景。给出三维位置和观察方向后，网络返回体密度和颜色，沿光线积分即可生成未拍摄视角的图像。[1] 它也为比较隐式辐射场与显式高斯表示提供了基线。[2]",
+    "mechanism": "位置编码让网络表达较高频的几何与外观变化。密度只依赖位置，颜色还依赖视角。通过体渲染将采样点合成为像素，用渲染图与训练图像之间的误差更新网络。[1]",
+    "architecture": [
+      {
+        "name": "发射相机射线",
+        "description": "从标定相机的每个像素向场景采样。"
+      },
+      {
+        "name": "查询辐射场",
+        "description": "用多层感知机估计各采样点的体密度和颜色。"
+      },
+      {
+        "name": "体渲染",
+        "description": "按透射率加权合成颜色，再与已知像素比较。"
+      }
+    ],
+    "strengths": [
+      "连续表示可在新视角查询",
+      "可学习依赖观察方向的外观",
+      "多视图照片即可提供重建监督"
+    ],
+    "limitations": [
+      "原始方法需逐场景优化",
+      "每条射线多次查询使渲染开销较高",
+      "密度场直接用于碰撞检测需要额外几何验证"
+    ],
+    "useCases": [
+      "桌面静态场景重建",
+      "比较抓取台不同相机视角",
+      "评估保留视角的渲染误差"
+    ],
+    "inputs": "多视角 RGB 照片、相机内参与位姿",
+    "outputs": "给定相机视角的渲染图像",
+    "complexity": "高",
+    "dataNeed": "同一静态场景中具有重叠视野的多张标定位姿照片。",
+    "related": [
+      "3dgs",
+      "pointnet",
+      "mlp"
+    ],
+    "capabilities": [
+      "computer-vision"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+        "authors": "Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi, Ren Ng",
+        "year": 2020,
+        "venue": "ECCV",
+        "url": "https://doi.org/10.1007/978-3-030-58452-8_24",
+        "pdfUrl": "https://arxiv.org/pdf/2003.08934",
+        "publicationType": "已发表"
+      },
+      {
+        "id": 2,
+        "title": "A Survey on 3D Gaussian Splatting",
+        "authors": "Guikun Chen, Wenguan Wang",
+        "year": 2026,
+        "venue": "ACM Computing Surveys",
+        "url": "https://doi.org/10.1145/3807511",
+        "publicationType": "已发表",
+        "doi": "10.1145/3807511",
+        "journalKey": "acm-computing-surveys",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      }
+    ],
+    "figure": null,
+    "figureNote": "可从原始论文查看作者给出的结构与实验图。本站暂未收录该条目的 Q1 期刊配图。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "4d-gs",
+    "name": "4D-GS",
+    "fullName": "4D Gaussian Splatting for Real-Time Dynamic Scene Rendering",
+    "category": "dl",
+    "family": "动态场景表示",
+    "year": 2024,
+    "level": "前沿",
+    "tags": [
+      "4DGS",
+      "动态重建",
+      "时空视觉",
+      "4D",
+      "三维高斯"
+    ],
+    "summary": "用共享三维高斯和随时间变化的形变场重建动态场景。",
+    "overview": "Wu 等人的 4D-GS 把时间引入三维高斯场景，可查询给定时间和视角的图像。[1] 动态重建综述将它与其他时空高斯方法分别比较。[2]",
+    "mechanism": "从规范空间中的三维高斯出发，使用分解的时空特征平面编码位置与时间，再由轻量网络预测高斯的位置、旋转和尺度变化。最后用变形后的高斯渲染图像。[1]",
+    "architecture": [
+      {
+        "name": "规范高斯",
+        "description": "多帧共享一组三维基元。"
+      },
+      {
+        "name": "时空形变",
+        "description": "对位置和时间查询特征，估计各高斯的形变。"
+      },
+      {
+        "name": "动态渲染",
+        "description": "在指定时刻投影高斯，拟合对应观察图像。"
+      }
+    ],
+    "strengths": [
+      "跨帧共享场景参数",
+      "可同时改变渲染视角和时间",
+      "显式高斯支持较快的动态回放"
+    ],
+    "limitations": [
+      "遮挡使不可见部分的形变难以确定",
+      "快速复杂运动可能产生模糊或错位",
+      "对新施加动作的响应需要另建动力学模型"
+    ],
+    "useCases": [
+      "动态操作过程回放",
+      "观察夹取时的可见物体运动",
+      "研究不同时间和视角下的重建误差"
+    ],
+    "inputs": "动态场景图像、时间戳和相机参数",
+    "outputs": "指定时刻与视角的渲染图像",
+    "complexity": "高",
+    "dataNeed": "需具有时间对应关系的动态观测，视角覆盖影响重建结果。",
+    "related": [
+      "3dgs",
+      "nerf"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "time-series"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "4D Gaussian Splatting for Real-Time Dynamic Scene Rendering",
+        "authors": "Guanjun Wu, Taoran Yi, Jiemin Fang, Lingxi Xie, Xiaopeng Zhang, Wei Wei, Wenyu Liu, Qi Tian, Xinggang Wang",
+        "year": 2024,
+        "venue": "CVPR",
+        "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Wu_4D_Gaussian_Splatting_for_Real-Time_Dynamic_Scene_Rendering_CVPR_2024_paper.html",
+        "pdfUrl": "https://arxiv.org/pdf/2310.08528",
+        "publicationType": "已发表"
+      },
+      {
+        "id": 2,
+        "title": "A Survey on 3D Gaussian Splatting",
+        "authors": "Guikun Chen, Wenguan Wang",
+        "year": 2026,
+        "venue": "ACM Computing Surveys",
+        "url": "https://doi.org/10.1145/3807511",
+        "publicationType": "已发表",
+        "doi": "10.1145/3807511",
+        "journalKey": "acm-computing-surveys",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, THEORY & METHODS",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6181&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      }
+    ],
+    "figure": null,
+    "figureNote": "可从原始论文查看作者给出的结构与实验图。本站暂未收录该条目的 Q1 期刊配图。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "diffusion-policy",
+    "name": "Diffusion Policy",
+    "fullName": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+    "category": "dl",
+    "family": "视觉运动策略",
+    "year": 2023,
+    "level": "进阶",
+    "tags": [
+      "模仿学习",
+      "动作扩散",
+      "具身智能",
+      "机器人操作"
+    ],
+    "summary": "把视觉观测作为条件，通过去噪生成一段连续动作，再按新观测重新规划。",
+    "overview": "Diffusion Policy 从演示中学习动作序列的条件分布。相似画面可能对应不同的合理动作，例如绕杯子左侧或右侧接近。[1] 期刊扩展给出了更完整的任务和设计比较。[2]",
+    "mechanism": "将演示动作块加噪，训练网络在观测条件下预测噪声。执行时从噪声开始迭代去噪，只执行预测动作的一部分，再读取新观测重复规划。[1][2]",
+    "architecture": [
+      {
+        "name": "观测编码",
+        "description": "把最近的图像与可用机器人状态编码成条件特征。"
+      },
+      {
+        "name": "动作块去噪",
+        "description": "反复更新整段候选连续动作。"
+      },
+      {
+        "name": "滚动执行",
+        "description": "执行前若干步后，再根据新观测生成动作。"
+      }
+    ],
+    "strengths": [
+      "适合连续多维控制",
+      "可表达多种可行动作模式",
+      "动作块让相邻控制步保持连贯"
+    ],
+    "limitations": [
+      "迭代采样引入控制延迟",
+      "示范覆盖不足时恢复动作较弱",
+      "更换机器人需对齐坐标系与动作范围"
+    ],
+    "useCases": [
+      "基于相机的桌面推物",
+      "从操作演示学习抓放策略",
+      "对比动作块长度与控制频率"
+    ],
+    "inputs": "最近的视觉观测、可选本体状态和初始噪声",
+    "outputs": "未来一段连续动作",
+    "complexity": "高",
+    "dataNeed": "需要观测与动作时间对齐的成功演示，并用闭环任务验证。",
+    "related": [
+      "ddpm",
+      "openvla"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "generative-modeling"
+    ],
+    "paradigms": [],
+    "references": [
+      {
+        "id": 1,
+        "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+        "authors": "Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau, Benjamin Burchfiel, Shuran Song",
+        "year": 2023,
+        "venue": "Robotics: Science and Systems",
+        "url": "https://www.roboticsproceedings.org/rss19/p026.html",
+        "pdfUrl": "https://arxiv.org/pdf/2303.04137",
+        "publicationType": "已发表"
+      },
+      {
+        "id": 2,
+        "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+        "authors": "Cheng Chi, Zhenjia Xu, Siyuan Feng, et al.",
+        "year": 2024,
+        "venue": "The International Journal of Robotics Research（在线发表）",
+        "url": "https://doi.org/10.1177/02783649241273668",
+        "publicationType": "已发表"
+      },
+      {
+        "id": 3,
+        "title": "A Survey on Vision-Language-Action Models for Embodied AI",
+        "authors": "Yueen Ma, Zixing Song, Yuzheng Zhuang, Jianye Hao, Irwin King",
+        "year": 2026,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "url": "https://doi.org/10.1109/TNNLS.2025.3650584",
+        "publicationType": "已发表",
+        "doi": "10.1109/TNNLS.2025.3650584",
+        "journalKey": "tnnls",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      }
+    ],
+    "figure": null,
+    "figureNote": "可从原始论文查看作者给出的结构与实验图。本站暂未收录该条目的 Q1 期刊配图。",
+    "collection": "q1-verified"
+  },
+  {
+    "id": "openvla",
+    "name": "OpenVLA",
+    "fullName": "OpenVLA: An Open-Source Vision-Language-Action Model",
+    "category": "dl",
+    "family": "视觉运动策略",
+    "year": 2024,
+    "level": "前沿",
+    "tags": [
+      "VLA",
+      "视觉语言动作",
+      "具身智能",
+      "语言条件控制"
+    ],
+    "summary": "把图像和语言指令映射为离散动作词元，再解码为连续机器人指令。",
+    "overview": "OpenVLA 把视觉语言预训练与机器人演示结合。相同图像配上不同指令，策略需要选中不同对象或完成不同动作。原始模型可通过下游演示微调到具体设置。[1]",
+    "mechanism": "融合 DINOv2 和 SigLIP 图像特征，将视觉表示投影到语言模型的输入空间。对连续动作的各维分箱并映射到词元，用下一个词元预测目标训练策略，部署时按相应数据集统计量还原动作。[1]",
+    "architecture": [
+      {
+        "name": "图像与指令",
+        "description": "并行提取视觉特征，结合自然语言任务输入。"
+      },
+      {
+        "name": "动作词元",
+        "description": "自回归预测各动作维度的离散表示。"
+      },
+      {
+        "name": "动作解码",
+        "description": "恢复连续控制量并在下一次观测后继续推理。"
+      }
+    ],
+    "strengths": [
+      "可用语言指定目标和行为",
+      "可复用视觉与语言预训练",
+      "开放权重便于研究下游适配"
+    ],
+    "limitations": [
+      "自回归解码限制控制频率",
+      "离散化引入控制精度取舍",
+      "跨平台执行依赖动作定义和标定"
+    ],
+    "useCases": [
+      "比较换指令时的目标选择",
+      "用演示适配新桌面任务",
+      "测试陌生背景下的抓放泛化"
+    ],
+    "inputs": "相机 RGB 观测与自然语言指令",
+    "outputs": "解码后的末端执行器与夹爪动作",
+    "complexity": "高",
+    "dataNeed": "预训练依赖大规模配对数据，适配需覆盖目标机器人的演示。",
+    "related": [
+      "diffusion-policy",
+      "dinov2",
+      "transformer"
+    ],
+    "capabilities": [
+      "computer-vision",
+      "multimodal-learning"
+    ],
+    "paradigms": [
+      "transfer-learning"
+    ],
+    "references": [
+      {
+        "id": 1,
+        "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+        "authors": "Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti, et al.",
+        "year": 2025,
+        "venue": "CoRL 2024 · PMLR 270（2025 年出版）",
+        "url": "https://proceedings.mlr.press/v270/kim25c.html",
+        "pdfUrl": "https://arxiv.org/pdf/2406.09246",
+        "publicationType": "已发表"
+      },
+      {
+        "id": 2,
+        "title": "A Survey on Vision-Language-Action Models for Embodied AI",
+        "authors": "Yueen Ma, Zixing Song, Yuzheng Zhuang, Jianye Hao, Irwin King",
+        "year": 2026,
+        "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+        "url": "https://doi.org/10.1109/TNNLS.2025.3650584",
+        "publicationType": "已发表",
+        "doi": "10.1109/TNNLS.2025.3650584",
+        "journalKey": "tnnls",
+        "jcr": {
+          "quartile": "Q1",
+          "year": 2024,
+          "releaseYear": 2025,
+          "category": "COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE",
+          "sourceUrl": "https://kniznica.umb.sk/app/cmsSiteBoxAttachment.php?ID=6175&cmsDataID=0",
+          "sourceLabel": "Clarivate JCR 导出，Matej Bel 大学图书馆",
+          "verified": true
+        }
+      }
+    ],
+    "figure": null,
+    "figureNote": "可从原始论文查看作者给出的结构与实验图。本站暂未收录该条目的 Q1 期刊配图。",
+    "collection": "q1-verified"
   }
 ]
