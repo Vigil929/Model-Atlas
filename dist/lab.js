@@ -1,4 +1,5 @@
 import {readImported,saveImported} from './import-network.js';
+import {attentionTypes,isAttention,attentionRole,keyValueHeads,replaceAttention,expandTransformerLayer} from './attention.js';
 import {networkParts} from './module-parts.js';
 import {specsFor, blocks, makeBlock, example, analyze, toPython} from './cnn.js';
 
@@ -12,7 +13,7 @@ function restore(id,storageKey) {
   if (sessions.has(storageKey)) return sessions.get(storageKey);
   try {
     const data = JSON.parse(localStorage.getItem(storageKey));
-    if (data?.input && typeof data.input === 'object' && !Array.isArray(data.input) && Array.isArray(data.layers) && data.layers.every(layer => Object.hasOwn(blocks,layer?.type))) return {...data,layers:data.layers.map(l=>({...makeBlock(l.type),...l}))};
+    if (data?.input && typeof data.input === 'object' && !Array.isArray(data.input) && Array.isArray(data.layers) && data.layers.every(layer => Object.hasOwn(blocks,layer?.type))) return {...data,layers:data.layers.flatMap(l=>expandTransformerLayer({...makeBlock(l.type),...l},makeBlock))};
   } catch { /* The editor also works in a memory-only session. */ }
   return example(id);
 }
@@ -48,17 +49,24 @@ export function renderLab(main,model,models,view) {
   const storageKey=id==='cnn'?'atlas-cnn-draft-v1':'atlas-network-v1-'+id;
   let draft = imported?structuredClone(imported.draft):restore(id,storageKey);
   const imageTypes=['conv','relu','gelu','silu','norm','pool','gap','flatten','linear','dropout'];
-  const types=[...new Set([...baseline.layers.map(l=>l.type),
+  const attentionLab=!imported&&['transformer','vit'].includes(id);
+  const types=[...new Set([...(attentionLab?attentionTypes:[]),...baseline.layers.map(l=>l.type),
     ...(id==='pointnet'?['pointmean','pointmax']:[]),
     ...(['rnn','gru','lstm'].includes(id)?['rnn','gru','lstm']:[]),
     ...(baseline.input.kind?['relu','gelu','silu','linear','dropout']:imageTypes)])];
-  let selected = draft.layers.length ? 0 : -1;
+  const requestedRole=['self','causal','cross'].indexOf(new URLSearchParams(location.hash.split('?')[1]).get('attention'));
+  const linkedSlot=attentionLab&&requestedRole>=0?draft.layers.findIndex(l=>isAttention(l.type)&&l.role===requestedRole):-1;
+  let selected = attentionLab?linkedSlot:draft.layers.length?0:-1;
+  const pairedAt=i=>draft.input.kind==='pair'&&draft.layers.slice(0,i).every(l=>l.type!=='targetSequence');
+  const blockTitle=(l,i)=>isAttention(l.type)?attentionRole(l,pairedAt(i)):l.type==='ffn'&&pairedAt(i)?(l.target?'解码器 FFN':'编码器 FFN'):blocks[l.type].name;
+  const paletteTile=type=>{const b=blocks[type];return `<button draggable="true" data-add="${type}" class="palette-block tone-${b.group}" title="${b.hint}">${unitIcon(b.group,b.label)}<span><strong>${b.label}</strong><small>${b.name}</small></span><b aria-hidden="true">+</b></button>`;};
   let undo;
   main.innerHTML = (imported?`<a class="detail-back" href="#lab?model=${id}&amp;view=code">← 返回代码结构</a><header class="studio-header"><div><p class="studio-family">模型实验室</p><h1>导入的顺序网络</h1><p>基线来自你粘贴的代码。修改积木后可以导出新的 PyTorch 定义。</p></div></header>`:studioHeader(model,models,presetNotes[id]))+`
     <div class="lab-layout">
-      <aside class="lab-library workshop-panel"><h2>模块库</h2><p>点击追加到末尾，或拖到指定层前。</p>
-        <div class="lab-palette">${types.map(type=>[type,blocks[type]]).map(([type,b]) => `<button draggable="true" data-add="${type}" class="palette-block tone-${b.group}" title="${b.hint}">${unitIcon(b.group,b.label)}<span><strong>${b.label}</strong><small>${b.name}</small></span><b aria-hidden="true">+</b></button>`).join('')}</div>
-        <a class="text-link" href="#model/${id}">阅读 ${escapeText(model.name)} 原理 ↗</a>
+      <aside class="lab-library workshop-panel">${attentionLab?`<details class="attention-library" ${matchMedia('(min-width:1001px)').matches?'open':''}><summary>模块库 · 注意力与网络层</summary>`:'<h2>模块库</h2>'}<p>${attentionLab?'拖到「替换注意力」可以换掉该处机制。点击积木则追加到末尾。':'点击追加到末尾，或拖到指定层前。'}</p>
+        ${attentionLab?`<h3 class="palette-heading">注意力</h3><div class="lab-palette">${attentionTypes.map(paletteTile).join('')}</div><h3 class="palette-heading">网络层与张量操作</h3>`:''}
+        <div class="lab-palette">${types.filter(t=>!attentionLab||!isAttention(t)).map(paletteTile).join('')}</div>
+        <a class="text-link" href="#model/${id}">阅读 ${escapeText(model.name)} 原理 ↗</a>${attentionLab?'</details>':''}
       </aside>
       <div class="lab-work">
         <section class="workshop-panel assembly"><header class="assembly-title"><h2>网络结构</h2>
@@ -92,11 +100,19 @@ export function renderLab(main,model,models,view) {
     for (const input of host.querySelectorAll('input')) input.setAttribute('aria-invalid', String(!input.validity.valid));
     result.rows.forEach((row,i) => {
       const node = chain.children[i];
+      const layer=draft.layers[i];
+      if(isAttention(layer.type)){
+        const dim=row.input?.at(-1),heads=layer.heads,kv=keyValueHeads(layer);
+        const origin=layer.role===2?'Q ← 目标序列　K、V ← 编码器输出':layer.role===1?'Q、K、V ← '+(pairedAt(i)?'目标序列':'输入词元')+'，只读当前位置及以前':pairedAt(i)?'Q、K、V ← 源序列':'Q、K、V ← 输入词元';
+        node.querySelector('[data-attn-wiring]').textContent=origin;
+        node.querySelector('[data-attn-heads]').textContent=[`Q 头 ${heads??'—'} · K/V 头 ${kv??'—'}`,dim&&heads&&dim%heads===0?'每头 '+dim/heads+' 维':'',layer.type==='sliding'?'窗口半径 '+layer.radius:'',layer.pre?'Pre-LN':'Post-LN'].filter(Boolean).join(' · ');
+      }
       node.classList.toggle('invalid', Boolean(row.error));
       const detail=node.querySelector('[data-part-list]');
       if(detail)detail.innerHTML=partsHTML(networkParts(draft.layers[i],row),draft.layers[i],i);
+      const dimensions=shape=>pairedAt(i)&&shape.length===3?'源、目标各 '+format(shape.slice(1)):format(shape);
       node.querySelector('.tensor-line').textContent = row.shape
-        ? `${format(row.input)} → ${format(row.shape)}` : row.error || '等待上游尺寸修正';
+        ? `${dimensions(row.input)} → ${dimensions(row.shape)}` : row.error || '等待上游尺寸修正';
       node.querySelector('.block-params').textContent = row.shape ? count(row.params) + ' 参数' : '';
     });
     const diff=result.total-baselineSize;
@@ -115,16 +131,20 @@ export function renderLab(main,model,models,view) {
   }
   function draw() {
     find('#lab-input').innerHTML = numberFields(specsFor(draft.input),draft.input,'input');
-    find('.flow-strip').innerHTML=draft.layers.map((layer,i)=>`<button class="flow-stop tone-${blocks[layer.type].group}" data-jump="${i}" aria-label="编辑第 ${i+1} 层 ${blocks[layer.type].name}">${blocks[layer.type].name}</button>`).join('');
+    find('.flow-strip').innerHTML=draft.layers.map((layer,i)=>`<button class="flow-stop tone-${blocks[layer.type].group}" data-jump="${i}" aria-label="编辑第 ${i+1} 层 ${blockTitle(layer,i)}">${blockTitle(layer,i)}${isAttention(layer.type)?' · '+blocks[layer.type].name:''}</button>`).join('');
     chain.innerHTML = draft.layers.map((layer,i) => {
       const b = blocks[layer.type];
       const active = i === selected;
+      const attention=isAttention(layer.type);
+      const options=list=>list.map(t=>`<option value="${t}" ${layer.type===t?'selected':''} ${attention&&layer.role===2&&t==='sliding'?'disabled':''}>${blocks[t].name} · ${blocks[t].label}</option>`).join('');
+      const attentionPicker=attention?`<div class="attention-slot"><div><p data-attn-wiring></p><small data-attn-heads></small></div><label>替换注意力<select data-attention-swap="${i}"><optgroup label="注意力机制">${options(attentionTypes)}</optgroup><optgroup label="替换整块为其他网络层">${options(types.filter(t=>!isAttention(t)))}</optgroup></select></label></div>`:'';
+      const swap=attention?'':`<label class="swap-label">替换模块<select data-swap="${i}">${options(types)}</select></label>`;
       return `<li class="network-block tone-${b.group}${active ? ' editing' : ''}" data-row="${i}">
         <div class="block-main"><button class="block-select" draggable="true" data-edit="${i}" aria-controls="layer-editor-${i}" aria-expanded="${active}">
-          ${unitIcon(b.group,b.label)}<span class="block-index">${i+1}</span><span class="block-name"><strong>${b.name}</strong><small>${b.label}</small></span></button>
+          ${unitIcon(b.group,b.label)}<span class="block-index">${i+1}</span><span class="block-name"><strong>${blockTitle(layer,i)}</strong><small>${attention?b.name+' · ':''}${b.label}</small></span></button>
           <div class="block-tools">${[['up','↑','上移',i===0],['down','↓','下移',i===draft.layers.length-1],['remove','×','移除',false]].map(([act,char,label,disabled]) => `<button data-act="${act}" data-i="${i}" aria-label="${label}第 ${i+1} 层 ${b.name}" title="${label}" ${disabled?'disabled':''}>${char}</button>`).join('')}</div></div>
-        <div class="block-shape"><span class="tensor-line"></span><small class="block-params"></small></div>
-        <div id="layer-editor-${i}" class="block-editor" ${active?'':'hidden'}>${active && networkParts(layer).length ? '<details class="block-anatomy"><summary>展开子模块</summary><div data-part-list></div></details>' : ''}<p>${b.hint}</p><label class="swap-label">替换模块<select data-swap="${i}">${types.map(t=>`<option value="${t}" ${layer.type===t?'selected':''}>${blocks[t].name} · ${blocks[t].label}</option>`).join('')}</select></label>${b.fields ? `<div class="lab-fields">${numberFields(Object.fromEntries(Object.entries(b.fields).filter(([key])=>!innerOnly(layer.type,key))),layer,i)}</div>` : ''}</div>
+        ${attentionPicker}<div class="block-shape"><span class="tensor-line"></span><small class="block-params"></small></div>
+        <div id="layer-editor-${i}" class="block-editor" ${active?'':'hidden'}>${active && networkParts(layer).length ? '<details class="block-anatomy"><summary>展开子模块</summary><div data-part-list></div></details>' : ''}<p>${b.hint}${attention?` <a href="https://arxiv.org/abs/${b.paper}" target="_blank" rel="noopener">论文 ↗</a>`:''}</p>${swap}${b.fields ? `<div class="lab-fields">${numberFields(Object.fromEntries(Object.entries(b.fields).filter(([key])=>!innerOnly(layer.type,key)&&(key!=='target'||pairedAt(i)))),layer,i)}</div>` : ''}</div>
       </li>`;
     }).join('');
     refresh();
@@ -151,6 +171,12 @@ export function renderLab(main,model,models,view) {
     selected = to;
     edited();
   }
+  function swapLayer(index,type){
+    remember();selected=index;
+    const previous=draft.layers[index];
+    draft.layers[index]=isAttention(previous.type)&&isAttention(type)?replaceAttention(previous,type,makeBlock):makeBlock(type);
+    draw();persist();chain.querySelector(`[${isAttention(type)?'data-attention-swap':'data-swap'}="${index}"]`)?.focus({preventScroll:true});
+  }
   host.addEventListener('change',event=>{
     if(event.target.matches('[data-inner]')){
       const el=event.target,i=Number(el.dataset.layer),key=el.dataset.inner;
@@ -159,12 +185,14 @@ export function renderLab(main,model,models,view) {
       refresh();persist();chain.querySelector(`[data-layer="${i}"][data-inner="${key}"]`)?.focus({preventScroll:true});return;
     }
     if(event.target.matches('select[data-field]')){
-      remember();draft.layers[Number(event.target.dataset.scope)][event.target.dataset.field]=Number(event.target.value);
+      const {scope,field}=event.target.dataset;
+      remember();draft.layers[Number(scope)][field]=Number(event.target.value);
+      if(['role','target'].includes(field)){draw();persist();chain.querySelector(`[data-scope="${scope}"][data-field="${field}"]`)?.focus({preventScroll:true});return;}
       refresh();persist();return;
     }
-    if(!event.target.matches('[data-swap]'))return;
-    remember();selected=Number(event.target.dataset.swap);
-    draft.layers[selected]=makeBlock(event.target.value);edited();
+    const el=event.target;
+    if(!el.matches('[data-swap],[data-attention-swap]'))return;
+    swapLayer(Number(el.dataset.attentionSwap??el.dataset.swap),el.value);
   });
   host.addEventListener('focusin', event => {
     if (event.target.matches('input[data-field]')) event.target.dataset.initial = event.target.value;
@@ -226,7 +254,8 @@ export function renderLab(main,model,models,view) {
       }
     }
   });
-  function clearDrop() { host.querySelector('.drop-before')?.classList.remove('drop-before'); }
+  function clearDrop() { host.querySelector('.drop-before')?.classList.remove('drop-before');host.querySelector('.drop-replace')?.classList.remove('drop-replace'); }
+  function dropPicker(event){return drag?.type&&isAttention(drag.type)?event.target.closest('.attention-slot')?.querySelector('[data-attention-swap]'):null;}
   host.addEventListener('dragstart', event => {
     const source = event.target.closest('[data-add],[data-edit]');
     if (!source) return;
@@ -237,6 +266,11 @@ export function renderLab(main,model,models,view) {
   host.addEventListener('dragover', event => {
     const target = event.target.closest('[data-row],[data-end]');
     if (!drag || !target) { clearDrop(); return; }
+    const picker=dropPicker(event);
+    if(picker){
+      clearDrop();if(picker.querySelector(`option[value="${drag.type}"]`).disabled)return;
+      event.preventDefault();event.dataTransfer.dropEffect='copy';picker.closest('.attention-slot').classList.add('drop-replace');return;
+    }
     event.preventDefault();
     event.dataTransfer.dropEffect = drag.type ? 'copy' : 'move';
     clearDrop(); target.classList.add('drop-before');
@@ -245,6 +279,11 @@ export function renderLab(main,model,models,view) {
     const target = event.target.closest('[data-row],[data-end]');
     if (!drag || !target) return;
     event.preventDefault();
+    const picker=dropPicker(event);
+    if(picker){
+      clearDrop();if(!picker.querySelector(`option[value="${drag.type}"]`).disabled)swapLayer(Number(picker.dataset.attentionSwap),drag.type);
+      drag=null;return;
+    }
     const before = target.hasAttribute('data-row') ? Number(target.dataset.row) : draft.layers.length;
     clearDrop();
     if (drag.type) insert(drag.type,before);
@@ -253,4 +292,8 @@ export function renderLab(main,model,models,view) {
   });
   host.addEventListener('dragend', () => { drag = null; clearDrop(); });
   draw();
+  if(linkedSlot>=0)requestAnimationFrame(()=>{
+    const picker=host.querySelector(`[data-attention-swap="${linkedSlot}"]`);
+    if(picker?.isConnected){picker.focus({preventScroll:true});picker.scrollIntoView({block:'center'});}
+  });
 }

@@ -114,14 +114,20 @@ export function inspectPython(source,entry){
       return {key:kw>=0?raw(group[0]):'',value:val,shown:env.get(val)||val,editable:validLiteral(val)&&!group.some(c=>c.name==='*'||c.name==='**'),...loc(value)};
     });
   };
-  function bind(def,expr,env,constructor){
+  function bind(def,expr,env,constructor,modules){
     const parameters=groups(first(def,'ParamList')).filter(g=>g.some(c=>c.name==='VariableName'));
     const args=expr?argInfo(expr,env):[], positionals=args.filter(a=>!a.key);let index=0;
     const bound=new Map(env);
     for(const p of parameters){
       const key=raw(p.find(c=>c.name==='VariableName'));if(constructor&&key==='self')continue;
       const val=args.find(a=>a.key===key)||positionals[index++], hasDefault=p.some(c=>c.name==='AssignOp');
-      if(val)bound.set(key,val.shown);
+      if(val){
+        bound.set(key,val.shown);
+        if(modules){
+          const arg=groups(first(expr,'ArgList'))[args.indexOf(val)].at(-1);
+          if(arg.name==='CallExpression')modules.set(key,arg);
+        }
+      }
       else if(hasDefault)bound.set(key,raw(p.at(-1)));
       else bound.delete(key);
     }
@@ -133,7 +139,8 @@ export function inspectPython(source,entry){
   }
   function buildClass(def,name,call,env,stack,fragment=false){
     const type=fragment?'模块片段':nameOf(def),init=fragment?looseInit:methods(def,'__init__'),forward=fragment?looseForward:methods(def,'forward');
-    const bound=init?bind(init,call,env,true):env;
+    const initScope=new Map(topBindings);
+    const bound=init?bind(init,call,env,true,initScope):env;
     const result=node(name,type,call||def,{args:call?argInfo(call,env):[],definitionLine:line(def.from),forward,kind:'class'});
     if(stack.includes(type)){result.note='递归引用，展开到本层。';return result;}
     const attrs=new Map();
@@ -165,7 +172,7 @@ export function inspectPython(source,entry){
         }
       }
     }
-    if(init)assignments(body(init),result.children,new Map(topBindings));
+    if(init)assignments(body(init),result.children,initScope);
     if(fragment)assignments(fragmentAttrs,result.children,new Map(topBindings));
     if(!result.children.length&&!forward)result.note='继承的实现请参阅父类。';
     result.attrs=attrs;

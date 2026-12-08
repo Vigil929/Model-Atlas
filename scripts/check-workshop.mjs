@@ -6,6 +6,8 @@ import {curriculum} from '../dist/course.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {analyze, example, makeBlock, toPython} from '../dist/cnn.js';
+import {replaceAttention,expandTransformerLayer} from '../dist/attention.js';
+import {inspectPython} from '../dist/python-model.js';
 import {stages} from '../dist/embodied.js';
 
 const modelIds = new Set(['dl','ml','rl'].flatMap(category =>
@@ -64,3 +66,18 @@ const residual=example('resnet');residual.layers[3].k=5;residual.layers[3].act=2
 assert.match(toPython(residual),/BasicBlock\(16, 16, 1, 5, nn.SiLU\)/);
 assert.equal(analyze(residual).total,701482+(25-9)*16*16*2);
 const attention=example('transformer');assert.deepEqual(analyze(attention).shape,[16,128]);
+assert.equal(analyze(attention).total,38528);
+assert.deepEqual(attention.layers.filter(l=>l.type==='mha').map(l=>l.role),[0,1,2]);
+assert.deepEqual(expandTransformerLayer({...makeBlock('decoder'),heads:8,ff:64},makeBlock).map(l=>[l.type,l.heads??l.ff]),[['mha',8],['mha',8],['ffn',64],['targetSequence',undefined]]);
+for(const [type,count] of [['mha',38528],['mqa',36944],['gqa',37472],['sliding',38528]]){
+  const model=example('transformer');
+  model.layers[3]=replaceAttention(model.layers[3],type,makeBlock);
+  assert.equal(model.layers[3].role,1);
+  const result=analyze(model);assert.equal(result.total,count);assert.deepEqual(result.shape,[16,128]);
+  const core=inspectPython(toPython(model)).root.children[3].children.find(c=>c.name==='attention');
+  assert.equal(core.type,['gqa','mqa'].includes(type)?'GroupedQueryAttention':'MultiheadAttention');
+}
+attention.layers[4]=replaceAttention(attention.layers[4],'gqa',makeBlock);attention.layers[4].kvHeads=3;
+assert.equal(analyze(attention).ready,false);
+attention.layers[4]=replaceAttention(attention.layers[4],'sliding',makeBlock);
+assert.equal(analyze(attention).ready,false);

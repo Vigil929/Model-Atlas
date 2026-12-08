@@ -1,4 +1,5 @@
 // Components of the teaching implementations. A field points to the setting used by the Python exporter.
+import {isAttention,attentionBlocks,keyValueHeads} from './attention.js';
 const step=(name,detail='',field='',children=[])=>({name,detail,field,children});
 const group=(name,children)=>step(name,'','',children);
 const acts=['ReLU','GELU','SiLU'];
@@ -16,6 +17,22 @@ const recurrent={
 };
 export function networkParts(layer,row={}){
   const {type,out,s,k,act,merge}=layer;
+  if(isAttention(type)){
+    const cross=layer.role===2,local=type==='sliding';
+    const headCount=keyValueHeads(layer);
+    const core=group(attentionBlocks[type].label,[
+      step('Q、K、V 投影',cross?'Q 取自目标，K、V 取自编码器输出。':'Q、K、V 取自当前序列。'),
+      step('查询头与 K/V 头',layer.heads+' 个 Q 头，'+headCount+' 个 K/V 头。','heads'),
+      step('缩放点积 QKᵀ / √dₕ',local?'屏蔽窗口半径以外的词元。':layer.role===1?'屏蔽查询位置之后的词元。':'读取完整上下文。'),
+      step('Softmax 与 V 加权求和'),step('拼接各头 → 输出投影')
+    ]);
+    if(local&&layer.role===1)core.children[2].detail+=' 同时屏蔽未来词元。';
+    return layer.pre?[fnorm(),core,add()]:[core,add(),fnorm()];
+  }
+  if(type==='ffn'){
+    const inner=ffn();inner.children[1]=step(acts[layer.act]);
+    return layer.pre?[fnorm(),inner,add()]:[inner,add(),fnorm()];
+  }
   const double=()=>group('DoubleConv',[
     step('Conv2d ①','同尺寸填充，输出 '+out+' 个通道。','k1'),
     step(acts[act]||'ReLU','两次卷积共用此激活类型。','act'),

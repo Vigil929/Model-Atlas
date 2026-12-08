@@ -1,4 +1,5 @@
 import {extraBlocks, inputLayouts, applyExtra, pythonHelpers, startingNetwork} from './architectures.js';
+import {transformerBlocks} from './attention.js';
 
 // Shapes omit the leading batch dimension, which every block preserves.
 const outputChannels = ['输出通道', 1, 2048, 16];
@@ -45,7 +46,7 @@ function applyBlock(layer, input, ctx) {
   if (error) return {error};
   if (ctx.skips.length && !['down','bridge','up'].includes(type)) return {error:'还有待融合的跳接。请先加入 UpBlock，或在此处使用 Bottleneck。'};
   if (ctx.mode === 'tokens' && type !== 'pair') return {error:'整数词元需要先嵌入为向量。'};
-  if (ctx.mode === 'paired' && !['encoder','decoder'].includes(type)) return {error:'源与目标序列需要通过 Encoder 或 Decoder，再读出预测。'};
+  if (ctx.mode === 'paired' && !Object.hasOwn(transformerBlocks,type) && !['encoder','decoder'].includes(type)) return {error:'当前同时保留源序列和目标序列。可接注意力、FFN，或取出目标序列后连接输出层。'};
   if (Object.hasOwn(extraBlocks,type)) return applyExtra(layer,input,ctx);
   const [c,h,w] = input;
   if (['conv','pool','gap','norm'].includes(type) && input.length !== 3) {
@@ -96,7 +97,7 @@ export function analyze({input, layers}) {
     total += row.params || 0;
     return row;
   });
-  const pending = ctx.skips.length ? '仍有跳接等待融合，请补上 UpBlock。' : ctx.mode !== 'tensor' ? '需要完成目标序列的解码。' : '';
+  const pending = ctx.skips.length ? '仍有跳接等待融合，请补上 UpBlock。' : ctx.mode === 'paired' ? '用「取出解码器输出」取出目标序列。' : ctx.mode==='tokens' ? '请添加词嵌入。' : '';
   return {rows, inputError, total, shape, pending, ready:Boolean(shape && layers.length && !pending)};
 }
 

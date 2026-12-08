@@ -1,4 +1,5 @@
 // Editable teaching networks. Shapes exclude the batch axis.
+import {transformerBlocks,attentionHelpers,attentionRow,expandTransformerLayer} from './attention.js';
 const width = ['特征宽度',1,1024,32], heads = ['注意力头数',1,32,4];
 const ff = ['前馈层宽度',1,4096,128], vocab = ['词表大小',2,8192,128];
 const ch = ['输出通道',1,1024,32];
@@ -6,6 +7,7 @@ const kernels={1:'1 × 1',3:'3 × 3',5:'5 × 5',7:'7 × 7'};
 const activationNames=['ReLU','GELU','SiLU'];
 const convPairFields={k1:['第一层卷积核',1,7,3,kernels],k2:['第二层卷积核',1,7,3,kernels],act:['卷积后激活',0,2,0,activationNames]};
 export const extraBlocks = {
+  ...transformerBlocks,
   gelu:{name:'GELU',label:'平滑激活',group:'activation',hint:'用高斯累积分布平滑调制输入，可作为 ReLU 的替换实验。'},
   silu:{name:'SiLU',label:'门控激活',group:'activation',hint:'计算 x × sigmoid(x)，保留连续的负半轴响应。'},
   point:{name:'PointMLP',label:'共享逐点映射',group:'filter',hint:'把同一组线性权重应用到每个点，再逐点激活。',fields:{out:width}},
@@ -22,10 +24,10 @@ export const extraBlocks = {
   gru:{name:'GRU',label:'门控循环单元',group:'filter',hint:'重置门与更新门控制历史信息的保留。',fields:{out:width}},
   lstm:{name:'LSTM',label:'长短期记忆单元',group:'filter',hint:'借助输入门、遗忘门和输出门更新记忆。',fields:{out:width}},
   last:{name:'LastStep',label:'读最后时间步',group:'reduce',hint:'取最后一个时间步的隐藏向量。'},
-  pair:{name:'TokenEmbedding',label:'源与目标词嵌入',group:'shape',hint:'读取一对整数词元序列；共享词嵌入并添加可学习的位置表示。目标输入在训练时应右移。',fields:{out:width}},
+  pair:{name:'Embedding',label:'词嵌入与位置嵌入',group:'shape',hint:'源序列和右移的目标序列共用词嵌入表，分别加上可学习的位置嵌入。',fields:{out:width}},
   encoder:{name:'SourceEncoder',label:'源序列编码器',group:'activation',hint:'对源词元执行双向自注意力，目标词元保留给解码器。',fields:{heads,ff}},
   decoder:{name:'TargetDecoder',label:'目标序列解码器',group:'activation',hint:'先做因果自注意力，再通过交叉注意力读取源序列。',fields:{heads,ff}},
-  tokenout:{name:'TokenProjection',label:'逐词元输出',group:'filter',hint:'把每个目标位置的特征投影为词表分数。',fields:{out:vocab}},
+  tokenout:{name:'Linear',label:'词表投影',group:'filter',hint:'把每个目标位置的特征投影为词表分数。',fields:{out:vocab}},
 };
 export const presetNotes = {
   pointnet:'PointNet 分类骨干教学版。共享逐点 MLP 与对称聚合保留点集的置换不变性，此模板省略 T-Net 对齐子网。',
@@ -35,7 +37,7 @@ export const presetNotes = {
   resnet:'小图像 ResNet-18 教学版。四个阶段各有两个 BasicBlock，单元内部含主分支、捷径和逐元素加法。',
   vit:'紧凑 ViT 分类器。图块和分类词元进入编码器，分类头读取首词元。',
   unet:'两级 U-Net 教学版。编码器保存两条跳接，解码器按相反顺序融合。卷积使用同尺寸填充。',
-  transformer:'紧凑编码器—解码器 Transformer。源与右移目标各占一行，使用共享词嵌入、可学习位置表示和因果掩码。',
+  transformer:'编码器用自注意力读取源序列。解码器先读取已生成的词元，再用交叉注意力读取编码器输出。可在各自的积木上替换注意力。',
   rnn:'序列分类器。循环层逐步更新状态，读取最后一步用于分类。',
   lstm:'序列分类器。LSTM 同时维护隐藏状态与记忆状态。',
   gru:'序列分类器。GRU 用门控制保留多少历史信息。'
@@ -65,10 +67,11 @@ export function startingNetwork(id,make) {
   else if(['rnn','lstm','gru'].includes(id)){input={kind:'seq',t:16,d:8};layers=[b(id),b('last'),b('linear')];}
   else if(id==='transformer'){input={kind:'pair',t:16,v:128};layers=[b('pair'),b('encoder'),b('decoder'),b('tokenout',{out:128})];}
   else layers=['conv','relu','pool','flatten','linear'].map(type=>b(type));
-  return {input,layers};
+  return {input,layers:layers.flatMap(l=>expandTransformerLayer(l,make))};
 }
 
 const helpers = {
+...attentionHelpers,
 BasicBlock:`class BasicBlock(nn.Module):
     def __init__(self, c, out, stride, kernel, activation, second_kernel=None, final_activation=None):
         super().__init__()
@@ -175,6 +178,7 @@ export function applyExtra(layer,input,ctx) {
   const [c,h,w]=input, d=input.at(-1);
   const err=error=>({error});
   const row=(shape,params,code,...helpers)=>({input,shape,params,code,helpers});
+  if(Object.hasOwn(transformerBlocks,type))return attentionRow(layer,input,ctx);
   const double=(cin,cout)=>(layer.k1**2*cin+1)*cout+(layer.k2**2*cout+1)*cout;
   const pairArgs=()=>`, ${layer.k1}, ${layer.k2}, nn.${activationNames[layer.act]}`;
   if(['residual','down','bridge','up','patch'].includes(type)&&input.length!==3)return err('此模块需要 C × H × W 特征图。');
