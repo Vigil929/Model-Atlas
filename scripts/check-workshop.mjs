@@ -8,6 +8,8 @@ import {readFileSync} from 'node:fs';
 import {analyze, example, makeBlock, toPython} from '../dist/cnn.js';
 import {replaceAttention,expandTransformerLayer} from '../dist/attention.js';
 import {inspectPython} from '../dist/python-model.js';
+import {designPorts,designConnection,designFit,portNames,standardParts} from '../dist/design-ports.js';
+import {networkFit,networkTypes} from '../dist/network-fit.js';
 import {stages} from '../dist/embodied.js';
 
 const modelIds = new Set(['dl','ml','rl'].flatMap(category =>
@@ -81,3 +83,28 @@ attention.layers[4]=replaceAttention(attention.layers[4],'gqa',makeBlock);attent
 assert.equal(analyze(attention).ready,false);
 attention.layers[4]=replaceAttention(attention.layers[4],'sliding',makeBlock);
 assert.equal(analyze(attention).ready,false);
+
+// Every mechanism in the catalog declares its own principal interface, including training-only steps.
+for(const model of catalog){
+  if(Object.hasOwn(presetNotes,model.id))continue;
+  const base=architectureOf(model);
+  for(const n of base){
+    const p=designPorts(n);
+    assert.ok(p.output!=='unknown'&&portNames[p.output]&&p.input.every(t=>portNames[t]),n.key);
+  }
+}
+for(const n of standardParts)assert.ok(n.input.every(t=>portNames[t])&&(n.output==='same'||portNames[n.output]),n.key);
+const cnn=example('cnn');
+for(const type of networkTypes)assert.ok(['ok','adjust','no'].includes(networkFit(cnn,1,type).state));
+assert.equal(networkFit(cnn,1,'cbam').state,'ok');
+assert.equal(networkFit(cnn,cnn.layers.length,'cbam').state,'no');
+assert.equal(networkFit(cnn,1,'flatten').state,'adjust');
+assert.equal(networkFit(example('unet'),0,'up').state,'no');
+assert.equal(networkFit(example('transformer'),4,'sliding',true).state,'no');
+const forest=architectureOf(catalog.find(m=>m.id==='random-forest')), parts=new Map([...forest,...standardParts].map(n=>[n.key,n]));
+const firstPort=designConnection(forest,forest,parts,0),votePort=designConnection(forest,forest,parts,3);
+assert.equal(designFit(parts.get('std/standard'),firstPort).state,'ok');
+assert.equal(designFit(parts.get('std/conv'),firstPort).state,'no');
+assert.equal(designFit(parts.get('std/vote'),votePort).state,'adjust');
+const pipeline=estimatorCode('random-forest',forest.map(n=>n.control.values[0]),[{key:'std/standard',value:'仅中心化'},{key:'std/pca',value:'95%'}]);
+assert.match(pipeline,/StandardScaler\(with_std=False\),\s*PCA\(n_components=0.95/);

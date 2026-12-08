@@ -1,5 +1,7 @@
 import {readImported,saveImported} from './import-network.js';
-import {attentionTypes,isAttention,attentionRole,keyValueHeads,replaceAttention,expandTransformerLayer} from './attention.js';
+import {openModulePicker} from './module-picker.js';
+import {networkFit,networkTypes} from './network-fit.js';
+import {attentionTypes,isAttention,attentionRole,keyValueHeads,expandTransformerLayer} from './attention.js';
 import {networkParts} from './module-parts.js';
 import {specsFor, blocks, makeBlock, example, analyze, toPython} from './cnn.js';
 
@@ -48,7 +50,7 @@ export function renderLab(main,model,models,view) {
   const id=model.id, baseline=imported?imported.base:example(id), baselineSize=analyze(baseline).total;
   const storageKey=id==='cnn'?'atlas-cnn-draft-v1':'atlas-network-v1-'+id;
   let draft = imported?structuredClone(imported.draft):restore(id,storageKey);
-  const imageTypes=['conv','relu','gelu','silu','norm','pool','gap','flatten','linear','dropout'];
+  const imageTypes=['conv','separable','se','cbam','relu','gelu','silu','norm','pool','avgpool','gap','flatten','linear','dropout'];
   const attentionLab=!imported&&['transformer','vit'].includes(id);
   const types=[...new Set([...(attentionLab?attentionTypes:[]),...baseline.layers.map(l=>l.type),
     ...(id==='pointnet'?['pointmean','pointmax']:[]),
@@ -59,18 +61,21 @@ export function renderLab(main,model,models,view) {
   let selected = attentionLab?linkedSlot:draft.layers.length?0:-1;
   const pairedAt=i=>draft.input.kind==='pair'&&draft.layers.slice(0,i).every(l=>l.type!=='targetSequence');
   const blockTitle=(l,i)=>isAttention(l.type)?attentionRole(l,pairedAt(i)):l.type==='ffn'&&pairedAt(i)?(l.target?'解码器 FFN':'编码器 FFN'):blocks[l.type].name;
-  const paletteTile=type=>{const b=blocks[type];return `<button draggable="true" data-add="${type}" class="palette-block tone-${b.group}" title="${b.hint}">${unitIcon(b.group,b.label)}<span><strong>${b.label}</strong><small>${b.name}</small></span><b aria-hidden="true">+</b></button>`;};
+  const paletteTile=type=>{const b=blocks[type];return `<button draggable="true" data-add="${type}" class="palette-block tone-${b.group}">${unitIcon(b.group,b.label)}<span><strong>${b.label}</strong><small>${b.name}</small><small class="quick-fit"></small></span><b aria-hidden="true">+</b></button>`;};
+  let insertAt=null;
+  const position=()=>insertAt===null?draft.layers.length:Math.min(insertAt,draft.layers.length);
   let undo;
   main.innerHTML = (imported?`<a class="detail-back" href="#lab?model=${id}&amp;view=code">← 返回代码结构</a><header class="studio-header"><div><p class="studio-family">模型实验室</p><h1>导入的顺序网络</h1><p>基线来自你粘贴的代码。修改积木后可以导出新的 PyTorch 定义。</p></div></header>`:studioHeader(model,models,presetNotes[id]))+`
     <div class="lab-layout">
-      <aside class="lab-library workshop-panel">${attentionLab?`<details class="attention-library" ${matchMedia('(min-width:1001px)').matches?'open':''}><summary>模块库 · 注意力与网络层</summary>`:'<h2>模块库</h2>'}<p>${attentionLab?'拖到「替换注意力」可以换掉该处机制。点击积木则追加到末尾。':'点击追加到末尾，或拖到指定层前。'}</p>
+      <aside class="lab-library workshop-panel">${attentionLab?`<details class="attention-library" ${matchMedia('(min-width:1001px)').matches?'open':''}><summary>模块库 · 注意力与网络层</summary>`:'<h2>模块库</h2>'}<p>选择位置后可点击加入，也可拖到层前。${attentionLab?'拖到注意力卡片内可替换机制。':''}</p>
+        <label class="quick-position">插入位置<select data-insert-position></select></label><button class="button browse-all" data-act="browse">查看全部模块与接入条件 →</button>
         ${attentionLab?`<h3 class="palette-heading">注意力</h3><div class="lab-palette">${attentionTypes.map(paletteTile).join('')}</div><h3 class="palette-heading">网络层与张量操作</h3>`:''}
         <div class="lab-palette">${types.filter(t=>!attentionLab||!isAttention(t)).map(paletteTile).join('')}</div>
         <a class="text-link" href="#model/${id}">阅读 ${escapeText(model.name)} 原理 ↗</a>${attentionLab?'</details>':''}
       </aside>
       <div class="lab-work">
         <section class="workshop-panel assembly"><header class="assembly-title"><h2>网络结构</h2>
-          <div class="lab-tools"><button data-act="blank">从空白开始</button><button data-act="example">还原模型基线</button><button data-act="undo" disabled>撤销操作</button></div></header>
+          <div class="lab-tools"><button class="add-primary" data-act="browse">＋ 添加模块</button><button data-act="blank">从空白开始</button><button data-act="example">还原模型基线</button><button data-act="undo" disabled>撤销操作</button></div></header>
           <div class="flow-strip" aria-label="模块导航"></div>
           <div class="input-block"><div class="input-title"><h3>${({vector:'输入向量',seq:'输入序列',pair:'源与目标词元',points:'输入点集'})[baseline.input.kind]||'输入图像'}</h3><small>单个样本</small></div><div class="lab-fields" id="lab-input"></div><p class="lab-error" id="input-error"></p></div>
           <ol class="lab-chain" id="lab-chain" aria-label="按执行顺序排列的网络层"></ol>
@@ -89,6 +94,33 @@ export function renderLab(main,model,models,view) {
   const find = s => host.querySelector(s);
   const chain = find('#lab-chain');
   let drag = null;
+  function browse(index,replace=false,initialSearch=''){
+    const names=draft.layers.map(blockTitle),base=analyze(draft);
+    const choices=[...new Set([...types,...networkTypes])];
+    openModulePicker(main,{index,replace,names,initialSearch,
+      describe(i){
+        const dims=i?base.rows[i-1]?.shape:base.rows[0]?.input;
+        return {left:(i?names[i-1]:'模型输入')+(dims?' · '+format(dims):''),right:(replace?names[i+1]:names[i])||'模型输出'};
+      },
+      candidates(i){return choices.map(type=>{const b=blocks[type];return {key:type,name:b.name,label:b.label,group:b.group,source:types.includes(type)?'本模型模块库':'共享模块库',...networkFit(draft,i,type,replace)};});},
+      apply(type,i){if(replace)swapLayer(i,type);else {insertAt=i===draft.layers.length?null:i+1;insert(type,i);}}
+    });
+  }
+  function updateFits(){
+    for(const tile of host.querySelectorAll('[data-add]')){
+      const fit=networkFit(draft,position(),tile.dataset.add);
+      tile.dataset.fit=fit.state;tile.title=fit.reason;
+      tile.querySelector('.quick-fit').textContent=({ok:'可接入',adjust:'需配套',no:'不兼容'})[fit.state];
+      tile.setAttribute('aria-label',blocks[tile.dataset.add].name+'。'+fit.reason);
+    }
+    for(const select of chain.querySelectorAll('[data-attention-swap],.editing [data-swap]')){
+      const i=Number(select.dataset.attentionSwap??select.dataset.swap);
+      for(const opt of select.options){
+        const fit=networkFit(draft,i,opt.value,true);
+        opt.disabled=opt.value!==draft.layers[i].type&&fit.state==='no';opt.title=fit.reason;
+      }
+    }
+  }
   function persist() {
     if(imported){saveImported(baseline,draft);return;}
     sessions.set(storageKey,draft);
@@ -128,9 +160,12 @@ export function renderLab(main,model,models,view) {
     find('[data-act="inspect-code"]').disabled = !result.ready;
     find('#lab-source code').textContent = result.ready ? toPython(draft,result) : '完成有效连接后可查看模型代码。';
     find('[data-act="undo"]').disabled = !undo;
+    updateFits();
   }
   function draw() {
     find('#lab-input').innerHTML = numberFields(specsFor(draft.input),draft.input,'input');
+    find('[data-insert-position]').innerHTML=draft.layers.map((l,i)=>`<option value="${i}">第 ${i+1} 层 ${blockTitle(l,i)} 前</option>`).join('')+'<option value="end">网络末尾</option>';
+    find('[data-insert-position]').value=position()===draft.layers.length?'end':String(position());
     find('.flow-strip').innerHTML=draft.layers.map((layer,i)=>`<button class="flow-stop tone-${blocks[layer.type].group}" data-jump="${i}" aria-label="编辑第 ${i+1} 层 ${blockTitle(layer,i)}">${blockTitle(layer,i)}${isAttention(layer.type)?' · '+blocks[layer.type].name:''}</button>`).join('');
     chain.innerHTML = draft.layers.map((layer,i) => {
       const b = blocks[layer.type];
@@ -138,15 +173,16 @@ export function renderLab(main,model,models,view) {
       const attention=isAttention(layer.type);
       const options=list=>list.map(t=>`<option value="${t}" ${layer.type===t?'selected':''} ${attention&&layer.role===2&&t==='sliding'?'disabled':''}>${blocks[t].name} · ${blocks[t].label}</option>`).join('');
       const attentionPicker=attention?`<div class="attention-slot"><div><p data-attn-wiring></p><small data-attn-heads></small></div><label>替换注意力<select data-attention-swap="${i}"><optgroup label="注意力机制">${options(attentionTypes)}</optgroup><optgroup label="替换整块为其他网络层">${options(types.filter(t=>!isAttention(t)))}</optgroup></select></label></div>`:'';
-      const swap=attention?'':`<label class="swap-label">替换模块<select data-swap="${i}">${options(types)}</select></label>`;
+      const swap=attention?'':`<label class="swap-label">替换模块<select data-swap="${i}">${options([...new Set([layer.type,...types])])}</select></label>`;
       return `<li class="network-block tone-${b.group}${active ? ' editing' : ''}" data-row="${i}">
         <div class="block-main"><button class="block-select" draggable="true" data-edit="${i}" aria-controls="layer-editor-${i}" aria-expanded="${active}">
           ${unitIcon(b.group,b.label)}<span class="block-index">${i+1}</span><span class="block-name"><strong>${blockTitle(layer,i)}</strong><small>${attention?b.name+' · ':''}${b.label}</small></span></button>
-          <div class="block-tools">${[['up','↑','上移',i===0],['down','↓','下移',i===draft.layers.length-1],['remove','×','移除',false]].map(([act,char,label,disabled]) => `<button data-act="${act}" data-i="${i}" aria-label="${label}第 ${i+1} 层 ${b.name}" title="${label}" ${disabled?'disabled':''}>${char}</button>`).join('')}</div></div>
+          <div class="block-tools"><button data-act="pick-after" data-i="${i}" aria-label="在第 ${i+1} 层后添加模块" title="在后面添加">＋</button>${[['up','↑','上移',i===0],['down','↓','下移',i===draft.layers.length-1],['remove','×','移除',false]].map(([act,char,label,disabled]) => `<button data-act="${act}" data-i="${i}" aria-label="${label}第 ${i+1} 层 ${b.name}" title="${label}" ${disabled?'disabled':''}>${char}</button>`).join('')}</div></div>
         ${attentionPicker}<div class="block-shape"><span class="tensor-line"></span><small class="block-params"></small></div>
         <div id="layer-editor-${i}" class="block-editor" ${active?'':'hidden'}>${active && networkParts(layer).length ? '<details class="block-anatomy"><summary>展开子模块</summary><div data-part-list></div></details>' : ''}<p>${b.hint}${attention?` <a href="https://arxiv.org/abs/${b.paper}" target="_blank" rel="noopener">论文 ↗</a>`:''}</p>${swap}${b.fields ? `<div class="lab-fields">${numberFields(Object.fromEntries(Object.entries(b.fields).filter(([key])=>!innerOnly(layer.type,key)&&(key!=='target'||pairedAt(i)))),layer,i)}</div>` : ''}</div>
       </li>`;
     }).join('');
+    if(selected>=0)chain.querySelector(`#layer-editor-${selected}`)?.insertAdjacentHTML('beforeend',`<button class="browse-replacements" data-act="alternatives" data-i="${selected}">比较可替换模块 →</button>`);
     refresh();
   }
   function remember() {
@@ -158,8 +194,10 @@ export function renderLab(main,model,models,view) {
     if (selected >= 0) chain.querySelector(`[data-edit="${selected}"]`)?.focus({preventScroll:true});
   }
   function insert(type,index) {
+    const fit=networkFit(draft,index,type);
+    if(fit.state==='no'){browse(index,false,blocks[type].name);return;}
     remember();
-    draft.layers.splice(index,0,makeBlock(type));
+    draft.layers.splice(index,0,fit.layer);
     selected = index;
     edited();
   }
@@ -172,12 +210,14 @@ export function renderLab(main,model,models,view) {
     edited();
   }
   function swapLayer(index,type){
+    const fit=networkFit(draft,index,type,true);
+    if(fit.state==='no'){browse(index,true);return;}
     remember();selected=index;
-    const previous=draft.layers[index];
-    draft.layers[index]=isAttention(previous.type)&&isAttention(type)?replaceAttention(previous,type,makeBlock):makeBlock(type);
+    draft.layers[index]=fit.layer;
     draw();persist();chain.querySelector(`[${isAttention(type)?'data-attention-swap':'data-swap'}="${index}"]`)?.focus({preventScroll:true});
   }
   host.addEventListener('change',event=>{
+    if(event.target.matches('[data-insert-position]')){insertAt=event.target.value==='end'?null:Number(event.target.value);updateFits();return;}
     if(event.target.matches('[data-inner]')){
       const el=event.target,i=Number(el.dataset.layer),key=el.dataset.inner;
       remember();draft.layers[i][key]=Number(el.value);
@@ -217,7 +257,7 @@ export function renderLab(main,model,models,view) {
       const current=chain.querySelector(`[data-edit="${selected}"]`);
       current.focus({preventScroll:true});current.scrollIntoView({block:'center'});return;
     }
-    if (button.dataset.add) { insert(button.dataset.add, draft.layers.length); return; }
+    if (button.dataset.add) { insert(button.dataset.add,position()); return; }
     if (button.hasAttribute('data-edit')) {
       const index = Number(button.dataset.edit);
       selected = selected === index ? -1 : index;
@@ -227,6 +267,9 @@ export function renderLab(main,model,models,view) {
     }
     const i = Number(button.dataset.i);
     switch (button.dataset.act) {
+      case 'browse':browse(position());break;
+      case 'pick-after':browse(i+1);break;
+      case 'alternatives':browse(i,true);break;
       case 'up': move(i,i-1); break;
       case 'down': move(i,i+1); break;
       case 'remove':
@@ -254,7 +297,21 @@ export function renderLab(main,model,models,view) {
       }
     }
   });
-  function clearDrop() { host.querySelector('.drop-before')?.classList.remove('drop-before');host.querySelector('.drop-replace')?.classList.remove('drop-replace'); }
+  function clearDrop() {
+    host.querySelector('.drop-before')?.classList.remove('drop-before');host.querySelector('.drop-replace')?.classList.remove('drop-replace');
+    host.querySelector('.drop-guide')?.remove();const marked=host.querySelector('[data-drop-fit]');if(marked)delete marked.dataset.dropFit;
+  }
+  function dragFit(target,index,replace){
+    const key=index+'/'+replace;
+    if(drag.preview?.key!==key)drag.preview={key,fit:networkFit(draft,index,drag.type,replace)};
+    const fit=drag.preview.fit;
+    if(target.dataset.dropFit!==fit.state){
+      clearDrop();target.dataset.dropFit=fit.state;
+      const note=document.createElement('span');note.className='drop-guide';
+      note.textContent=fit.state==='ok'?(replace?'松手替换':'松手插入')+' · '+fit.ports:fit.reason;target.append(note);
+    }
+    return fit.state!=='no';
+  }
   function dropPicker(event){return drag?.type&&isAttention(drag.type)?event.target.closest('.attention-slot')?.querySelector('[data-attention-swap]'):null;}
   host.addEventListener('dragstart', event => {
     const source = event.target.closest('[data-add],[data-edit]');
@@ -268,12 +325,13 @@ export function renderLab(main,model,models,view) {
     if (!drag || !target) { clearDrop(); return; }
     const picker=dropPicker(event);
     if(picker){
-      clearDrop();if(picker.querySelector(`option[value="${drag.type}"]`).disabled)return;
+      if(!dragFit(picker.closest('.attention-slot'),Number(picker.dataset.attentionSwap),true))return;
       event.preventDefault();event.dataTransfer.dropEffect='copy';picker.closest('.attention-slot').classList.add('drop-replace');return;
     }
+    if(drag.type&&!dragFit(target,target.hasAttribute('data-row')?Number(target.dataset.row):draft.layers.length,false))return;
     event.preventDefault();
     event.dataTransfer.dropEffect = drag.type ? 'copy' : 'move';
-    clearDrop(); target.classList.add('drop-before');
+    if(!drag.type)clearDrop();target.classList.add('drop-before');
   });
   host.addEventListener('drop', event => {
     const target = event.target.closest('[data-row],[data-end]');

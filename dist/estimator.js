@@ -1,6 +1,6 @@
 import {diffusionPolicyCode,nerfCode} from './vision-recipes.js';
 // The exported implementation reflects the current controls of the baseline modules.
-export function estimatorCode(id, v) {
+export function estimatorCode(id, v, preprocess=[]) {
   const bool=value=>value?'True':'False';
   const quoted=s=>JSON.stringify(s);
   let module, name, args, scale=false, method='predict';
@@ -65,6 +65,18 @@ ${id==='sarsa'?'        if not done and next_action is None:\n            raise 
     default:return '';
   }
   const model=`${name}(${args})`;
+  if(preprocess.length){
+    const transforms=[],imports=new Set(['from sklearn.pipeline import make_pipeline']);
+    for(const {key,value} of preprocess){
+      if(key==='std/standard'){imports.add('from sklearn.preprocessing import StandardScaler');transforms.push(`StandardScaler(with_std=${bool(value==='中心化与缩放')})`);}
+      else if(key==='std/minmax'){imports.add('from sklearn.preprocessing import MinMaxScaler');transforms.push(`MinMaxScaler(feature_range=${value==='0 到 1'?'(0, 1)':'(-1, 1)'})`);}
+      else if(key==='std/pca'){imports.add('from sklearn.decomposition import PCA');transforms.push(`PCA(n_components=${parseInt(value,10)/100}, svd_solver="full")`);}
+      else return '';
+    }
+    if(scale){imports.add('from sklearn.preprocessing import StandardScaler');transforms.push('StandardScaler()');}
+    transforms.push(model);imports.add(`from sklearn.${module} import ${name}`);
+    return [...imports].sort().join('\n')+'\n\n\ndef build_model():\n    return make_pipeline(\n        '+transforms.join(',\n        ')+',\n    )\n\n\ndef read_output(fitted_model, X):\n    return fitted_model.'+method+'(X)\n';
+  }
   return `from sklearn.${module} import ${name}
 ${scale?'from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n':''}
 

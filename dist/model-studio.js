@@ -1,23 +1,12 @@
 import {designParts} from './module-parts.js';
 import {controlFor} from './model-options.js';
 import {estimatorCode} from './estimator.js';
+import {standardParts,portNames,designPorts,designConnection,designFit} from './design-ports.js';
 
-export const escapeText=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+import {escapeText,unitIcon,openModulePicker} from './module-picker.js';
+export {escapeText,unitIcon};
 const safe=escapeText;
 export const labHref=id=>'#lab?model='+encodeURIComponent(id);
-const glyphs={
-  filter:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16m6-16v16M4 9h16M4 15h16"/>',
-  activation:'<path d="M3 18h8l10-12M4 4v16h17"/>',
-  reduce:'<path d="M3 4h18l-6 8v6l-6 3v-9z"/>',
-  shape:'<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
-  branch:'<path d="M4 17h3l4-9h7M4 17h14m-3-3 3 3-3 3"/><circle cx="19" cy="8" r="2"/>',
-  attention:'<path d="m5 6 14 12M5 18 19 6M5 6h14M5 18h14"/><path d="M3 4h4v4H3zm14 0h4v4h-4zM3 16h4v4H3zm14 0h4v4h-4z"/>',
-  tree:'<path d="M12 6v5M5 15v-4h14v4"/><circle cx="12" cy="4" r="2"/><rect x="2" y="15" width="6" height="5" rx="1"/><rect x="16" y="15" width="6" height="5" rx="1"/>'
-};
-export function unitIcon(group,name=''){
-  const key=/残差|捷径|跳接|融合/.test(name)?'branch':/注意力|序列编码器|序列解码器/.test(name)?'attention':/森林|建树|分裂|多树/.test(name)?'tree':group;
-  return `<span class="unit-icon tone-${group}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">${glyphs[key]||glyphs.shape}</svg></span>`;
-}
 
 export function studioHeader(model,models,summary){
   return `<a class="detail-back" href="#model/${model.id}">← 返回 ${safe(model.name)} 详情</a>
@@ -64,7 +53,7 @@ const sessions=new Map();
 
 export function renderDesign(main,model,models) {
   const base=architectureOf(model);
-  const palette=[...base,...model.related.flatMap(id=>models.has(id)?architectureOf(models.get(id)).filter(n=>n.control):[]),...extra];
+  const palette=[...base,...standardParts,...model.related.flatMap(id=>models.has(id)?architectureOf(models.get(id)).filter(n=>n.control):[]),...extra];
   const byKey=new Map(palette.map(n=>[n.key,n]));
   const make=n=>n.key===customKey?{key:customKey,name:'自定义模块',value:'待配置'}:{key:n.key,value:n.control.values[0]};
   const title=r=>r.key===customKey?r.name:byKey.get(r.key).name;
@@ -77,14 +66,27 @@ export function renderDesign(main,model,models) {
   } catch { /* The design remains editable in memory. */ }
   main.innerHTML=studioHeader(model,models,model.summary)+`
   <div class="studio-design"><section class="design-board workshop-panel"><div class="assembly-title"><h2>模型结构</h2><div class="lab-tools"><button data-action="reset">还原基线</button><button data-action="undo">撤销</button></div></div>
-    <p class="design-explain">选择模块修改实验设置。模块按条目中的工作机制排列，分支与训练环节可在模块说明中查看。</p>
-    <ol class="design-chain" aria-label="可编辑的模型结构"></ol><div class="design-add"><label>选择要插入的模块<select id="module-source"></select></label><button class="button" data-action="add">＋ 插入模块</button><button class="button" data-action="replace">替换选中模块</button></div></section>
+    <p class="design-explain">选择一个模块可修改设置。添加或替换时，按该步骤的主要输入输出检查接口；训练环节和旁路输入会单独提示。</p>
+    <div class="module-actions"><button class="button primary" data-action="add">＋ 添加模块</button><button class="button" data-action="replace">替换选中模块</button></div>
+    <ol class="design-chain" aria-label="可编辑的模型结构"></ol></section>
     <aside class="design-inspector workshop-panel"><h2>模块设置</h2><div id="module-settings"></div></aside>
     <section class="design-compare workshop-panel"><h2>与基线比较</h2><div id="model-changes" aria-live="polite"></div><div class="lab-tools"><button class="button" data-action="json">下载结构方案 (.json)</button><button class="button primary" data-action="py">下载 Python 实现</button></div><p id="export-scope"></p></section></div>`;
   bindModelSwitch(main);
   const host=main.querySelector('.studio-design'), q=s=>host.querySelector(s);
-  const groups=[['本模型',base],['关联模型',palette.filter(n=>n.source&&n.source!==model.id)],['实验组件',extra]];
-  q('#module-source').innerHTML=groups.filter(([,arr])=>arr.length).map(([title,arr])=>`<optgroup label="${title}">${arr.map(n=>`<option value="${n.key}">${n.source&&n.source!==model.id?safe(models.get(n.source).name)+' · ':''}${safe(n.name)}</option>`).join('')}</optgroup>`).join('');
+  function choose(replace,index){
+    const connection=i=>designConnection(base,draft,byKey,i,replace);
+    openModulePicker(main,{replace,index,names:draft.map(title),
+      describe(i){const c=connection(i);return {leftLabel:replace?'原模块输入':'上游接口',left:portNames[c.from],rightLabel:replace?'原模块输出':'下游接口',right:c.to.length?c.to.map(t=>portNames[t]).join(' / '):'方案输出'};},
+      candidates(i){const c=connection(i);return palette.map(n=>({key:n.key,name:n.name,label:n.short||n.control.label,group:n.group,source:n.source?models.get(n.source).name:n.short?'标准组件':'实验组件',...designFit(n,c)}));},
+      apply(key,i){
+        const n=byKey.get(key);if(designFit(n,connection(i)).state==='no')return;
+        if(replace&&draft[i].key===key)return;
+        remember();const row=make(n);
+        if(['std/mha','std/gqa','std/mqa'].includes(key)&&(['gpt','decision-transformer'].includes(model.id)||draft[i]?.value==='因果'))row.value='因果';
+        draft.splice(i,replace?1:0,row);selected=i;store();draw();q(`[data-select="${i}"]`)?.focus({preventScroll:true});
+      }
+    });
+  }
   function changes(){
     const available=new Set(base.map(n=>n.key)), out=[];
     draft.forEach((row,i)=>{
@@ -98,7 +100,12 @@ export function renderDesign(main,model,models) {
     return out;
   }
   function code(){
-    return draft.length===base.length&&draft.every((r,i)=>r.key===base[i].key&&!r.parts)?estimatorCode(model.id,draft.map(r=>r.value)):'';
+    let start=0;
+    if(model.category==='ml'&&designPorts(base[0]).input.includes('table')){
+      while(start<draft.length&&['std/standard','std/minmax','std/pca'].includes(draft[start].key)&&!draft[start].parts)start++;
+    }
+    const steps=draft.slice(start);
+    return steps.length===base.length&&steps.every((r,i)=>r.key===base[i].key&&!r.parts)?estimatorCode(model.id,steps.map(r=>r.value),draft.slice(0,start)):'';
   }
   function editableParts(row){return row.parts??=structuredClone(designParts(row.key,row.value));}
   function branch(list,path){return path===''?list:path.split('.').reduce((arr,i)=>arr[Number(i)].children, list);}
@@ -106,14 +113,16 @@ export function renderDesign(main,model,models) {
     const open=q('.mechanism-parts')?.open;
     selected=Math.min(Math.max(0,selected),draft.length-1);
     q('.design-chain').innerHTML=draft.map((r,i)=>{
-      const n=byKey.get(r.key), tone=tones[(base.indexOf(n)>=0?base.indexOf(n):i)%4];
+      const n=byKey.get(r.key), tone=n.group||tones[(base.indexOf(n)>=0?base.indexOf(n):i)%4],ports=designPorts(n,r);
       return `<li class="design-node tone-${tone}${selected===i?' chosen':''}" data-slot="${i}"><button draggable="true" data-select="${i}" aria-pressed="${selected===i}">
-        ${unitIcon(tone,n.name)}<span><small>模块 ${i+1}</small><strong>${safe(title(r))}</strong><em>${safe(n.control.label)} · ${safe(r.value)}</em></span></button></li>`;
+        ${unitIcon(tone,n.name)}<span><small>${i+1} · ${safe(n.short||portNames[ports.input[0]])}</small><strong>${safe(title(r))}</strong><em>${safe(n.control.label)} · ${safe(r.value)}</em></span></button></li>`;
     }).join('')||'<li class="empty-chain">在下方选择一个模块，开始组装。</li>';
     const r=draft[selected], n=r&&byKey.get(r.key);
     q('#module-settings').innerHTML=n?`<h3>${safe(title(r))}</h3><p>${safe(n.description.replace(/\[\d+\]/g,''))}</p>${r.key===customKey?`<label class="design-field">组件名称<input id="custom-name" maxlength="80" value="${safe(r.name)}"></label><label class="design-field">结构或参数<textarea id="custom-config" maxlength="1000" rows="3">${safe(r.value)}</textarea></label>`:`<label class="design-field">${safe(n.control.label)}<select id="module-value">${n.control.values.map(v=>`<option ${r.value===v?'selected':''}>${safe(v)}</option>`).join('')}</select></label>
       <small>教学基线 · ${safe(n.control.values[0])}</small>`}<div class="lab-tools"><button data-action="up" ${selected===0?'disabled':''}>↑ 上移</button><button data-action="down" ${selected===draft.length-1?'disabled':''}>↓ 下移</button><button data-action="remove">移除</button></div>`:'<p>添加模块后，可在这里编辑。</p>';
     if(r){
+      const port=designPorts(n,r);
+      q('#module-settings').insertAdjacentHTML('afterbegin',`<div class="module-ports"><span>${safe(port.input.map(t=>portNames[t]).join(' / '))}</span><b>→</b><span>${safe(port.output==='same'?'同类特征':portNames[port.output])}</span></div>`);
       const parts=childList(r);
       q('#module-settings').insertAdjacentHTML('beforeend',`<details class="mechanism-parts" ${open?'open':''}><summary>${parts.length?'展开子模块 · '+parts.length:'细化这个模块'}</summary>
         ${partRows(parts)}<div class="lab-tools"><button data-part-add="">＋ 添加子模块</button><button data-part-reset ${r.parts?'':'hidden'}>还原子模块</button></div></details>`);
@@ -173,8 +182,8 @@ export function renderDesign(main,model,models) {
       case 'reset':remember();draft=fresh();selected=0;break;
       case 'undo':if(!undo)return;({draft,selected}=undo);undo=null;break;
       case 'remove':remember();draft.splice(selected,1);break;
-      case 'replace':remember();draft[selected]=make(byKey.get(q('#module-source').value));break;
-      case 'add':remember();draft.splice(++selected,0,make(byKey.get(q('#module-source').value)));break;
+      case 'replace':choose(true,selected);return;
+      case 'add':choose(false,selected+1);return;
       default:return;
     }
     store();draw();

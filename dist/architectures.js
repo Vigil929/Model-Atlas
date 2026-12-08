@@ -6,8 +6,12 @@ const ch = ['输出通道',1,1024,32];
 const kernels={1:'1 × 1',3:'3 × 3',5:'5 × 5',7:'7 × 7'};
 const activationNames=['ReLU','GELU','SiLU'];
 const convPairFields={k1:['第一层卷积核',1,7,3,kernels],k2:['第二层卷积核',1,7,3,kernels],act:['卷积后激活',0,2,0,activationNames]};
+const ratio=['通道压缩倍率',1,32,16];
 export const extraBlocks = {
   ...transformerBlocks,
+  se:{name:'SE',label:'通道注意力',group:'attention',hint:'全局平均池化后生成逐通道权重，再乘回特征图。',fields:{ratio}},
+  cbam:{name:'CBAM',label:'通道与空间注意力',group:'attention',hint:'共享 MLP 同时读取平均池化与最大池化，再用空间卷积产生位置权重。',fields:{ratio}},
+  separable:{name:'Depthwise Separable Conv',label:'深度可分离卷积',group:'filter',hint:'逐通道空间卷积后，用 1×1 逐点卷积混合各通道。',fields:{out:ch,k:['空间卷积核',1,7,3,kernels],s:['步幅',1,4,1]}},
   gelu:{name:'GELU',label:'平滑激活',group:'activation',hint:'用高斯累积分布平滑调制输入，可作为 ReLU 的替换实验。'},
   silu:{name:'SiLU',label:'门控激活',group:'activation',hint:'计算 x × sigmoid(x)，保留连续的负半轴响应。'},
   point:{name:'PointMLP',label:'共享逐点映射',group:'filter',hint:'把同一组线性权重应用到每个点，再逐点激活。',fields:{out:width}},
@@ -72,6 +76,22 @@ export function startingNetwork(id,make) {
 
 const helpers = {
 ...attentionHelpers,
+ChannelAttention:`class ChannelAttention(nn.Module):
+    def __init__(self, channels, ratio, spatial=False):
+        super().__init__()
+        hidden = max(1, channels // ratio)
+        self.mlp = nn.Sequential(nn.Conv2d(channels, hidden, 1), nn.ReLU(), nn.Conv2d(hidden, channels, 1))
+        self.spatial = nn.Conv2d(2, 1, 7, padding=3, bias=False) if spatial else None
+
+    def forward(self, x):
+        scores = self.mlp(x.mean(dim=(2, 3), keepdim=True))
+        if self.spatial is not None:
+            scores = scores + self.mlp(x.amax(dim=(2, 3), keepdim=True))
+        x = x * scores.sigmoid()
+        if self.spatial is not None:
+            summary = torch.cat([x.mean(dim=1, keepdim=True), x.amax(dim=1, keepdim=True)], dim=1)
+            x = x * self.spatial(summary).sigmoid()
+        return x`,
 BasicBlock:`class BasicBlock(nn.Module):
     def __init__(self, c, out, stride, kernel, activation, second_kernel=None, final_activation=None):
         super().__init__()
@@ -179,6 +199,12 @@ export function applyExtra(layer,input,ctx) {
   const err=error=>({error});
   const row=(shape,params,code,...helpers)=>({input,shape,params,code,helpers});
   if(Object.hasOwn(transformerBlocks,type))return attentionRow(layer,input,ctx);
+  if(['se','cbam','separable'].includes(type)){
+    if(input.length!==3)return err('需要尚未展平的 C × H × W 特征图。');
+    if(type==='separable')return row([out,Math.ceil(h/s),Math.ceil(w/s)],c*k*k+c*out+out,`nn.Sequential(nn.Conv2d(${c}, ${c}, ${k}, stride=${s}, padding=${(k-1)/2}, groups=${c}, bias=False), nn.Conv2d(${c}, ${out}, 1))`);
+    const hidden=Math.max(1,Math.floor(c/layer.ratio)),spatial=type==='cbam';
+    return row(input,2*c*hidden+hidden+c+(spatial?98:0),`ChannelAttention(${c}, ${layer.ratio}, spatial=${spatial?'True':'False'})`,'ChannelAttention');
+  }
   const double=(cin,cout)=>(layer.k1**2*cin+1)*cout+(layer.k2**2*cout+1)*cout;
   const pairArgs=()=>`, ${layer.k1}, ${layer.k2}, nn.${activationNames[layer.act]}`;
   if(['residual','down','bridge','up','patch'].includes(type)&&input.length!==3)return err('此模块需要 C × H × W 特征图。');

@@ -1,6 +1,7 @@
 import {makeBlock,analyze,blocks} from './cnn.js';
 
 const layers={
+  AvgPool2d:['avgpool','kernel_size stride padding ceil_mode count_include_pad divisor_override'],
   Conv2d:['conv','in_channels out_channels kernel_size stride padding dilation groups bias padding_mode'],
   Linear:['linear','in_features out_features bias'],BatchNorm2d:['norm','num_features eps momentum affine track_running_stats'],
   ReLU:['relu','inplace'],GELU:['gelu','approximate'],SiLU:['silu','inplace'],Flatten:['flatten','start_dim end_dim'],
@@ -25,12 +26,13 @@ function readLayer(n){
   }
   const fixed={dilation:1,groups:1,bias:true,padding_mode:'zeros',eps:1e-5,momentum:0.1,affine:true,track_running_stats:true,
     inplace:false,approximate:'none',start_dim:1,end_dim:-1,return_indices:false,ceil_mode:false,output_size:1};
-  if(type==='pool')fixed.padding=0;
+  if(type==='pool'||type==='avgpool')fixed.padding=0;
+  if(type==='avgpool')Object.assign(fixed,{count_include_pad:true,divisor_override:null});
   for(const [k,v] of Object.entries(fixed))if(k in p&&p[k]!==v)throw Error(n.type+' 的 '+k+' 设置需要保留在代码视图。');
   const layer=makeBlock(type);let inputWidth;
   if(type==='conv'){
     Object.assign(layer,{out:p.out_channels,k:p.kernel_size,s:p.stride??1,p:p.padding??0});inputWidth=p.in_channels;
-  }else if(type==='pool')Object.assign(layer,{k:p.kernel_size,s:p.stride??p.kernel_size});
+  }else if(type==='pool'||type==='avgpool')Object.assign(layer,{k:p.kernel_size,s:p.stride??p.kernel_size});
   else if(type==='linear'){layer.out=p.out_features;inputWidth=p.in_features;}
   else if(type==='norm')inputWidth=p.num_features;
   else if(type==='dropout')layer.pct=(p.p??0.5)*100;
@@ -57,7 +59,7 @@ export function importPlan(analysis){
   }
   const steps=flatten(analysis.root,new Set());
   if(!steps.length)throw Error('没有可转入的顺序层。');
-  const spatial=steps.some(s=>['conv','norm','pool','gap','flatten'].includes(s.layer.type));
+  const spatial=steps.some(s=>['conv','norm','pool','avgpool','gap','flatten'].includes(s.layer.type));
   const first=steps.find(s=>s.inputWidth!==undefined);
   const c=first&&['conv','norm'].includes(first.layer.type)?first.inputWidth:3;
   const input=spatial?{c,h:32,w:32}:{kind:'vector',n:first?.inputWidth??128};

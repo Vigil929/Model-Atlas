@@ -6,6 +6,7 @@ const outputChannels = ['输出通道', 1, 2048, 16];
 const kernel = ['核大小', 1, 31, 3];
 const stride = ['步幅', 1, 32, 1];
 const padding = ['填充', 0, 16, 1];
+const poolFields={k:['核大小',1,31,2], s:['步幅',1,32,2]};
 export const inputFields = {
   c: ['通道 C', 1, 2048, 3], h: ['高度 H', 1, 2048, 32], w: ['宽度 W', 1, 2048, 32]
 };
@@ -14,7 +15,8 @@ export const blocks = {
   conv: {name:'Conv2d', label:'卷积', group:'filter', hint:'核大小决定每次看多大一块区域，步幅决定每次移动几格，填充是在边缘补零的圈数。每个输出通道学习一组卷积权重。', fields:{out:outputChannels, k:kernel, s:stride, p:padding}},
   relu: {name:'ReLU', label:'激活', group:'activation', hint:'对每个值计算 max(0, x)。负数变为零，正数和张量形状保持不变。'},
   norm: {name:'BatchNorm2d', label:'批归一化', group:'activation', hint:'按通道归一化，并学习每个通道的缩放与偏移。'},
-  pool: {name:'MaxPool2d', label:'最大池化', group:'reduce', hint:'在每个窗口取最大值。核大小和步幅都设为 2 时，高宽各减半，奇数边长向下取整。', fields:{k:['核大小',1,31,2], s:['步幅',1,32,2]}},
+  pool: {name:'MaxPool2d', label:'最大池化', group:'reduce', hint:'在每个窗口取最大值。核大小和步幅都设为 2 时，高宽各减半，奇数边长向下取整。', fields:poolFields},
+  avgpool: {name:'AvgPool2d', label:'平均池化', group:'reduce', hint:'对空间窗口内的特征取平均值。',fields:poolFields},
   gap: {name:'AdaptiveAvgPool2d', label:'全局平均池化', group:'reduce', hint:'把每个通道的整张特征图平均为一个数，保留 1 × 1 的空间轴。'},
   flatten: {name:'Flatten', label:'展平', group:'shape', hint:'将每个样本的全部特征排成向量，保留批次轴。'},
   linear: {name:'Linear', label:'全连接', group:'filter', hint:'把输入向量映射到指定维数，例如每个类别一个分数。', fields:{out:['输出维度',1,4096,10]}},
@@ -49,11 +51,11 @@ function applyBlock(layer, input, ctx) {
   if (ctx.mode === 'paired' && !Object.hasOwn(transformerBlocks,type) && !['encoder','decoder'].includes(type)) return {error:'当前同时保留源序列和目标序列。可接注意力、FFN，或取出目标序列后连接输出层。'};
   if (Object.hasOwn(extraBlocks,type)) return applyExtra(layer,input,ctx);
   const [c,h,w] = input;
-  if (['conv','pool','gap','norm'].includes(type) && input.length !== 3) {
+  if (['conv','pool','avgpool','gap','norm'].includes(type) && input.length !== 3) {
     return {error:name + ' 需要 C × H × W 特征图。请把它移到展平层之前。'};
   }
   let shape = input, params = 0, args = '';
-  if (type === 'conv' || type === 'pool') {
+  if (type === 'conv' || type === 'pool' || type === 'avgpool') {
     const p = type === 'conv' ? layer.p : 0;
     const side = n => Math.floor((n + 2*p - k) / s) + 1;
     if (side(h) < 1 || side(w) < 1) return {error:'窗口大于填充后的输入。请减小核、扩大输入或调整前面的下采样。'};

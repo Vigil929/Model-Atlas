@@ -17,6 +17,12 @@ const recurrent={
 };
 export function networkParts(layer,row={}){
   const {type,out,s,k,act,merge}=layer;
+  if(type==='se'||type==='cbam'){
+    const steps=seq(type==='se'?'全局平均池化':'全局平均池化与最大池化','共享通道 MLP · 降维 → ReLU → 恢复通道','Sigmoid → 按通道加权');
+    if(type==='cbam')steps.push(...seq('沿通道计算均值与最大值并拼接','7×7 空间卷积 → Sigmoid','按空间位置加权'));
+    return steps;
+  }
+  if(type==='separable')return seq('Depthwise Conv2d · 每个输入通道单独卷积','Pointwise Conv2d · 1×1 通道混合');
   if(isAttention(type)){
     const cross=layer.role===2,local=type==='sliding';
     const headCount=keyValueHeads(layer);
@@ -59,7 +65,28 @@ export function networkParts(layer,row={}){
 }
 const seq=(...names)=>names.map(n=>step(n));
 export function designParts(key,value){
+  if(['std/mha','std/gqa','std/mqa'].includes(key)){
+    const share={'std/mha':'每个查询头使用独立的 K、V','std/gqa':'组内查询头共享 K、V','std/mqa':'全部查询头共享一组 K、V'}[key];
+    return seq('Q、K、V 投影',share,'缩放点积',value==='因果'?'屏蔽未来词元':'读取双向上下文','Softmax 与 V 加权求和','合并头与输出投影');
+  }
   const sets={
+    'std/window':['划分二维窗口','窗口内多头注意力','还原网格'],
+    'std/shift':['循环移位','划分窗口并添加边界掩码','窗口内多头注意力','恢复原坐标'],
+    'std/ffn':['线性扩展',value,'线性投影'],
+    'std/se':['全局平均池化','通道降维与激活','通道恢复与 Sigmoid','按通道乘回输入'],
+    'std/cbam':['全局平均池化与最大池化','共享 MLP 与通道加权','沿通道池化','空间卷积与逐位置加权'],
+    'gpt/1':['词元投影到 Q、K、V',value==='局部因果'?'滑动窗口与因果掩码':'因果掩码','缩放点积与 Softmax','读取 V 并合并各头'],
+    'bert/1':['双向多头自注意力','残差与 LayerNorm','逐词元前馈网络','残差与 LayerNorm'],
+    'mobilenet/0':['逐通道拆分特征','每个通道独立做空间卷积','堆叠输出通道'],
+    'mobilenet/1':['1×1 卷积','通道混合'],
+    'swin/1':['二维网格分窗','窗口内相对位置偏置','多头自注意力','合并窗口'],
+    'swin/2':value==='关闭移位'?['固定窗口划分','窗口多头自注意力']:['循环移位','窗口划分与边界掩码','窗口多头自注意力','反向移位'],
+    'gat/1':['投影源节点与邻居','计算边的注意力分数','LeakyReLU','按邻域归一化'],
+    'ppo/2':['时间差分残差','终止标志','GAE 反向累积'],
+    'std/aspp':['并行空洞卷积','全局池化分支','上采样与拼接','逐点投影'],
+    'std/pca':['训练集中心化','奇异值分解','按累计方差选维度','投影至主成分'],
+    'std/replay':['记录状态、动作和奖励','记录下一状态与终止标志','选择索引','取样本批次'],
+    'std/gae':['计算价值残差','按终止标志截断','沿时间反向累计'],
     'nerf/0':['像素坐标','由相机内参恢复方向','用外参换到世界系','按深度采样'],
     'nerf/1':['位置编码','位置 MLP','密度预测头','拼接方向编码','颜色预测头'],
     'nerf/2':['计算相邻深度差','密度转不透明度','累积透射率','加权合成像素'],
