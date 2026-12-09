@@ -11,6 +11,8 @@ import {inspectPython} from '../dist/python-model.js';
 import {designPorts,designConnection,designFit,portNames,standardParts} from '../dist/design-ports.js';
 import {networkFit,networkTypes} from '../dist/network-fit.js';
 import {stages} from '../dist/embodied.js';
+import {catalogUnits} from '../dist/lab-units.js';
+import {networkFigure,designFigure} from '../dist/structure-figure.js';
 
 const modelIds = new Set(['dl','ml','rl'].flatMap(category =>
   JSON.parse(readFileSync(new URL('../dist/data/' + category + '.json', import.meta.url))).map(model => model.id)
@@ -42,14 +44,29 @@ assert.ok(analyze(draft).inputError);
 assert.equal(analyze({input:example().input,layers:[]}).ready,false);
 
 const catalog=['dl','ml','rl'].flatMap(category=>JSON.parse(readFileSync(new URL('../dist/data/'+category+'.json',import.meta.url))));
+const units=catalogUnits(new Map(catalog.map(m=>[m.id,m])));
+for(const [key,unit] of units){
+  assert.ok(unit.name&&unit.about,key);
+  assert.equal(unit.notes.length,4,key);
+  assert.ok(unit.notes.every(note=>typeof note==='string'&&note.trim().length>0),key);
+}
 for(const model of catalog){
   if(Object.hasOwn(presetNotes,model.id)){
     const net=example(model.id), result=analyze(net);
+    const figure=networkFigure(net,result,l=>l.type);
+    assert.equal(figure.nodes.length,net.layers.length,model.id);
+    for(const layer of net.layers)assert.ok(units.has('net/'+layer.type));
+    if(model.id==='unet')assert.equal(figure.edges.filter(e=>e.branch).length,2);
+    if(model.id==='transformer')assert.ok(figure.edges.some(e=>e.label==='K/V'));
     assert.ok(result.ready,model.id+' preset must be exportable');
     assert.match(toPython(net),/def build_model\(\)/);
   } else {
     const nodes=architectureOf(model);
     for(const node of nodes)assert.ok(node.control?.values.length>=2,model.id+' needs choices for '+node.name);
+    assert.ok(nodes.every(n=>units.has(n.key)));
+    const figure=designFigure(model,nodes.map(n=>({key:n.key,value:n.control.values[0]})),new Map(nodes.map(n=>[n.key,n])));
+    assert.equal(figure.nodes.length,nodes.length,model.id);
+    assert.ok(figure.edges.every(e=>e.from>=0&&e.to<nodes.length&&e.from<e.to),model.id);
     if(model.id==='random-forest'){
       const options=nodes.map(n=>n.control.values[0]);options[2]='200';
       assert.match(estimatorCode(model.id,options),/n_estimators=200/);

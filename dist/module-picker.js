@@ -32,7 +32,7 @@ export function openModulePicker(main,{replace=false,index,names,initialSearch='
   function list(){
     const matches=searched().filter(r=>filter==='all'||filter===r.state);
     q('.picker-list').innerHTML=matches.map(r=>`<article class="picker-item fit-${r.state}"><div class="picker-item-top">${unitIcon(r.group||'shape',r.name)}<div><h3>${esc(r.name)}</h3><small>${esc(r.label)}</small></div><span class="fit-state">${stateNames[r.state]}</span></div>
-      ${r.ports?`<div class="port-line">${esc(r.ports)}</div>`:''}<p>${esc(r.reason)}</p><div class="picker-item-foot"><small>${esc(r.source||'')}</small><button data-pick="${esc(r.key)}" ${r.state==='no'?'disabled':''} aria-label="${esc(verb+' '+r.name)}">${r.state==='no'?'不可连接':verb+(r.state==='adjust'?'并调整':'')+' →'}</button></div></article>`).join('')||'<p class="picker-empty">没有匹配的模块。可更换筛选条件或搜索词。</p>';
+      ${r.ports?`<div class="port-line">${esc(r.ports)}</div>`:''}<p>${esc(r.reason)}</p><div class="picker-item-foot"><div><small>${esc(r.source||'')}</small><a class="picker-unit-link" target="_blank" rel="noopener" href="#lab-units?unit=${encodeURIComponent(r.docKey||r.key)}">单元说明 ↗</a></div><button data-pick="${esc(r.key)}" ${r.state==='no'?'disabled':''} aria-label="${esc(verb+' '+r.name)}">${r.state==='no'?'不可连接':verb+(r.state==='adjust'?'并调整':'')+' →'}</button></div></article>`).join('')||'<p class="picker-empty">没有匹配的模块。可更换筛选条件或搜索词。</p>';
     q('.picker-sr').textContent='显示 '+matches.length+' 个模块。';
   }
   function filters(){

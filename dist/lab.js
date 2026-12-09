@@ -3,6 +3,8 @@ import {openModulePicker} from './module-picker.js';
 import {networkFit,networkTypes} from './network-fit.js';
 import {attentionTypes,isAttention,attentionRole,keyValueHeads,expandTransformerLayer} from './attention.js';
 import {networkParts} from './module-parts.js';
+import {figurePanel,bindFigure,networkFigure} from './structure-figure.js';
+import {recordUnit,unitTools,bindUnitTools} from './unit-shelf.js';
 import {specsFor, blocks, makeBlock, example, analyze, toPython} from './cnn.js';
 
 import {presetNotes} from './architectures.js';
@@ -65,16 +67,16 @@ export function renderLab(main,model,models,view) {
   let insertAt=null;
   const position=()=>insertAt===null?draft.layers.length:Math.min(insertAt,draft.layers.length);
   let undo;
-  main.innerHTML = (imported?`<a class="detail-back" href="#lab?model=${id}&amp;view=code">← 返回代码结构</a><header class="studio-header"><div><p class="studio-family">模型实验室</p><h1>导入的顺序网络</h1><p>基线来自你粘贴的代码。修改积木后可以导出新的 PyTorch 定义。</p></div></header>`:studioHeader(model,models,presetNotes[id]))+`
-    <div class="lab-layout">
+  main.innerHTML = (imported?`<a class="detail-back" href="#lab?model=${id}&amp;view=code">← 返回代码结构</a><header class="studio-header"><div><a class="unit-shelf-link" href="#lab-units">☆ 实验室单元收藏夹</a><p class="studio-family">模型实验室</p><h1>导入的顺序网络</h1><p>基线来自你粘贴的代码。修改积木后可以导出新的 PyTorch 定义。</p></div></header>`:studioHeader(model,models,presetNotes[id]))+`
+    <div class="lab-layout figure-layout"><div class="lab-side">${figurePanel}
       <aside class="lab-library workshop-panel">${attentionLab?`<details class="attention-library" ${matchMedia('(min-width:1001px)').matches?'open':''}><summary>模块库 · 注意力与网络层</summary>`:'<h2>模块库</h2>'}<p>选择位置后可点击加入，也可拖到层前。${attentionLab?'拖到注意力卡片内可替换机制。':''}</p>
         <label class="quick-position">插入位置<select data-insert-position></select></label><button class="button browse-all" data-act="browse">查看全部模块与接入条件 →</button>
         ${attentionLab?`<h3 class="palette-heading">注意力</h3><div class="lab-palette">${attentionTypes.map(paletteTile).join('')}</div><h3 class="palette-heading">网络层与张量操作</h3>`:''}
         <div class="lab-palette">${types.filter(t=>!attentionLab||!isAttention(t)).map(paletteTile).join('')}</div>
         <a class="text-link" href="#model/${id}">阅读 ${escapeText(model.name)} 原理 ↗</a>${attentionLab?'</details>':''}
-      </aside>
+      </aside></div>
       <div class="lab-work">
-        <section class="workshop-panel assembly"><header class="assembly-title"><h2>网络结构</h2>
+        <section class="workshop-panel assembly"><header class="assembly-title"><h2>网络结构</h2><button class="mobile-figure-link">查看完整图 ↗</button>
           <div class="lab-tools"><button class="add-primary" data-act="browse">＋ 添加模块</button><button data-act="blank">从空白开始</button><button data-act="example">还原模型基线</button><button data-act="undo" disabled>撤销操作</button></div></header>
           <div class="flow-strip" aria-label="模块导航"></div>
           <div class="input-block"><div class="input-title"><h3>${({vector:'输入向量',seq:'输入序列',pair:'源与目标词元',points:'输入点集'})[baseline.input.kind]||'输入图像'}</h3><small>单个样本</small></div><div class="lab-fields" id="lab-input"></div><p class="lab-error" id="input-error"></p></div>
@@ -94,6 +96,10 @@ export function renderLab(main,model,models,view) {
   const find = s => host.querySelector(s);
   const chain = find('#lab-chain');
   let drag = null;
+  bindUnitTools(host);
+  const figure=bindFigure(host,imported?'导入的顺序网络':model.name,i=>{
+    selected=i;draw();const b=chain.querySelector('[data-edit="'+i+'"]');b.focus({preventScroll:true});b.scrollIntoView({block:'center',behavior:'instant'});
+  });
   function browse(index,replace=false,initialSearch=''){
     const names=draft.layers.map(blockTitle),base=analyze(draft);
     const choices=[...new Set([...types,...networkTypes])];
@@ -102,7 +108,7 @@ export function renderLab(main,model,models,view) {
         const dims=i?base.rows[i-1]?.shape:base.rows[0]?.input;
         return {left:(i?names[i-1]:'模型输入')+(dims?' · '+format(dims):''),right:(replace?names[i+1]:names[i])||'模型输出'};
       },
-      candidates(i){return choices.map(type=>{const b=blocks[type];return {key:type,name:b.name,label:b.label,group:b.group,source:types.includes(type)?'本模型模块库':'共享模块库',...networkFit(draft,i,type,replace)};});},
+      candidates(i){return choices.map(type=>{const b=blocks[type];return {key:type,docKey:'net/'+type,name:b.name,label:b.label,group:b.group,source:types.includes(type)?'本模型模块库':'共享模块库',...networkFit(draft,i,type,replace)};});},
       apply(type,i){if(replace)swapLayer(i,type);else {insertAt=i===draft.layers.length?null:i+1;insert(type,i);}}
     });
   }
@@ -128,6 +134,7 @@ export function renderLab(main,model,models,view) {
   }
   function refresh() {
     const result = analyze(draft);
+    figure(networkFigure(draft,result,blockTitle),selected);
     find('#input-error').textContent = result.inputError;
     for (const input of host.querySelectorAll('input')) input.setAttribute('aria-invalid', String(!input.validity.valid));
     result.rows.forEach((row,i) => {
@@ -183,6 +190,7 @@ export function renderLab(main,model,models,view) {
       </li>`;
     }).join('');
     if(selected>=0)chain.querySelector(`#layer-editor-${selected}`)?.insertAdjacentHTML('beforeend',`<button class="browse-replacements" data-act="alternatives" data-i="${selected}">比较可替换模块 →</button>`);
+    if(selected>=0)chain.querySelector('#layer-editor-'+selected)?.insertAdjacentHTML('beforeend',unitTools('net/'+draft.layers[selected].type));
     refresh();
   }
   function remember() {
@@ -198,6 +206,7 @@ export function renderLab(main,model,models,view) {
     if(fit.state==='no'){browse(index,false,blocks[type].name);return;}
     remember();
     draft.layers.splice(index,0,fit.layer);
+    recordUnit('net/'+type,id);
     selected = index;
     edited();
   }
@@ -213,6 +222,7 @@ export function renderLab(main,model,models,view) {
     const fit=networkFit(draft,index,type,true);
     if(fit.state==='no'){browse(index,true);return;}
     remember();selected=index;
+    if(draft.layers[index].type!==type)recordUnit('net/'+type,id);
     draft.layers[index]=fit.layer;
     draw();persist();chain.querySelector(`[${isAttention(type)?'data-attention-swap':'data-swap'}="${index}"]`)?.focus({preventScroll:true});
   }
