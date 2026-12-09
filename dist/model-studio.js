@@ -7,6 +7,7 @@ import {standardParts,portNames,designPorts,designConnection,designFit} from './
 
 import {escapeText,unitIcon,openModulePicker} from './module-picker.js';
 export {escapeText,unitIcon};
+import {change,reusable} from './content-store.js';
 const safe=escapeText;
 export const labHref=id=>'#lab?model='+encodeURIComponent(id);
 
@@ -26,8 +27,9 @@ export function downloadText(content,name,mime){
 }
 export function architectureOf(model){
   return model.architecture.map((step,i)=>{
-    const control=controlFor(model.id,i);
-    return {key:model.id+'/'+i,source:model.id,name:step.name,description:step.description,control};
+    const slot=step.slot??i,key=model.id+'/'+slot,edit=change('units',key);
+    const control=controlFor(model.id,slot)||((model.created||String(slot).startsWith('s-'))?{label:'配置',values:['默认']}:null);
+    return {key,source:model.id,name:edit?.name??step.name,description:edit?.about??step.description,control};
   });
 }
 const tones=['filter','activation','reduce','shape'];
@@ -55,8 +57,13 @@ const sessions=new Map();
 
 export function renderDesign(main,model,models) {
   const base=architectureOf(model);
-  const palette=[...base,...standardParts,...model.related.flatMap(id=>models.has(id)?architectureOf(models.get(id)).filter(n=>n.control):[]),...extra];
-  const byKey=new Map(palette.map(n=>[n.key,n]));
+  const userModules=reusable().map(([key,u])=>({key,name:u.name,short:u.alias||'自建模块',description:u.about||'',group:u.group,input:[u.inputPort||'unknown'],output:u.outputPort||'same',control:{label:'配置',values:u.settings?.length?u.settings:['默认']}}));
+  const definitions=[...base,...standardParts,...model.related.flatMap(id=>models.has(id)?architectureOf(models.get(id)).filter(n=>n.control):[]),...extra,...userModules];
+  const byKey=new Map(definitions.map(n=>{
+    const patch=change('units',n.key);
+    return [n.key,patch?{...n,name:patch.name??n.name,description:patch.about??n.description,short:patch.alias??n.short,group:patch.group??n.group}:n];
+  }));
+  const palette=[...byKey.values()].filter(n=>change('units',n.key)!==null);
   const make=n=>n.key===customKey?{key:customKey,name:'自定义模块',value:'待配置'}:{key:n.key,value:n.control.values[0]};
   const title=r=>r.key===customKey?r.name:byKey.get(r.key).name;
   const fresh=()=>base.map(make);
@@ -64,12 +71,21 @@ export function renderDesign(main,model,models) {
   let draft=fresh(), selected=0, undo;
   try {
     const stored=sessions.get(storage)??JSON.parse(localStorage.getItem(storage));
-    if(Array.isArray(stored)&&stored.every(r=>r?.key===customKey?typeof r.name==='string'&&typeof r.value==='string':byKey.get(r?.key)?.control?.values.includes(r.value)))draft=stored.map(r=>r.parts&&!validParts(r.parts)?{...r,parts:undefined}:r);
+    if(Array.isArray(stored)){
+      draft=[];
+      for(const r of stored){
+        if(!byKey.has(r?.key)&&r?.snapshot?.control?.values?.length)byKey.set(r.key,r.snapshot);
+        const definition=byKey.get(r?.key);if(!definition?.control)continue;
+        if(r.key===customKey&&typeof r.name!=='string')continue;
+        const value=r.key===customKey||definition.control.values.includes(r.value)?r.value:definition.control.values[0];
+        draft.push({...r,value,parts:validParts(r.parts)?r.parts:undefined});
+      }
+    }
   } catch { /* The design remains editable in memory. */ }
   main.innerHTML=studioHeader(model,models,model.summary)+`
   <div class="studio-design figure-layout"><section class="design-board workshop-panel"><div class="assembly-title"><h2>模型结构</h2><button class="mobile-figure-link">查看完整图 ↗</button><div class="lab-tools"><button data-action="reset">还原基线</button><button data-action="undo">撤销</button></div></div>
     <p class="design-explain">选择一个模块可修改设置。添加或替换时，按该步骤的主要输入输出检查接口；训练环节和旁路输入会单独提示。</p>
-    <div class="module-actions"><button class="button primary" data-action="add">＋ 添加模块</button><button class="button" data-action="replace">替换选中模块</button></div>
+    <div class="module-actions"><button class="button primary" data-action="add">＋ 添加模块</button><button class="button" data-author-new="modules">创建可复用模块</button><button class="button" data-action="replace">替换选中模块</button></div>
     <ol class="design-chain" aria-label="可编辑的模型结构"></ol></section>
     <div class="lab-side">${figurePanel}</div>
     <section class="design-compare workshop-panel"><h2>与基线比较</h2><div id="model-changes" aria-live="polite"></div><div class="lab-tools"><button class="button" data-action="json">下载结构方案 (.json)</button><button class="button primary" data-action="py">下载 Python 实现</button></div><p id="export-scope"></p></section></div>`;
@@ -85,11 +101,11 @@ export function renderDesign(main,model,models) {
     const connection=i=>designConnection(base,draft,byKey,i,replace);
     openModulePicker(main,{replace,index,names:draft.map(title),
       describe(i){const c=connection(i);return {leftLabel:replace?'原模块输入':'上游接口',left:portNames[c.from],rightLabel:replace?'原模块输出':'下游接口',right:c.to.length?c.to.map(t=>portNames[t]).join(' / '):'方案输出'};},
-      candidates(i){const c=connection(i);return palette.map(n=>({key:n.key,name:n.name,label:n.short||n.control.label,group:n.group,source:n.source?models.get(n.source).name:n.short?'标准组件':'实验组件',...designFit(n,c)}));},
+      candidates(i){const c=connection(i);return palette.map(n=>({key:n.key,name:n.name,label:n.short||n.control.label,group:n.group,source:n.source?models.get(n.source).name:n.key.startsWith('user/')?'自建模块':n.short?'标准组件':'实验组件',...designFit(n,c)}));},
       apply(key,i){
         const n=byKey.get(key);if(designFit(n,connection(i)).state==='no')return;
         if(replace&&draft[i].key===key)return;
-        remember();const row=make(n);
+        remember();const row=make(n);if(key.startsWith('user/'))row.snapshot=n;
         if(key===customKey)row.unitId=crypto.randomUUID();
         recordUnit(unitKey(row),model.id,key===customKey?row:null);
         if(['std/mha','std/gqa','std/mqa'].includes(key)&&(['gpt','decision-transformer'].includes(model.id)||draft[i]?.value==='因果'))row.value='因果';
@@ -111,6 +127,7 @@ export function renderDesign(main,model,models) {
   }
   function code(){
     let start=0;
+    if(!base.length||base.some((n,i)=>n.key!==model.id+'/'+i)||controlFor(model.id,base.length))return '';
     if(model.category==='ml'&&designPorts(base[0]).input.includes('table')){
       while(start<draft.length&&['std/standard','std/minmax','std/pca'].includes(draft[start].key)&&!draft[start].parts)start++;
     }

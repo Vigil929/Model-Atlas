@@ -1,4 +1,5 @@
 import {escapeText as esc} from './module-picker.js';
+import {change} from './content-store.js';
 import {example,blocks,makeBlock} from './cnn.js';
 import {expandTransformerLayer} from './attention.js';
 import {presetNotes} from './architectures.js';
@@ -65,6 +66,7 @@ export function updateChild(part){
 export function toggleUnit(key){const saved=!shelf()[key]?.saved;write(key,{saved});return saved;}
 export const unitHref=key=>'#lab-units?unit='+encodeURIComponent(key);
 export function unitTools(key){
+  if(change('units',key)===null)return '';
   const saved=Boolean(shelf()[key]?.saved);
   return `<div class="unit-tools"><a href="${unitHref(key)}">单元说明 ↗</a><button data-unit-save="${esc(key)}" aria-pressed="${saved}">${saved?'★ 已收藏':'☆ 收藏单元'}</button></div>`;
 }

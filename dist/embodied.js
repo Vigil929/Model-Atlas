@@ -1,4 +1,5 @@
-import {curriculum} from './course.js';
+import {curriculum as defaultLessons} from './course.js';
+import {escapeText as esc} from './module-picker.js';
 
 export const stages = [
   {
@@ -145,31 +146,32 @@ function thresholdPractice(node){
   }
   slider.oninput=paint;paint();
 }
-export function renderEmbodied(main,activeId,models){
+export function renderEmbodied(main,activeId,models,curriculum=defaultLessons){
+  if(!curriculum.length){main.innerHTML='<h1>具身智能学习路径</h1><button class="button" data-author-new="lessons">＋ 新增课程</button>';return;}
   const saved=getCompleted();
   const firstPending=curriculum.find(c=>!saved.has(c.id))||curriculum[0];
   const index=activeId ? Math.max(0,curriculum.findIndex(c=>c.id===activeId)) : curriculum.indexOf(firstPending);
-  const lesson=curriculum[index], further=stages.find(c=>c.id===lesson.id), ids=lesson.models||further?.models||[];
+  const lesson=curriculum[index], further=stages.find(c=>c.id===lesson.id), ids=(lesson.models||further?.models||[]).filter(id=>models.has(id));
   const sources=[...(lesson.links||[]),...(lesson.reading||[]),...(further?.sources||[])];
-  const list=arr=>arr.map(t=>`<li>${t}</li>`).join('');
+  const list=arr=>arr.map(t=>`<li>${esc(t)}</li>`).join('');
   main.innerHTML=`<header class="page-heading"><div><h1>具身智能学习路径</h1><p>从一张图像出发，亲手做出能看、能定位、能预测动作后果的桌面控制实验。</p></div></header>
-    <section class="course-start workshop-panel"><div><h2>从哪一课开始？</h2><p>按你的基础选起点。九课共用一本 CPU 练习册，基础练习使用合成桌面数据。</p></div>
+    <section class="course-start workshop-panel"><div><h2>从哪一课开始？</h2><p>按你的基础选起点。基础课程共用一本 CPU 练习册，基础练习使用合成桌面数据。</p></div>
       <nav aria-label="按基础选择起点"><a href="${href('start')}">刚开始学 Python <b>图像与张量 →</b></a><a href="${href('space')}">已能训练视觉网络 <b>相机与三维 →</b></a><a href="${href('action')}">已会坐标变换和闭环 <b>从演示学动作 →</b></a></nav>
     </section>
     <div class="course-layout"><nav class="course-menu workshop-panel" aria-label="学习顺序"><h2>课程目录</h2><p id="course-count"></p>
-      ${curriculum.map((c,i)=>`<a href="${href(c.id)}" data-course="${c.id}" ${i===index?'aria-current="step"':''}><span class="stage-mark">${saved.has(c.id)?'✓':i+1}</span>${c.name}</a>`).join('')}
+      ${curriculum.map((c,i)=>`<a href="${href(c.id)}" data-course="${c.id}" ${i===index?'aria-current="step"':''}><span class="stage-mark">${saved.has(c.id)?'✓':i+1}</span>${esc(c.name)}</a>`).join('')}
     </nav><article class="course-lesson workshop-panel">
-      <header class="lesson-heading"><span class="lesson-phase">第 ${index+1} 课 / ${curriculum.length} · ${lesson.time}</span><h2>${lesson.title}</h2><p><strong>先修自查　</strong>${lesson.requires}</p></header>
-      <section><h3>这节课要学会什么</h3><ul>${list(lesson.learn)}</ul></section>
+      <header class="lesson-heading"><span class="lesson-phase">第 ${index+1} 课 / ${curriculum.length} · ${esc(lesson.time)}</span><h2>${esc(lesson.title)}</h2><p><strong>先修自查　</strong>${esc(lesson.requires)}</p></header>
+      <section><h3>这节课要学会什么</h3><ul>${list(lesson.learn)}</ul><button class="text-link" data-author-edit="lessons" data-id="${esc(lesson.id)}">编辑本课</button></section>
       ${lesson.id==='start'?'<section class="lesson-practice"></section>':''}
-      <section class="lesson-experiment"><h3>跟着做</h3><ol>${list(lesson.do)}</ol><div class="course-links"><a href="${colab}" target="_blank" rel="noopener">在线打开练习册 · 第 ${index+1} 节 ↗</a><a href="${notebook}" download>下载 Jupyter 笔记本 ↓</a></div></section>
-      <section class="checkpoint"><div><h3>本课交付</h3><p>${lesson.deliver}</p></div><div><h3>过关标准</h3><p>${lesson.pass}</p></div></section>
-      <section><h3>教材与资料</h3><ul>${sources.map(([label,url])=>`<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`).join('')}</ul>
-      ${ids.length?`<div class="course-links">${ids.map(id=>`<a href="#model/${id}">${models.get(id).name} ↗</a>`).join('')}</div>`:''}
+      <section class="lesson-experiment"><h3>跟着做</h3><ol>${list(lesson.do)}</ol>${defaultLessons.some(c=>c.id===lesson.id)?`<div class="course-links"><a href="${colab}" target="_blank" rel="noopener">在线打开练习册 · 第 ${defaultLessons.findIndex(c=>c.id===lesson.id)+1} 节 ↗</a><a href="${notebook}" download>下载 Jupyter 笔记本 ↓</a></div>`:''}</section>
+      <section class="checkpoint"><div><h3>本课交付</h3><p>${esc(lesson.deliver)}</p></div><div><h3>过关标准</h3><p>${esc(lesson.pass)}</p></div></section>
+      <section><h3>教材与资料</h3><ul>${sources.map(([label,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a></li>`).join('')}</ul>
+      ${ids.length?`<div class="course-links">${ids.map(id=>`<a href="#model/${id}">${esc(models.get(id).name)} ↗</a>`).join('')}</div>`:''}
       ${lesson.id==='train'?'<div class="course-links"><a href="#lab?model=cnn">打开 CNN 实验室 →</a></div>':''}</section>
-      ${further?`<details class="frontier-reading"><summary>进阶研读 · ${further.label}能做什么研究？</summary><p>${further.frontier}</p><h4>可以怎样验证</h4><p>${further.measure}</p></details>`:''}
-      <div class="lesson-finish"><p>${lesson.next}</p><button class="button" data-complete></button></div>
-      <nav class="course-pagination"><a href="${index?href(curriculum[index-1].id):'#paths'}">← ${index?curriculum[index-1].name:'全部路径'}</a><a href="${index+1<curriculum.length?href(curriculum[index+1].id):'#lab'}">${index+1<curriculum.length?curriculum[index+1].name:'进入模型实验室'} →</a></nav>
+      ${(lesson.frontier??further?.frontier)?`<details class="frontier-reading"><summary>进阶研读 · ${esc(further?.label||lesson.name)}能做什么研究？</summary><p>${esc(lesson.frontier??further?.frontier)}</p><h4>可以怎样验证</h4><p>${esc(lesson.measure??further?.measure)}</p></details>`:''}
+      <div class="lesson-finish"><p>${esc(lesson.next)}</p><button class="button" data-complete></button></div>
+      <nav class="course-pagination"><a href="${index?href(curriculum[index-1].id):'#paths'}">← ${index?esc(curriculum[index-1].name):'全部路径'}</a><a href="${index+1<curriculum.length?href(curriculum[index+1].id):'#lab'}">${index+1<curriculum.length?esc(curriculum[index+1].name):'进入模型实验室'} →</a></nav>
     </article></div>`;
   if(lesson.id==='start')thresholdPractice(main.querySelector('.lesson-practice'));
   const done=main.querySelector('[data-complete]');

@@ -4,10 +4,10 @@ import {isAttention,replaceAttention} from './attention.js';
 export const networkTypes=Object.keys(blocks).filter(type=>!['encoder','decoder','attention'].includes(type));
 const shapeText=shape=>shape.join(' × ');
 
-export function networkFit(draft,index,type,replace=false) {
+export function networkFit(draft,index,type,replace=false,preset=null) {
   const layers=draft.layers.slice(),old=replace?layers[index]:null;
-  const layer=old?.type===type?{...old}:old&&isAttention(old.type)&&isAttention(type)?replaceAttention(old,type,makeBlock):makeBlock(type);
-  if(!replace&&isAttention(type)&&draft.input.kind==='pair'){
+  const layer=preset?{...makeBlock(type),...preset,type}:old?.type===type?{...old}:old&&isAttention(old.type)&&isAttention(type)?replaceAttention(old,type,makeBlock):makeBlock(type);
+  if(!preset&&!replace&&isAttention(type)&&draft.input.kind==='pair'){
     const before=layers.slice(0,index);
     if(!before.some(l=>l.type==='targetSequence')&&before.some(l=>isAttention(l.type)&&l.role!==0))layer.role=1;
   }

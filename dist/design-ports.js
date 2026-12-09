@@ -112,7 +112,7 @@ export function designPorts(n,row){
 }
 const accepts=(required,available)=>required.includes(available)||required.includes('features')&&numerical.includes(available);
 export function designConnection(base,draft,byKey,index,replace=false){
- const entry=designPorts(base[0]).input[0];
+ const entry=base.length?designPorts(base[0]).input[0]:'unknown';
  let from=entry;
  for(const r of draft.slice(0,index)){
    const out=designPorts(byKey.get(r.key),r).output;

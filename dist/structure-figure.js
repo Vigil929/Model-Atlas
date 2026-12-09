@@ -73,7 +73,7 @@ export function designFigure(model,draft,byKey){
       ports:p.input.map(t=>portNames[t]).join(' / ')+' → '+(p.output==='same'?'同类特征':portNames[p.output]),
       config:n.control.label+' · '+r.value,parts:r.parts??designParts(r.key,r.value),detail:r.key==='extra/custom'?'':clean(n.description)};
   });
-  const known=draft.length===model.architecture.length&&draft.every((r,i)=>r.key===model.id+'/'+i&&!r.parts)&&dependencies[model.id];
+  const known=draft.length>0&&dependencies[model.id]?.every(([a,b])=>a<draft.length&&b<draft.length)&&draft.length===model.architecture.length&&draft.every((r,i)=>r.key===model.id+'/'+i&&!r.parts)&&dependencies[model.id];
   const edges=known?known.map(([from,to,label])=>({from,to,label,branch:to>from+1})):orderEdges(nodes.length).map(e=>({...e,order:true}));
   return {nodes,edges,input:known?model.inputs:(nodes[0]?.ports.split(' → ')[0]||'等待添加模块'),output:!nodes.length?'等待添加模块':nodes.at(-1).ports.split(' → ').at(-1),mechanism:true,ordered:!known};
 }

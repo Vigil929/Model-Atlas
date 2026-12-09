@@ -92,3 +92,4 @@ const papers=new Set(allRefs.map(r=>r.url));
 console.log(JSON.stringify({models:models.length,categories:Object.fromEntries(['ml','dl','rl'].map(c=>[c,models.filter(m=>m.category===c).length])),topics:topics.length,references:papers.size,q1Papers:new Set(allRefs.filter(isQ1).map(r=>r.url)).size,q1Models:models.filter(m=>m.references.some(isQ1)).length,q1FigureEntries:models.filter(m=>isQ1(m.figure)).length,uniqueQ1FigureAssets:new Set(models.filter(m=>isQ1(m.figure)).map(m=>m.figure.src)).size,errors,warnings},null,2));
 if(errors.length)process.exit(1);
 await import('./check-workshop.mjs');
+await import('./check-content-editor.mjs');
